@@ -28,6 +28,45 @@ function toHttps(url) {
   return url.replace(/^http:\/\//i, 'https://');
 }
 
+function normalizarTexto(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const RE_HOMENAGEM = /\b(voto de aplauso|aplausos|parabens|parabeniz|congratulac|voto de pesar|nota de pesar|manifestacao de pesar|pesar pelo falecimento|condolencias|homenag|titulo honorifico|titulo de cidadao|cidadao de santarem|cidada de santarem|honra ao merito|medalha|comenda|outorga o titulo|denomina|denominacao de|da o nome de|da denominacao|nome de rua|passa a denominar|altera a denominacao|dia municipal|semana municipal|mes municipal|calendario oficial|data comemorativa|institui o dia|institui a semana|sessao especial.*alus|alusiv[ao] ao dia)\b/;
+const RE_PERGUNTA_COBRANCA = /\b(solicita informacoes|requer informacoes|pedido de informacao|pedidos de informacao|esclarecimentos|prestacao de contas|copia do contrato|copia de contrato|relatorio detalhado|fiscalizacao|auditoria|audiencia publica|convocacao|explicacoes|informe sobre|informar sobre|motivo pelo qual|cronograma de|previsao de inicio|previsao para|transparencia|orcamento executado)\b/;
+const RE_PEDIDO_OBRA = /\b(requer a seminfra|requer a semed|requer a semsa|requer a semap|requer a smt|requer a semma|requer a semtras|pavimentacao|asfalto|drenagem|terraplanagem|iluminacao publica|microssistema|escola municipal|unidade basica de saude)\b/;
+
+/**
+ * Classificação única, determinística e auditável (ordem de prioridade 1 -> 5):
+ * 1. homenagens
+ * 2. perguntas_cobrancas
+ * 3. propostas_lei
+ * 4. melhorias_bairros
+ * 5. outros
+ */
+function classificarProposta(tipoSigla, ementa) {
+  const s = String(tipoSigla || '').toUpperCase();
+  const txt = normalizarTexto(ementa);
+  if (s === 'MOC' || s === 'MOÇ' || (['PLO', 'PDL', 'REQ', 'IND', 'PRE'].includes(s) && RE_HOMENAGEM.test(txt))) {
+    return 'homenagens';
+  }
+  if (s === 'PED' || s === 'PINF' || ((s === 'REQ' || s === 'IND') && RE_PERGUNTA_COBRANCA.test(txt))) {
+    return 'perguntas_cobrancas';
+  }
+  if (['PLO', 'PLC', 'PELO', 'PRE', 'EMEND', 'PDL'].includes(s)) {
+    return 'propostas_lei';
+  }
+  if (s === 'REQ' || s === 'IND' || RE_PEDIDO_OBRA.test(txt)) {
+    return 'melhorias_bairros';
+  }
+  return 'outros';
+}
+
 async function fetchJson(url, retries = 3) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
@@ -275,6 +314,7 @@ async function main() {
       id: mat.id,
       tipo_sigla: tipoObj?.sigla || 'MAT',
       tipo_descricao: tipoObj?.descricao || 'Matéria Legislativa',
+      grupo: classificarProposta(tipoObj?.sigla || 'MAT', mat.ementa),
       numero: mat.numero,
       ano: mat.ano,
       data_apresentacao: mat.data_apresentacao || null,
@@ -347,12 +387,21 @@ async function main() {
       (b.data_apresentacao || '').localeCompare(a.data_apresentacao || '') || b.id - a.id
     );
 
-    // Contagem de matérias por tipo e por ano
+    // Contagem de matérias por tipo, por grupo e por ano
     const tipoCount = new Map();
+    const grupoCount = {
+      melhorias_bairros: 0,
+      perguntas_cobrancas: 0,
+      homenagens: 0,
+      propostas_lei: 0,
+      outros: 0
+    };
     const anoMatCount = Object.fromEntries(ANOS.map((a) => [String(a), 0]));
     for (const m of mats) {
       const key = `${m.tipo_sigla}|${m.tipo_descricao}`;
       tipoCount.set(key, (tipoCount.get(key) || 0) + 1);
+      const g = m.grupo || classificarProposta(m.tipo_sigla, m.ementa);
+      grupoCount[g] = (grupoCount[g] || 0) + 1;
       if (anoMatCount[String(m.ano)] !== undefined) {
         anoMatCount[String(m.ano)]++;
       }
@@ -416,6 +465,7 @@ async function main() {
       proposicoes: {
         total: mats.length,
         por_ano: anoMatCount,
+        por_grupo: grupoCount,
         por_tipo: porTipo
       },
       votacoes_nominais: {

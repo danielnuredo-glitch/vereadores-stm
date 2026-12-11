@@ -27,7 +27,14 @@
       "2026": 67
     },
     "materias_camara_total": 10062,
-    "votacoes_nominais_20a": 9
+    "votacoes_nominais_20a": 9,
+    "proposicoes_por_grupo": {
+      "melhorias_bairros": 7729,
+      "perguntas_cobrancas": 408,
+      "homenagens": 624,
+      "propostas_lei": 378,
+      "outros": 32
+    }
   },
   "nota_transparencia": "Todos os dados são coletados automaticamente da API oficial do SAPL da Câmara Municipal de Santarém. Na Câmara de Santarém, a maioria das votações em plenário é simbólica (registra apenas o placar agregado, sem voto nominal por vereador). Por isso, a aba de votações exibe exclusivamente as votações nominais oficiais com voto individual registrado no sistema.",
   "vereadores": [
@@ -121,7 +128,14 @@
             "descricao": "Portarias RH",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 359,
+          "perguntas_cobrancas": 15,
+          "homenagens": 44,
+          "propostas_lei": 32,
+          "outros": 5
+        }
       },
       "votacoes_nominais": {
         "total": 9,
@@ -206,7 +220,14 @@
             "descricao": "Ata de Sessão Especial",
             "total": 3
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 393,
+          "perguntas_cobrancas": 16,
+          "homenagens": 67,
+          "propostas_lei": 33,
+          "outros": 3
+        }
       },
       "votacoes_nominais": {
         "total": 5,
@@ -286,7 +307,14 @@
             "descricao": "Pedido de Informações",
             "total": 3
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 280,
+          "perguntas_cobrancas": 4,
+          "homenagens": 26,
+          "propostas_lei": 6,
+          "outros": 0
+        }
       },
       "votacoes_nominais": {
         "total": 9,
@@ -386,7 +414,14 @@
             "descricao": "Projeto de Emenda a Lei Orgânica",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 280,
+          "perguntas_cobrancas": 48,
+          "homenagens": 46,
+          "propostas_lei": 29,
+          "outros": 1
+        }
       },
       "votacoes_nominais": {
         "total": 8,
@@ -471,7 +506,14 @@
             "descricao": "Pedido de Informações",
             "total": 2
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 183,
+          "perguntas_cobrancas": 8,
+          "homenagens": 32,
+          "propostas_lei": 8,
+          "outros": 2
+        }
       },
       "votacoes_nominais": {
         "total": 6,
@@ -571,7 +613,14 @@
             "descricao": "Projeto de Resolução",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 166,
+          "perguntas_cobrancas": 26,
+          "homenagens": 33,
+          "propostas_lei": 61,
+          "outros": 2
+        }
       },
       "votacoes_nominais": {
         "total": 6,
@@ -656,7 +705,14 @@
             "descricao": "Projeto de Lei Complementar",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 122,
+          "perguntas_cobrancas": 44,
+          "homenagens": 20,
+          "propostas_lei": 29,
+          "outros": 0
+        }
       },
       "votacoes_nominais": {
         "total": 1,
@@ -741,7 +797,14 @@
             "descricao": "Ata de Audiência Pública",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 453,
+          "perguntas_cobrancas": 34,
+          "homenagens": 16,
+          "propostas_lei": 15,
+          "outros": 1
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -831,7 +894,14 @@
             "descricao": "Ata de Audiência Pública",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 292,
+          "perguntas_cobrancas": 47,
+          "homenagens": 14,
+          "propostas_lei": 34,
+          "outros": 1
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -921,7 +991,14 @@
             "descricao": "Ata de Audiência Pública",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 323,
+          "perguntas_cobrancas": 15,
+          "homenagens": 40,
+          "propostas_lei": 18,
+          "outros": 3
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -1011,7 +1088,14 @@
             "descricao": "Ata de Sessão Especial",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 1076,
+          "perguntas_cobrancas": 23,
+          "homenagens": 20,
+          "propostas_lei": 8,
+          "outros": 2
+        }
       },
       "votacoes_nominais": {
         "total": 6,
@@ -1101,7 +1185,14 @@
             "descricao": "Ata de Audiência Pública",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 193,
+          "perguntas_cobrancas": 26,
+          "homenagens": 44,
+          "propostas_lei": 23,
+          "outros": 4
+        }
       },
       "votacoes_nominais": {
         "total": 9,
@@ -1181,7 +1272,14 @@
             "descricao": "Ata de Sessão Especial",
             "total": 2
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 136,
+          "perguntas_cobrancas": 0,
+          "homenagens": 10,
+          "propostas_lei": 8,
+          "outros": 2
+        }
       },
       "votacoes_nominais": {
         "total": 9,
@@ -1256,7 +1354,14 @@
             "descricao": "Moção",
             "total": 4
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 855,
+          "perguntas_cobrancas": 1,
+          "homenagens": 15,
+          "propostas_lei": 12,
+          "outros": 0
+        }
       },
       "votacoes_nominais": {
         "total": 5,
@@ -1336,7 +1441,14 @@
             "descricao": "Indicação",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 45,
+          "perguntas_cobrancas": 0,
+          "homenagens": 16,
+          "propostas_lei": 2,
+          "outros": 0
+        }
       },
       "votacoes_nominais": {
         "total": 8,
@@ -1421,7 +1533,14 @@
             "descricao": "Ata de Sessão Especial",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 400,
+          "perguntas_cobrancas": 10,
+          "homenagens": 28,
+          "propostas_lei": 6,
+          "outros": 1
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -1506,7 +1625,14 @@
             "descricao": "Ata de Sessão",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 409,
+          "perguntas_cobrancas": 1,
+          "homenagens": 20,
+          "propostas_lei": 2,
+          "outros": 3
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -1586,7 +1712,14 @@
             "descricao": "Projeto de Decreto Legislativo",
             "total": 4
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 150,
+          "perguntas_cobrancas": 18,
+          "homenagens": 9,
+          "propostas_lei": 12,
+          "outros": 0
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -1666,7 +1799,14 @@
             "descricao": "Relatórios",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 207,
+          "perguntas_cobrancas": 0,
+          "homenagens": 31,
+          "propostas_lei": 12,
+          "outros": 0
+        }
       },
       "votacoes_nominais": {
         "total": 6,
@@ -1751,7 +1891,14 @@
             "descricao": "Ata de Sessão Especial",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 107,
+          "perguntas_cobrancas": 52,
+          "homenagens": 6,
+          "propostas_lei": 6,
+          "outros": 1
+        }
       },
       "votacoes_nominais": {
         "total": 5,
@@ -1826,7 +1973,14 @@
             "descricao": "Projeto de Decreto Legislativo",
             "total": 2
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 188,
+          "perguntas_cobrancas": 0,
+          "homenagens": 12,
+          "propostas_lei": 6,
+          "outros": 0
+        }
       },
       "votacoes_nominais": {
         "total": 2,
@@ -1906,7 +2060,14 @@
             "descricao": "Pedido de Informações",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 614,
+          "perguntas_cobrancas": 3,
+          "homenagens": 21,
+          "propostas_lei": 3,
+          "outros": 0
+        }
       },
       "votacoes_nominais": {
         "total": 9,
@@ -1996,7 +2157,14 @@
             "descricao": "Projeto de Resolução",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 351,
+          "perguntas_cobrancas": 17,
+          "homenagens": 28,
+          "propostas_lei": 8,
+          "outros": 1
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -2071,7 +2239,14 @@
             "descricao": "Projeto de Decreto Legislativo",
             "total": 2
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 147,
+          "perguntas_cobrancas": 0,
+          "homenagens": 26,
+          "propostas_lei": 5,
+          "outros": 0
+        }
       },
       "votacoes_nominais": {
         "total": 6,

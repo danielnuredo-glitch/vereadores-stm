@@ -486,6 +486,66 @@
     padding: 18px 20px;
     overflow-y: auto;
   }
+  /* Grupos clicáveis de propostas dentro da ficha do vereador */
+  #vstm-app .vstm-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  #vstm-app .vstm-group-card {
+    text-align: left;
+    background: var(--vstm-bg);
+    border: 1.5px solid var(--vstm-border);
+    border-radius: 10px;
+    padding: 10px 11px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    color: var(--vstm-text);
+  }
+  #vstm-app .vstm-group-card:hover {
+    border-color: var(--vstm-navy-2);
+    background: #fff;
+  }
+  #vstm-app .vstm-group-card.active {
+    border-color: var(--vstm-navy);
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(15, 41, 66, 0.12);
+  }
+  #vstm-app .vstm-group-card strong {
+    display: block;
+    font-size: 1.15rem;
+    color: var(--vstm-navy);
+    line-height: 1.2;
+  }
+  #vstm-app .vstm-group-card span {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--vstm-text);
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+  #vstm-app .vstm-group-card small {
+    display: block;
+    font-size: 0.69rem;
+    color: var(--vstm-muted);
+    margin-top: 3px;
+    line-height: 1.25;
+  }
+  body.dark-mode #vstm-app .vstm-group-card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+  body.dark-mode #vstm-app .vstm-group-card strong,
+  body.dark-mode #vstm-app .vstm-group-card span {
+    color: #f1f5f9;
+  }
+  body.dark-mode #vstm-app .vstm-group-card.active {
+    background: #172554;
+    border-color: #60a5fa;
+  }
   #vstm-app .vstm-prop-item {
     border: 1px solid var(--vstm-border);
     border-radius: 10px;
@@ -568,6 +628,35 @@
   if (!root) return;
   document.body.classList.add('vstm-fullwidth-page');
 
+  const GRUPOS_PROPOSTAS = [
+    {
+      chave: 'melhorias_bairros',
+      nome: 'Pedidos de melhoria nos bairros',
+      desc: 'Obras, ruas, iluminação, água, escolas e saúde'
+    },
+    {
+      chave: 'perguntas_cobrancas',
+      nome: 'Perguntas e cobranças',
+      desc: 'Pedidos de informação, fiscalização e audiências'
+    },
+    {
+      chave: 'homenagens',
+      nome: 'Homenagens',
+      desc: 'Parabéns, pesar, títulos, nome de rua e datas'
+    },
+    {
+      chave: 'propostas_lei',
+      nome: 'Propostas de lei',
+      desc: 'Projetos de lei, emendas e resoluções'
+    },
+    {
+      chave: 'outros',
+      nome: 'Outros',
+      desc: 'Atas, pautas e demais registros'
+    }
+  ];
+  const GRUPO_BY_CHAVE = Object.fromEntries(GRUPOS_PROPOSTAS.map((g) => [g.chave, g]));
+
   const state = {
     resumo: null,
     votacoes: [],
@@ -579,7 +668,7 @@
     modalTab: 'proposicoes',
     modalBuscaProp: '',
     modalAnoProp: '',
-    modalTipoProp: '',
+    modalGrupoProp: '',
     modalPropLimit: 30,
     cacheDetalhes: new Map()
   };
@@ -825,7 +914,16 @@
         </p>
         <ul style="padding-left:20px;margin:10px 0;">
           <li><strong>Presença nas sessões:</strong> calculada sobre todas as sessões plenárias da 20ª Legislatura (2025–2026) que possuem registro oficial de frequência no SAPL, cruzando presença na abertura, presença na Ordem do Dia e justificativas de ausência.</li>
-          <li><strong>Proposições apresentadas:</strong> inclui todas as matérias legislativas (Projetos de Lei, Requerimentos, Indicações, Moções, Pedidos de Informação etc.) vinculadas oficialmente à autoria ou coautoria do vereador no SAPL, com link direto para o documento oficial e PDF original.</li>
+          <li><strong>Proposições apresentadas:</strong> inclui todas as matérias legislativas vinculadas oficialmente à autoria ou coautoria do vereador no SAPL, com link direto para o documento oficial e PDF original.</li>
+          <li><strong>Classificação em 5 grupos (regra única aplicada a todos os vereadores, em ordem de prioridade):</strong>
+            <ol style="padding-left:18px;margin:6px 0;">
+              <li><strong>Homenagens:</strong> todas as Moções e qualquer projeto/pedido cuja ementa trate de parabéns, aplausos, pesar, título honorífico/cidadão, nome de rua/denominação ou data comemorativa/dia municipal.</li>
+              <li><strong>Perguntas e cobranças:</strong> todos os Pedidos de Informação e requerimentos/indicações que peçam esclarecimentos, documentos, prestação de contas, fiscalização, auditoria ou audiência pública.</li>
+              <li><strong>Propostas de lei:</strong> Projetos de Lei Ordinária, Lei Complementar, Emenda à Lei Orgânica, Resolução, Emendas e Decretos Legislativos que não se enquadrem em Homenagens.</li>
+              <li><strong>Pedidos de melhoria nos bairros:</strong> Requerimentos e Indicações voltados a obras, ruas, iluminação, água, escolas, postos de saúde e serviços públicos nos bairros e comunidades.</li>
+              <li><strong>Outros:</strong> atas, pautas e demais documentos administrativos fora das categorias acima.</li>
+            </ol>
+          </li>
           <li><strong>Como votou:</strong> exibe todas as <em>votações nominais</em> registradas individualmente no SAPL. Na Câmara de Santarém, a maioria das deliberações ocorre por <em>votação simbólica</em>, na qual o sistema oficial registra apenas o placar agregado (ex.: "Aprovado por unanimidade"), sem discriminar o voto individual de cada parlamentar.</li>
         </ul>
         <p style="margin-bottom:0;font-size:0.86rem;color:var(--vstm-muted);">
@@ -843,52 +941,72 @@
     if (v._loading) {
       bodyHtml = `<div class="vstm-loading"><div class="vstm-spinner"></div><p>Carregando ficha oficial de ${esc(v.nome_parlamentar)}...</p></div>`;
     } else if (state.modalTab === 'proposicoes') {
-      const tipos = v.proposicoes.por_tipo || [];
+      const porGrupo = v.proposicoes.por_grupo || {};
       let props = v.proposicoes_lista || [];
       if (state.modalAnoProp) props = props.filter((p) => String(p.ano) === state.modalAnoProp);
-      if (state.modalTipoProp) props = props.filter((p) => p.tipo_sigla === state.modalTipoProp);
+      if (state.modalGrupoProp) props = props.filter((p) => (p.grupo || 'outros') === state.modalGrupoProp);
       if (state.modalBuscaProp.trim()) {
         const q = state.modalBuscaProp.trim().toLowerCase();
         props = props.filter(
           (p) =>
             (p.ementa || '').toLowerCase().includes(q) ||
-            `${p.tipo_sigla} ${p.numero}/${p.ano}`.toLowerCase().includes(q)
+            `${p.tipo_sigla} ${p.tipo_descricao} ${p.numero}/${p.ano}`.toLowerCase().includes(q)
         );
       }
       const visiveis = props.slice(0, state.modalPropLimit);
+      const grupoAtivo = state.modalGrupoProp ? GRUPO_BY_CHAVE[state.modalGrupoProp] : null;
 
       bodyHtml = `
-        <div class="vstm-meta-row" style="margin-bottom:12px;">
-          ${tipos.slice(0, 8).map((t) => `<span class="vstm-pill">${esc(t.sigla)}: ${t.total}</span>`).join('')}
+        <p style="font-size:0.82rem;color:var(--vstm-muted);margin:0 0 8px;">
+          Clique em um grupo abaixo para abrir e ler proposta por proposta:
+        </p>
+        <div class="vstm-group-grid">
+          ${GRUPOS_PROPOSTAS.map((g) => {
+            const count = porGrupo[g.chave] || 0;
+            const isActive = state.modalGrupoProp === g.chave;
+            return `
+              <button type="button" class="vstm-group-card ${isActive ? 'active' : ''}" data-mgrupo="${esc(g.chave)}">
+                <strong>${count.toLocaleString('pt-BR')}</strong>
+                <span>${esc(g.nome)}</span>
+                <small>${esc(g.desc)}</small>
+              </button>
+            `;
+          }).join('')}
         </div>
+
         <div class="vstm-controls">
-          <input id="vstm-m-busca" class="vstm-input" type="search" placeholder="Filtrar ementa ou número..." value="${esc(state.modalBuscaProp)}" />
-          <select id="vstm-m-ano" class="vstm-select" style="flex:0 1 130px;">
-            <option value="">Todos anos</option>
+          <input id="vstm-m-busca" class="vstm-input" type="search" placeholder="Buscar assunto (ex.: asfalto, escola, saúde)..." value="${esc(state.modalBuscaProp)}" />
+          <select id="vstm-m-ano" class="vstm-select" style="flex:0 1 135px;">
+            <option value="">2025 e 2026</option>
             ${state.resumo.anos_coletados.map((a) => `<option value="${a}" ${state.modalAnoProp === String(a) ? 'selected' : ''}>${a}</option>`).join('')}
           </select>
-          <select id="vstm-m-tipo" class="vstm-select" style="flex:0 1 190px;">
-            <option value="">Todos os tipos</option>
-            ${tipos.map((t) => `<option value="${esc(t.sigla)}" ${state.modalTipoProp === t.sigla ? 'selected' : ''}>${esc(t.descricao)} (${t.total})</option>`).join('')}
-          </select>
+          ${grupoAtivo ? `<button type="button" id="vstm-m-limpar-grupo" class="vstm-btn vstm-btn-outline" style="width:auto;padding:8px 12px;">Mostrar todos (${v.proposicoes.total})</button>` : ''}
         </div>
+
         <p style="font-size:0.82rem;color:var(--vstm-muted);margin:0 0 10px;">
-          Exibindo ${visiveis.length} de ${props.length} proposições encontradas.
+          ${grupoAtivo ? `Grupo aberto: <strong>${esc(grupoAtivo.nome)}</strong> • ` : ''}
+          Exibindo ${visiveis.length} de ${props.length} propostas encontradas.
         </p>
-        ${visiveis.map((p) => `
-          <div class="vstm-prop-item">
-            <div class="vstm-prop-top">
-              <strong>${esc(p.tipo_descricao)} nº ${p.numero}/${p.ano}</strong>
-              <span style="color:var(--vstm-muted);">${formatDateBr(p.data_apresentacao)}</span>
+        ${visiveis.length === 0 ? `<p style="color:var(--vstm-muted);padding:12px 0;">Nenhuma proposta neste filtro.</p>` : visiveis.map((p) => {
+          const gInfo = GRUPO_BY_CHAVE[p.grupo || 'outros'] || GRUPO_BY_CHAVE.outros;
+          return `
+            <div class="vstm-prop-item">
+              <div class="vstm-prop-top">
+                <span>
+                  <span class="vstm-pill" style="margin-right:6px;">${esc(gInfo.nome)}</span>
+                  <strong>${esc(p.tipo_descricao)} nº ${p.numero}/${p.ano}</strong>
+                </span>
+                <span style="color:var(--vstm-muted);">${formatDateBr(p.data_apresentacao)}</span>
+              </div>
+              <p class="vstm-prop-ementa">${esc(p.ementa || 'Sem ementa registrada no SAPL.')}</p>
+              <div class="vstm-prop-links">
+                <a href="${esc(p.sapl_url)}" target="_blank" rel="noopener">Ver no SAPL ↗</a>
+                ${p.pdf_url ? `<a href="${esc(p.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial ↗</a>` : ''}
+              </div>
             </div>
-            <p class="vstm-prop-ementa">${esc(p.ementa || 'Sem ementa registrada no SAPL.')}</p>
-            <div class="vstm-prop-links">
-              <a href="${esc(p.sapl_url)}" target="_blank" rel="noopener">Ver no SAPL ↗</a>
-              ${p.pdf_url ? `<a href="${esc(p.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial ↗</a>` : ''}
-            </div>
-          </div>
-        `).join('')}
-        ${props.length > visiveis.length ? `<button id="vstm-m-more" class="vstm-btn vstm-btn-outline">Carregar mais proposições</button>` : ''}
+          `;
+        }).join('')}
+        ${props.length > visiveis.length ? `<button id="vstm-m-more" class="vstm-btn vstm-btn-outline">Carregar mais propostas</button>` : ''}
       `;
     } else if (state.modalTab === 'presenca') {
       const anos = Object.entries(v.presenca.por_ano || {});
@@ -983,7 +1101,7 @@
     state.modalTab = 'proposicoes';
     state.modalBuscaProp = '';
     state.modalAnoProp = '';
-    state.modalTipoProp = '';
+    state.modalGrupoProp = '';
     state.modalPropLimit = 30;
 
     if (state.cacheDetalhes.has(basic.id)) {
@@ -1104,10 +1222,18 @@
         render();
       });
     }
-    const mTipo = root.querySelector('#vstm-m-tipo');
-    if (mTipo) {
-      mTipo.addEventListener('change', (e) => {
-        state.modalTipoProp = e.target.value;
+    root.querySelectorAll('[data-mgrupo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const g = btn.getAttribute('data-mgrupo');
+        state.modalGrupoProp = state.modalGrupoProp === g ? '' : g;
+        state.modalPropLimit = 30;
+        render();
+      });
+    });
+    const mLimparGrupo = root.querySelector('#vstm-m-limpar-grupo');
+    if (mLimparGrupo) {
+      mLimparGrupo.addEventListener('click', () => {
+        state.modalGrupoProp = '';
         state.modalPropLimit = 30;
         render();
       });
