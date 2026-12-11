@@ -49,7 +49,7 @@
     margin-right: auto !important;
   }
 
-  #vstm-app {
+  #vstm-app, #vstm-modal-root {
     --vstm-navy: #0f2942;
     --vstm-navy-2: #1a3d5e;
     --vstm-green: #0d7a5f;
@@ -73,7 +73,7 @@
     box-sizing: border-box;
   }
   /* Suporte automático ao modo escuro (body.dark-mode) do tema */
-  body.dark-mode #vstm-app {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) {
     --vstm-bg: #1e293b;
     --vstm-card: #0f172a;
     --vstm-border: #334155;
@@ -83,52 +83,52 @@
     --vstm-red-bg: rgba(185, 28, 28, 0.22);
     --vstm-amber-bg: rgba(180, 83, 9, 0.22);
   }
-  body.dark-mode #vstm-app .vstm-name,
-  body.dark-mode #vstm-app .vstm-mini-stat strong,
-  body.dark-mode #vstm-app .vstm-vote-title,
-  body.dark-mode #vstm-app .vstm-tab.active,
-  body.dark-mode #vstm-app .vstm-tab:hover,
-  body.dark-mode #vstm-app a {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-name,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mini-stat strong,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-vote-title,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-tab.active,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-tab:hover,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) a {
     color: #f1f5f9;
   }
-  body.dark-mode #vstm-app .vstm-input,
-  body.dark-mode #vstm-app .vstm-select,
-  body.dark-mode #vstm-app .vstm-vote-card,
-  body.dark-mode #vstm-app .vstm-prop-item,
-  body.dark-mode #vstm-app .vstm-modal {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-input,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-select,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-vote-card,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-prop-item,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-modal {
     background: #0f172a;
     color: #e2e8f0;
     border-color: #334155;
   }
-  body.dark-mode #vstm-app .vstm-pill {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-pill {
     background: #334155;
     color: #e2e8f0;
   }
-  body.dark-mode #vstm-app .vstm-notice {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-notice {
     background: rgba(180, 83, 9, 0.18);
     border-color: rgba(251, 191, 36, 0.35);
     color: #fde68a;
   }
-  #vstm-app *, #vstm-app *::before, #vstm-app *::after {
+  :is(#vstm-app, #vstm-modal-root) *, :is(#vstm-app, #vstm-modal-root) *::before, :is(#vstm-app, #vstm-modal-root) *::after {
     box-sizing: border-box;
   }
-  #vstm-app a {
+  :is(#vstm-app, #vstm-modal-root) a {
     color: var(--vstm-navy-2);
     text-decoration: none;
   }
-  #vstm-app a:hover {
+  :is(#vstm-app, #vstm-modal-root) a:hover {
     text-decoration: underline;
   }
 
   /* Loading & Error */
-  #vstm-app .vstm-loading, #vstm-app .vstm-error {
+  :is(#vstm-app, #vstm-modal-root) .vstm-loading, :is(#vstm-app, #vstm-modal-root) .vstm-error {
     text-align: center;
     padding: 48px 20px;
     background: var(--vstm-bg);
     border: 1px solid var(--vstm-border);
     border-radius: var(--vstm-radius);
   }
-  #vstm-app .vstm-spinner {
+  :is(#vstm-app, #vstm-modal-root) .vstm-spinner {
     width: 36px;
     height: 36px;
     border: 3px solid var(--vstm-border);
@@ -140,33 +140,33 @@
   @keyframes vstmSpin { to { transform: rotate(360deg); } }
 
   /* Header */
-  #vstm-app .vstm-hero {
+  :is(#vstm-app, #vstm-modal-root) .vstm-hero {
     background: linear-gradient(135deg, var(--vstm-navy) 0%, var(--vstm-navy-2) 100%);
     color: #fff;
     padding: 24px 24px 20px;
     border-radius: var(--vstm-radius);
     margin-bottom: 18px;
   }
-  #vstm-app .vstm-hero-top {
+  :is(#vstm-app, #vstm-modal-root) .vstm-hero-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
   }
-  #vstm-app .vstm-hero h2 {
+  :is(#vstm-app, #vstm-modal-root) .vstm-hero h2 {
     margin: 0 0 6px;
     font-size: 1.45rem;
     font-weight: 700;
     color: #fff;
     line-height: 1.25;
   }
-  #vstm-app .vstm-hero p {
+  :is(#vstm-app, #vstm-modal-root) .vstm-hero p {
     margin: 0;
     font-size: 0.92rem;
     color: rgba(255,255,255,0.85);
   }
-  #vstm-app .vstm-badge-official {
+  :is(#vstm-app, #vstm-modal-root) .vstm-badge-official {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -178,39 +178,39 @@
     border-radius: 999px;
     white-space: nowrap;
   }
-  #vstm-app .vstm-kpis {
+  :is(#vstm-app, #vstm-modal-root) .vstm-kpis {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     margin-top: 18px;
   }
-  #vstm-app .vstm-kpi {
+  :is(#vstm-app, #vstm-modal-root) .vstm-kpi {
     background: rgba(255,255,255,0.1);
     border: 1px solid rgba(255,255,255,0.15);
     border-radius: 10px;
     padding: 12px 14px;
   }
-  #vstm-app .vstm-kpi-val {
+  :is(#vstm-app, #vstm-modal-root) .vstm-kpi-val {
     font-size: 1.35rem;
     font-weight: 700;
     color: #fff;
     line-height: 1.2;
   }
-  #vstm-app .vstm-kpi-lbl {
+  :is(#vstm-app, #vstm-modal-root) .vstm-kpi-lbl {
     font-size: 0.76rem;
     color: rgba(255,255,255,0.8);
     margin-top: 2px;
   }
 
   /* Main Tabs */
-  #vstm-app .vstm-tabs {
+  :is(#vstm-app, #vstm-modal-root) .vstm-tabs {
     display: flex;
     gap: 8px;
     border-bottom: 2px solid var(--vstm-border);
     margin-bottom: 18px;
     flex-wrap: wrap;
   }
-  #vstm-app .vstm-tab {
+  :is(#vstm-app, #vstm-modal-root) .vstm-tab {
     background: transparent;
     border: none;
     padding: 10px 16px;
@@ -222,22 +222,22 @@
     margin-bottom: -2px;
     transition: color 0.15s, border-color 0.15s;
   }
-  #vstm-app .vstm-tab:hover {
+  :is(#vstm-app, #vstm-modal-root) .vstm-tab:hover {
     color: var(--vstm-navy);
   }
-  #vstm-app .vstm-tab.active {
+  :is(#vstm-app, #vstm-modal-root) .vstm-tab.active {
     color: var(--vstm-navy);
     border-bottom-color: var(--vstm-green);
   }
 
   /* Controls */
-  #vstm-app .vstm-controls {
+  :is(#vstm-app, #vstm-modal-root) .vstm-controls {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 16px;
   }
-  #vstm-app .vstm-input, #vstm-app .vstm-select {
+  :is(#vstm-app, #vstm-modal-root) .vstm-input, :is(#vstm-app, #vstm-modal-root) .vstm-select {
     padding: 9px 12px;
     border: 1px solid var(--vstm-border);
     border-radius: 8px;
@@ -245,20 +245,20 @@
     background: #fff;
     color: var(--vstm-text);
   }
-  #vstm-app .vstm-input {
+  :is(#vstm-app, #vstm-modal-root) .vstm-input {
     flex: 1 1 220px;
   }
-  #vstm-app .vstm-select {
+  :is(#vstm-app, #vstm-modal-root) .vstm-select {
     flex: 0 1 200px;
   }
 
   /* Cards Grid (3 colunas perfeitas nos 940px do site) */
-  #vstm-app .vstm-grid {
+  :is(#vstm-app, #vstm-modal-root) .vstm-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 14px;
   }
-  #vstm-app .vstm-card {
+  :is(#vstm-app, #vstm-modal-root) .vstm-card {
     background: var(--vstm-card);
     border: 1px solid var(--vstm-border);
     border-radius: var(--vstm-radius);
@@ -268,16 +268,16 @@
     gap: 12px;
     transition: box-shadow 0.15s, border-color 0.15s;
   }
-  #vstm-app .vstm-card:hover {
+  :is(#vstm-app, #vstm-modal-root) .vstm-card:hover {
     border-color: #cbd5e1;
     box-shadow: 0 6px 18px rgba(15, 41, 66, 0.07);
   }
-  #vstm-app .vstm-card-head {
+  :is(#vstm-app, #vstm-modal-root) .vstm-card-head {
     display: flex;
     align-items: center;
     gap: 12px;
   }
-  #vstm-app .vstm-avatar {
+  :is(#vstm-app, #vstm-modal-root) .vstm-avatar {
     width: 56px;
     height: 56px;
     border-radius: 50%;
@@ -287,7 +287,7 @@
     flex-shrink: 0;
     border: 2px solid var(--vstm-border);
   }
-  #vstm-app .vstm-avatar-fallback {
+  :is(#vstm-app, #vstm-modal-root) .vstm-avatar-fallback {
     width: 56px;
     height: 56px;
     border-radius: 50%;
@@ -300,20 +300,20 @@
     font-size: 1rem;
     flex-shrink: 0;
   }
-  #vstm-app .vstm-name {
+  :is(#vstm-app, #vstm-modal-root) .vstm-name {
     margin: 0;
     font-size: 1rem;
     font-weight: 700;
     color: var(--vstm-navy);
     line-height: 1.25;
   }
-  #vstm-app .vstm-meta-row {
+  :is(#vstm-app, #vstm-modal-root) .vstm-meta-row {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 4px;
   }
-  #vstm-app .vstm-pill {
+  :is(#vstm-app, #vstm-modal-root) .vstm-pill {
     display: inline-block;
     font-size: 0.72rem;
     font-weight: 700;
@@ -322,55 +322,55 @@
     background: #e2e8f0;
     color: var(--vstm-navy);
   }
-  #vstm-app .vstm-pill-green { background: var(--vstm-green-bg); color: var(--vstm-green); }
-  #vstm-app .vstm-pill-red { background: var(--vstm-red-bg); color: var(--vstm-red); }
-  #vstm-app .vstm-pill-amber { background: var(--vstm-amber-bg); color: var(--vstm-amber); }
+  :is(#vstm-app, #vstm-modal-root) .vstm-pill-green { background: var(--vstm-green-bg); color: var(--vstm-green); }
+  :is(#vstm-app, #vstm-modal-root) .vstm-pill-red { background: var(--vstm-red-bg); color: var(--vstm-red); }
+  :is(#vstm-app, #vstm-modal-root) .vstm-pill-amber { background: var(--vstm-amber-bg); color: var(--vstm-amber); }
 
   /* Progress bar */
-  #vstm-app .vstm-presenca-box {
+  :is(#vstm-app, #vstm-modal-root) .vstm-presenca-box {
     background: var(--vstm-bg);
     border-radius: 8px;
     padding: 10px 12px;
   }
-  #vstm-app .vstm-presenca-top {
+  :is(#vstm-app, #vstm-modal-root) .vstm-presenca-top {
     display: flex;
     justify-content: space-between;
     font-size: 0.82rem;
     margin-bottom: 6px;
   }
-  #vstm-app .vstm-bar-bg {
+  :is(#vstm-app, #vstm-modal-root) .vstm-bar-bg {
     height: 7px;
     background: #e2e8f0;
     border-radius: 999px;
     overflow: hidden;
   }
-  #vstm-app .vstm-bar-fill {
+  :is(#vstm-app, #vstm-modal-root) .vstm-bar-fill {
     height: 100%;
     background: var(--vstm-green);
     border-radius: 999px;
   }
-  #vstm-app .vstm-mini-stats {
+  :is(#vstm-app, #vstm-modal-root) .vstm-mini-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     text-align: center;
   }
-  #vstm-app .vstm-mini-stat {
+  :is(#vstm-app, #vstm-modal-root) .vstm-mini-stat {
     background: var(--vstm-bg);
     border-radius: 8px;
     padding: 8px 6px;
   }
-  #vstm-app .vstm-mini-stat strong {
+  :is(#vstm-app, #vstm-modal-root) .vstm-mini-stat strong {
     display: block;
     font-size: 1rem;
     color: var(--vstm-navy);
   }
-  #vstm-app .vstm-mini-stat span {
+  :is(#vstm-app, #vstm-modal-root) .vstm-mini-stat span {
     font-size: 0.72rem;
     color: var(--vstm-muted);
   }
 
-  #vstm-app .vstm-btn {
+  :is(#vstm-app, #vstm-modal-root) .vstm-btn {
     width: 100%;
     padding: 9px 12px;
     border-radius: 8px;
@@ -382,19 +382,19 @@
     cursor: pointer;
     transition: background 0.15s;
   }
-  #vstm-app .vstm-btn:hover {
+  :is(#vstm-app, #vstm-modal-root) .vstm-btn:hover {
     background: var(--vstm-navy-2);
   }
-  #vstm-app .vstm-btn-outline {
+  :is(#vstm-app, #vstm-modal-root) .vstm-btn-outline {
     background: #fff;
     color: var(--vstm-navy);
   }
-  #vstm-app .vstm-btn-outline:hover {
+  :is(#vstm-app, #vstm-modal-root) .vstm-btn-outline:hover {
     background: var(--vstm-bg);
   }
 
   /* Notice Box */
-  #vstm-app .vstm-notice {
+  :is(#vstm-app, #vstm-modal-root) .vstm-notice {
     background: #fffbeb;
     border: 1px solid #fde68a;
     color: #78350f;
@@ -405,32 +405,32 @@
   }
 
   /* Votacoes Nominais Cards */
-  #vstm-app .vstm-vote-card {
+  :is(#vstm-app, #vstm-modal-root) .vstm-vote-card {
     background: #fff;
     border: 1px solid var(--vstm-border);
     border-radius: var(--vstm-radius);
     padding: 16px;
     margin-bottom: 12px;
   }
-  #vstm-app .vstm-vote-head {
+  :is(#vstm-app, #vstm-modal-root) .vstm-vote-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
     flex-wrap: wrap;
   }
-  #vstm-app .vstm-vote-title {
+  :is(#vstm-app, #vstm-modal-root) .vstm-vote-title {
     margin: 0 0 4px;
     font-size: 1rem;
     font-weight: 700;
     color: var(--vstm-navy);
   }
-  #vstm-app .vstm-vote-sub {
+  :is(#vstm-app, #vstm-modal-root) .vstm-vote-sub {
     font-size: 0.82rem;
     color: var(--vstm-muted);
     margin: 0;
   }
-  #vstm-app .vstm-vote-list {
+  :is(#vstm-app, #vstm-modal-root) .vstm-vote-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 6px;
@@ -438,7 +438,7 @@
     padding-top: 12px;
     border-top: 1px solid var(--vstm-border);
   }
-  #vstm-app .vstm-vote-item {
+  :is(#vstm-app, #vstm-modal-root) .vstm-vote-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -450,17 +450,24 @@
   }
 
   /* Modal / Ficha do Vereador */
-  #vstm-app .vstm-modal-backdrop {
+  :is(#vstm-app, #vstm-modal-root) .vstm-modal-backdrop {
     position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.6);
-    z-index: 99999;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 2147483000;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 12px;
+    overscroll-behavior: contain;
   }
-  #vstm-app .vstm-modal {
+  :is(#vstm-app, #vstm-modal-root) .vstm-modal {
     background: #fff;
     border-radius: 14px;
     width: 100%;
@@ -471,7 +478,7 @@
     overflow: hidden;
     box-shadow: 0 20px 50px rgba(0,0,0,0.28);
   }
-  #vstm-app .vstm-modal-header {
+  :is(#vstm-app, #vstm-modal-root) .vstm-modal-header {
     padding: 16px 20px;
     background: var(--vstm-navy);
     color: #fff;
@@ -480,7 +487,7 @@
     align-items: center;
     gap: 12px;
   }
-  #vstm-app .vstm-modal-close {
+  :is(#vstm-app, #vstm-modal-root) .vstm-modal-close {
     background: rgba(255,255,255,0.16);
     border: none;
     color: #fff;
@@ -491,18 +498,20 @@
     cursor: pointer;
     flex-shrink: 0;
   }
-  #vstm-app .vstm-modal-body {
-    padding: 18px 20px;
+  :is(#vstm-app, #vstm-modal-root) .vstm-modal-body {
+    padding: 16px 18px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
   /* Grupos clicáveis de propostas dentro da ficha do vereador */
-  #vstm-app .vstm-group-grid {
+  :is(#vstm-app, #vstm-modal-root) .vstm-group-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 8px;
     margin-bottom: 14px;
   }
-  #vstm-app .vstm-group-card {
+  :is(#vstm-app, #vstm-modal-root) .vstm-group-card {
     text-align: left;
     background: var(--vstm-bg);
     border: 1.5px solid var(--vstm-border);
@@ -512,22 +521,22 @@
     transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     color: var(--vstm-text);
   }
-  #vstm-app .vstm-group-card:hover {
+  :is(#vstm-app, #vstm-modal-root) .vstm-group-card:hover {
     border-color: var(--vstm-navy-2);
     background: #fff;
   }
-  #vstm-app .vstm-group-card.active {
+  :is(#vstm-app, #vstm-modal-root) .vstm-group-card.active {
     border-color: var(--vstm-navy);
     background: #eff6ff;
     box-shadow: 0 0 0 2px rgba(15, 41, 66, 0.12);
   }
-  #vstm-app .vstm-group-card strong {
+  :is(#vstm-app, #vstm-modal-root) .vstm-group-card strong {
     display: block;
     font-size: 1.15rem;
     color: var(--vstm-navy);
     line-height: 1.2;
   }
-  #vstm-app .vstm-group-card span {
+  :is(#vstm-app, #vstm-modal-root) .vstm-group-card span {
     display: block;
     font-size: 0.78rem;
     font-weight: 700;
@@ -535,34 +544,34 @@
     margin-top: 2px;
     line-height: 1.25;
   }
-  #vstm-app .vstm-group-card small {
+  :is(#vstm-app, #vstm-modal-root) .vstm-group-card small {
     display: block;
     font-size: 0.69rem;
     color: var(--vstm-muted);
     margin-top: 3px;
     line-height: 1.25;
   }
-  body.dark-mode #vstm-app .vstm-group-card {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-group-card {
     background: #1e293b;
     border-color: #334155;
     color: #e2e8f0;
   }
-  body.dark-mode #vstm-app .vstm-group-card strong,
-  body.dark-mode #vstm-app .vstm-group-card span {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-group-card strong,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-group-card span {
     color: #f1f5f9;
   }
-  body.dark-mode #vstm-app .vstm-group-card.active {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-group-card.active {
     background: #172554;
     border-color: #60a5fa;
   }
-  #vstm-app .vstm-prop-item {
+  :is(#vstm-app, #vstm-modal-root) .vstm-prop-item {
     border: 1px solid var(--vstm-border);
     border-radius: 10px;
     padding: 12px 14px;
     margin-bottom: 10px;
     background: #fff;
   }
-  #vstm-app .vstm-prop-top {
+  :is(#vstm-app, #vstm-modal-root) .vstm-prop-top {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -570,42 +579,42 @@
     margin-bottom: 6px;
     font-size: 0.82rem;
   }
-  #vstm-app .vstm-prop-ementa {
+  :is(#vstm-app, #vstm-modal-root) .vstm-prop-ementa {
     margin: 0 0 8px;
     font-size: 0.88rem;
     color: var(--vstm-text);
   }
-  #vstm-app .vstm-prop-links {
+  :is(#vstm-app, #vstm-modal-root) .vstm-prop-links {
     display: flex;
     gap: 12px;
     font-size: 0.82rem;
     font-weight: 600;
   }
-  #vstm-app .vstm-table {
+  :is(#vstm-app, #vstm-modal-root) .vstm-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.86rem;
     margin-bottom: 14px;
   }
-  #vstm-app .vstm-table th, #vstm-app .vstm-table td {
+  :is(#vstm-app, #vstm-modal-root) .vstm-table th, :is(#vstm-app, #vstm-modal-root) .vstm-table td {
     text-align: left;
     padding: 8px 10px;
     border-bottom: 1px solid var(--vstm-border);
   }
-  #vstm-app .vstm-table th {
+  :is(#vstm-app, #vstm-modal-root) .vstm-table th {
     background: var(--vstm-bg);
     color: var(--vstm-navy);
     font-weight: 700;
   }
 
   /* Chips rápidos e sub-abas de busca por bairro/rua */
-  #vstm-app .vstm-subtabs {
+  :is(#vstm-app, #vstm-modal-root) .vstm-subtabs {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
     margin-bottom: 14px;
   }
-  #vstm-app .vstm-subtab {
+  :is(#vstm-app, #vstm-modal-root) .vstm-subtab {
     padding: 8px 14px;
     border-radius: 999px;
     border: 1px solid var(--vstm-border);
@@ -616,18 +625,18 @@
     cursor: pointer;
     transition: all 0.15s;
   }
-  #vstm-app .vstm-subtab.active {
+  :is(#vstm-app, #vstm-modal-root) .vstm-subtab.active {
     background: var(--vstm-navy);
     border-color: var(--vstm-navy);
     color: #fff;
   }
-  #vstm-app .vstm-chips {
+  :is(#vstm-app, #vstm-modal-root) .vstm-chips {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 14px;
   }
-  #vstm-app .vstm-chip {
+  :is(#vstm-app, #vstm-modal-root) .vstm-chip {
     padding: 4px 10px;
     border-radius: 999px;
     border: 1px solid var(--vstm-border);
@@ -637,67 +646,67 @@
     font-weight: 600;
     cursor: pointer;
   }
-  #vstm-app .vstm-chip:hover {
+  :is(#vstm-app, #vstm-modal-root) .vstm-chip:hover {
     border-color: var(--vstm-navy);
   }
-  #vstm-app .vstm-rep-card {
+  :is(#vstm-app, #vstm-modal-root) .vstm-rep-card {
     background: var(--vstm-card);
     border: 1px solid var(--vstm-border);
     border-radius: var(--vstm-radius);
     padding: 14px 16px;
     margin-bottom: 10px;
   }
-  #vstm-app .vstm-rep-head {
+  :is(#vstm-app, #vstm-modal-root) .vstm-rep-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
     flex-wrap: wrap;
   }
-  #vstm-app .vstm-rep-dates {
+  :is(#vstm-app, #vstm-modal-root) .vstm-rep-dates {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
     margin: 8px 0 10px;
   }
-  #vstm-app .vstm-rep-items {
+  :is(#vstm-app, #vstm-modal-root) .vstm-rep-items {
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid var(--vstm-border);
   }
-  body.dark-mode #vstm-app .vstm-subtab,
-  body.dark-mode #vstm-app .vstm-chip,
-  body.dark-mode #vstm-app .vstm-rep-card {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-subtab,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-chip,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-rep-card {
     background: #0f172a;
     border-color: #334155;
     color: #e2e8f0;
   }
-  body.dark-mode #vstm-app .vstm-subtab.active {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-subtab.active {
     background: #1d4ed8;
     border-color: #1d4ed8;
     color: #fff;
   }
 
   /* Novas visualizações: barra empilhada 5 cores, faixa de 3 rankings e rosca SVG */
-  #vstm-app .vstm-panel {
+  :is(#vstm-app, #vstm-modal-root) .vstm-panel {
     background: var(--vstm-card);
     border: 1px solid var(--vstm-border);
     border-radius: var(--vstm-radius);
     padding: 16px 18px;
     margin-bottom: 16px;
   }
-  #vstm-app .vstm-panel-title {
+  :is(#vstm-app, #vstm-modal-root) .vstm-panel-title {
     margin: 0 0 4px;
     font-size: 1rem;
     font-weight: 700;
     color: var(--vstm-navy);
   }
-  #vstm-app .vstm-panel-sub {
+  :is(#vstm-app, #vstm-modal-root) .vstm-panel-sub {
     margin: 0 0 12px;
     font-size: 0.82rem;
     color: var(--vstm-muted);
   }
-  #vstm-app .vstm-stacked-bar {
+  :is(#vstm-app, #vstm-modal-root) .vstm-stacked-bar {
     display: flex;
     height: 14px;
     border-radius: 999px;
@@ -706,21 +715,21 @@
     gap: 2px;
     margin-bottom: 12px;
   }
-  #vstm-app .vstm-stacked-bar-sm {
+  :is(#vstm-app, #vstm-modal-root) .vstm-stacked-bar-sm {
     height: 7px;
     margin-bottom: 6px;
     gap: 1px;
   }
-  #vstm-app .vstm-stacked-seg {
+  :is(#vstm-app, #vstm-modal-root) .vstm-stacked-seg {
     height: 100%;
     min-width: 3px;
   }
-  #vstm-app .vstm-city-groups {
+  :is(#vstm-app, #vstm-modal-root) .vstm-city-groups {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
   }
-  #vstm-app .vstm-city-gcard {
+  :is(#vstm-app, #vstm-modal-root) .vstm-city-gcard {
     text-align: left;
     background: var(--vstm-bg);
     border: 1px solid var(--vstm-border);
@@ -730,34 +739,34 @@
     transition: border-color 0.15s, transform 0.1s;
     color: var(--vstm-text);
   }
-  #vstm-app .vstm-city-gcard:hover {
+  :is(#vstm-app, #vstm-modal-root) .vstm-city-gcard:hover {
     border-color: var(--vstm-navy);
     transform: translateY(-1px);
   }
-  #vstm-app .vstm-city-gtop {
+  :is(#vstm-app, #vstm-modal-root) .vstm-city-gtop {
     display: flex;
     align-items: center;
     gap: 6px;
     margin-bottom: 3px;
   }
-  #vstm-app .vstm-dot {
+  :is(#vstm-app, #vstm-modal-root) .vstm-dot {
     width: 9px;
     height: 9px;
     border-radius: 50%;
     flex-shrink: 0;
   }
-  #vstm-app .vstm-city-gcard strong {
+  :is(#vstm-app, #vstm-modal-root) .vstm-city-gcard strong {
     font-size: 1rem;
     color: var(--vstm-navy);
   }
-  #vstm-app .vstm-city-gcard span {
+  :is(#vstm-app, #vstm-modal-root) .vstm-city-gcard span {
     display: block;
     font-size: 0.74rem;
     font-weight: 600;
     color: var(--vstm-text);
     line-height: 1.25;
   }
-  #vstm-app .vstm-city-gcard small {
+  :is(#vstm-app, #vstm-modal-root) .vstm-city-gcard small {
     display: block;
     font-size: 0.7rem;
     color: var(--vstm-muted);
@@ -765,13 +774,13 @@
   }
 
   /* Faixa de 3 rankings por bairro e rua */
-  #vstm-app .vstm-strip3 {
+  :is(#vstm-app, #vstm-modal-root) .vstm-strip3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
     margin-bottom: 18px;
   }
-  #vstm-app .vstm-strip-card {
+  :is(#vstm-app, #vstm-modal-root) .vstm-strip-card {
     background: var(--vstm-card);
     border: 1px solid var(--vstm-border);
     border-radius: var(--vstm-radius);
@@ -780,35 +789,35 @@
     flex-direction: column;
     gap: 8px;
   }
-  #vstm-app .vstm-strip-card h4 {
+  :is(#vstm-app, #vstm-modal-root) .vstm-strip-card h4 {
     margin: 0 0 2px;
     font-size: 0.9rem;
     font-weight: 700;
     color: var(--vstm-navy);
   }
-  #vstm-app .vstm-rank-row {
+  :is(#vstm-app, #vstm-modal-root) .vstm-rank-row {
     display: flex;
     flex-direction: column;
     gap: 3px;
     font-size: 0.78rem;
   }
-  #vstm-app .vstm-rank-top {
+  :is(#vstm-app, #vstm-modal-root) .vstm-rank-top {
     display: flex;
     justify-content: space-between;
     gap: 6px;
   }
-  #vstm-app .vstm-rank-bar {
+  :is(#vstm-app, #vstm-modal-root) .vstm-rank-bar {
     height: 6px;
     background: #e2e8f0;
     border-radius: 999px;
     overflow: hidden;
   }
-  #vstm-app .vstm-rank-fill {
+  :is(#vstm-app, #vstm-modal-root) .vstm-rank-fill {
     height: 100%;
     background: var(--vstm-navy-2);
     border-radius: 999px;
   }
-  #vstm-app .vstm-rep-mini {
+  :is(#vstm-app, #vstm-modal-root) .vstm-rep-mini {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -818,7 +827,7 @@
     border-radius: 8px;
     font-size: 0.77rem;
   }
-  #vstm-app .vstm-btn-wa {
+  :is(#vstm-app, #vstm-modal-root) .vstm-btn-wa {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -833,12 +842,12 @@
     cursor: pointer;
     text-decoration: none !important;
   }
-  #vstm-app .vstm-btn-wa:hover {
+  :is(#vstm-app, #vstm-modal-root) .vstm-btn-wa:hover {
     background: #0a634d;
   }
 
   /* Rosca SVG de presença no card do vereador */
-  #vstm-app .vstm-donut-row {
+  :is(#vstm-app, #vstm-modal-root) .vstm-donut-row {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -846,13 +855,13 @@
     border-radius: 10px;
     padding: 10px 12px;
   }
-  #vstm-app .vstm-donut-wrap {
+  :is(#vstm-app, #vstm-modal-root) .vstm-donut-wrap {
     position: relative;
     width: 66px;
     height: 66px;
     flex-shrink: 0;
   }
-  #vstm-app .vstm-donut-pct {
+  :is(#vstm-app, #vstm-modal-root) .vstm-donut-pct {
     position: absolute;
     inset: 0;
     display: flex;
@@ -862,59 +871,59 @@
     font-weight: 800;
     color: var(--vstm-navy);
   }
-  #vstm-app .vstm-donut-info {
+  :is(#vstm-app, #vstm-modal-root) .vstm-donut-info {
     flex: 1;
     min-width: 0;
     font-size: 0.77rem;
     line-height: 1.4;
     color: var(--vstm-muted);
   }
-  #vstm-app .vstm-donut-info strong {
+  :is(#vstm-app, #vstm-modal-root) .vstm-donut-info strong {
     color: var(--vstm-text);
   }
-  #vstm-app .vstm-card-mix {
+  :is(#vstm-app, #vstm-modal-root) .vstm-card-mix {
     background: var(--vstm-bg);
     border-radius: 9px;
     padding: 8px 10px;
   }
-  #vstm-app .vstm-card-mix-top {
+  :is(#vstm-app, #vstm-modal-root) .vstm-card-mix-top {
     display: flex;
     justify-content: space-between;
     font-size: 0.77rem;
     margin-bottom: 5px;
     color: var(--vstm-muted);
   }
-  #vstm-app .vstm-card-mix-top strong {
+  :is(#vstm-app, #vstm-modal-root) .vstm-card-mix-top strong {
     color: var(--vstm-navy);
   }
-  #vstm-app .vstm-card-mix-legend {
+  :is(#vstm-app, #vstm-modal-root) .vstm-card-mix-legend {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     font-size: 0.7rem;
     color: var(--vstm-muted);
   }
-  body.dark-mode #vstm-app .vstm-panel,
-  body.dark-mode #vstm-app .vstm-strip-card {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-panel,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-strip-card {
     background: #0f172a;
     border-color: #334155;
   }
-  body.dark-mode #vstm-app .vstm-panel-title,
-  body.dark-mode #vstm-app .vstm-strip-card h4,
-  body.dark-mode #vstm-app .vstm-city-gcard strong,
-  body.dark-mode #vstm-app .vstm-donut-pct,
-  body.dark-mode #vstm-app .vstm-card-mix-top strong {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-panel-title,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-strip-card h4,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-city-gcard strong,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-donut-pct,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-card-mix-top strong {
     color: #f1f5f9;
   }
-  body.dark-mode #vstm-app .vstm-city-gcard,
-  body.dark-mode #vstm-app .vstm-rep-mini {
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-city-gcard,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-rep-mini {
     background: #1e293b;
     border-color: #334155;
     color: #e2e8f0;
   }
 
   /* Footer */
-  #vstm-app .vstm-footer {
+  :is(#vstm-app, #vstm-modal-root) .vstm-footer {
     margin-top: 22px;
     padding-top: 14px;
     border-top: 1px solid var(--vstm-border);
@@ -927,19 +936,19 @@
   }
 
   @media (max-width: 720px) {
-    #vstm-app .vstm-kpis {
+    :is(#vstm-app, #vstm-modal-root) .vstm-kpis {
       grid-template-columns: repeat(2, 1fr);
     }
-    #vstm-app .vstm-city-groups {
+    :is(#vstm-app, #vstm-modal-root) .vstm-city-groups {
       grid-template-columns: repeat(2, 1fr);
     }
-    #vstm-app .vstm-strip3 {
+    :is(#vstm-app, #vstm-modal-root) .vstm-strip3 {
       grid-template-columns: 1fr;
     }
-    #vstm-app .vstm-hero {
+    :is(#vstm-app, #vstm-modal-root) .vstm-hero {
       padding: 18px 16px;
     }
-    #vstm-app .vstm-modal {
+    :is(#vstm-app, #vstm-modal-root) .vstm-modal {
       max-height: 94vh;
     }
   }
@@ -957,6 +966,14 @@
   const root = document.getElementById('vstm-app');
   if (!root) return;
   document.body.classList.add('vstm-fullwidth-page');
+
+  // Portal fora do container do Blogger (evita bug de position:fixed com transform/animate no celular)
+  let modalRoot = document.getElementById('vstm-modal-root');
+  if (!modalRoot) {
+    modalRoot = document.createElement('div');
+    modalRoot.id = 'vstm-modal-root';
+    document.body.appendChild(modalRoot);
+  }
 
   const GRUPOS_PROPOSTAS = [
     {
@@ -1863,8 +1880,9 @@
       <div class="vstm-footer">
         <span><strong>Vereadores em Dados</strong> • Fonte oficial: <a href="${esc(state.resumo.fonte.url)}" target="_blank" rel="noopener">${esc(state.resumo.fonte.nome)}</a></span>
       </div>
-      ${renderModal()}
     `;
+    modalRoot.innerHTML = renderModal();
+    document.body.style.overflow = state.modalVereador ? 'hidden' : '';
     bindEvents();
   }
 
@@ -2077,36 +2095,36 @@
       btn.addEventListener('click', () => openVereador(btn.getAttribute('data-open-vereador')));
     });
 
-    const closeBtn = root.querySelector('#vstm-modal-close');
+    const closeBtn = modalRoot.querySelector('#vstm-modal-close');
     if (closeBtn) {
       closeBtn.addEventListener('click', () => { state.modalVereador = null; render(); });
     }
-    const backdrop = root.querySelector('#vstm-modal-backdrop');
+    const backdrop = modalRoot.querySelector('#vstm-modal-backdrop');
     if (backdrop) {
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) { state.modalVereador = null; render(); }
       });
     }
 
-    root.querySelectorAll('[data-mtab]').forEach((btn) => {
+    modalRoot.querySelectorAll('[data-mtab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.modalTab = btn.getAttribute('data-mtab');
         render();
       });
     });
 
-    const mBusca = root.querySelector('#vstm-m-busca');
+    const mBusca = modalRoot.querySelector('#vstm-m-busca');
     if (mBusca) {
       mBusca.addEventListener('input', (e) => {
         const pos = e.target.selectionStart;
         state.modalBuscaProp = e.target.value;
         state.modalPropLimit = 30;
         render();
-        const next = root.querySelector('#vstm-m-busca');
+        const next = modalRoot.querySelector('#vstm-m-busca');
         if (next) { next.focus(); next.setSelectionRange(pos, pos); }
       });
     }
-    const mAno = root.querySelector('#vstm-m-ano');
+    const mAno = modalRoot.querySelector('#vstm-m-ano');
     if (mAno) {
       mAno.addEventListener('change', (e) => {
         state.modalAnoProp = e.target.value;
@@ -2114,7 +2132,7 @@
         render();
       });
     }
-    root.querySelectorAll('[data-mgrupo]').forEach((btn) => {
+    modalRoot.querySelectorAll('[data-mgrupo]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const g = btn.getAttribute('data-mgrupo');
         state.modalGrupoProp = state.modalGrupoProp === g ? '' : g;
@@ -2122,7 +2140,7 @@
         render();
       });
     });
-    const mLimparGrupo = root.querySelector('#vstm-m-limpar-grupo');
+    const mLimparGrupo = modalRoot.querySelector('#vstm-m-limpar-grupo');
     if (mLimparGrupo) {
       mLimparGrupo.addEventListener('click', () => {
         state.modalGrupoProp = '';
@@ -2130,7 +2148,7 @@
         render();
       });
     }
-    const mMore = root.querySelector('#vstm-m-more');
+    const mMore = modalRoot.querySelector('#vstm-m-more');
     if (mMore) {
       mMore.addEventListener('click', () => {
         state.modalPropLimit += 40;
