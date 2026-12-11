@@ -1189,13 +1189,13 @@
 
     const topVereadores = [...state.resumo.vereadores]
       .sort((a, b) => (b.proposicoes.por_grupo?.melhorias_bairros || 0) - (a.proposicoes.por_grupo?.melhorias_bairros || 0))
-      .slice(0, 4);
+      .slice(0, 5);
     const maxVer = Math.max(1, topVereadores[0]?.proposicoes?.por_grupo?.melhorias_bairros || 1);
 
-    const topServs = (rb?.top_servicos || []).slice(0, 4);
+    const topServs = (rb?.top_servicos || []).slice(0, 5);
     const maxServ = Math.max(1, topServs[0]?.total || 1);
 
-    const topReps = (rb?.top_repetidos || []).slice(0, 3);
+    const topReps = (rb?.top_repetidos || []).slice(0, 5);
 
     return `
       <div class="vstm-panel">
@@ -1227,21 +1227,24 @@
             ${topVereadores.map((v) => {
               const cnt = v.proposicoes.por_grupo?.melhorias_bairros || 0;
               return `
-                <div class="vstm-rank-row">
+                <div class="vstm-rank-row" style="cursor:pointer;" data-open-vereador="${v.id}" title="Abrir ficha de ${esc(v.nome_parlamentar)}">
                   <div class="vstm-rank-top">
                     <span><strong>${esc(v.nome_parlamentar)}</strong> <small style="color:var(--vstm-muted);">(${esc(v.partido_sigla)})</small></span>
-                    <strong>${cnt}</strong>
+                    <strong>${cnt.toLocaleString('pt-BR')}</strong>
                   </div>
                   <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((cnt / maxVer) * 100).toFixed(1)}%;background:#2563eb;"></div></div>
                 </div>
               `;
             }).join('')}
+            <button type="button" class="vstm-btn vstm-btn-outline" style="margin-top:auto;padding:7px 10px;font-size:0.8rem;" id="vstm-go-ranking-ver">
+              Ver todos os vereadores →
+            </button>
           </div>
 
           <div class="vstm-strip-card">
             <h4>Serviços mais pedidos</h4>
             ${topServs.map((s) => `
-              <div class="vstm-rank-row">
+              <div class="vstm-rank-row" style="cursor:pointer;" data-go-servico="${esc(s.nome)}" title="Ver pedidos de ${esc(s.nome)}">
                 <div class="vstm-rank-top">
                   <span>${esc(s.nome)}</span>
                   <strong>${s.total.toLocaleString('pt-BR')}</strong>
@@ -1249,12 +1252,15 @@
                 <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((s.total / maxServ) * 100).toFixed(1)}%;background:#0d7a5f;"></div></div>
               </div>
             `).join('')}
+            <button type="button" class="vstm-btn vstm-btn-outline" style="margin-top:auto;padding:7px 10px;font-size:0.8rem;" id="vstm-go-servicos">
+              Ver todos os serviços →
+            </button>
           </div>
 
           <div class="vstm-strip-card">
             <h4>Pedidos repetidos na mesma rua</h4>
             ${topReps.map((r) => `
-              <div class="vstm-rep-mini">
+              <div class="vstm-rep-mini" style="cursor:pointer;" data-go-rep-rua="${esc(r.rua)}" title="Ver pedidos repetidos em ${esc(r.rua)}">
                 <div style="min-width:0;">
                   <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.rua)}</strong>
                   <small style="color:var(--vstm-muted);">${esc(r.servico)}</small>
@@ -1263,7 +1269,7 @@
               </div>
             `).join('')}
             <button type="button" class="vstm-btn vstm-btn-outline" style="margin-top:auto;padding:7px 10px;font-size:0.8rem;" id="vstm-go-repetidos">
-              Ver todas as ${rb.total_repetidos} ruas e cobrar →
+              Ver todas as ${rb.total_repetidos} ruas →
             </button>
           </div>
         </div>
@@ -1272,17 +1278,21 @@
   }
 
   function renderVereadoresTab() {
-    const partidos = [...new Set(state.resumo.vereadores.map((v) => v.partido_sigla))].sort();
+    const partidoCounts = new Map();
+    for (const v of state.resumo.vereadores) {
+      partidoCounts.set(v.partido_sigla, (partidoCounts.get(v.partido_sigla) || 0) + 1);
+    }
+    const partidos = [...partidoCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
     const list = getFilteredVereadores();
 
     return `
       ${renderResumoCamaraEBairros()}
 
-      <div class="vstm-controls">
+      <div class="vstm-controls" id="vstm-controls-vereadores">
         <input id="vstm-busca" class="vstm-input" type="search" placeholder="Buscar vereador por nome ou partido..." value="${esc(state.busca)}" />
         <select id="vstm-partido" class="vstm-select">
           <option value="">Todos os partidos (${partidos.length})</option>
-          ${partidos.map((p) => `<option value="${esc(p)}" ${state.partido === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
+          ${partidos.map(([p, qtd]) => `<option value="${esc(p)}" ${state.partido === p ? 'selected' : ''}>${esc(p)} (${qtd})</option>`).join('')}
         </select>
         <select id="vstm-ordem" class="vstm-select">
           <option value="nome" ${state.ordem === 'nome' ? 'selected' : ''}>Ordenar: Nome (A–Z)</option>
@@ -1871,11 +1881,56 @@
       });
     });
 
+    const goRankingVer = root.querySelector('#vstm-go-ranking-ver');
+    if (goRankingVer) {
+      goRankingVer.addEventListener('click', () => {
+        state.ordem = 'bairros_desc';
+        render();
+        const target = root.querySelector('#vstm-controls-vereadores');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    const goServicos = root.querySelector('#vstm-go-servicos');
+    if (goServicos) {
+      goServicos.addEventListener('click', () => {
+        state.tab = 'bairros';
+        state.bairroSubTab = 'buscar';
+        state.bairroServico = '';
+        ensureBairrosLoaded();
+        render();
+      });
+    }
+
+    root.querySelectorAll('[data-go-servico]').forEach((el) => {
+      el.addEventListener('click', () => {
+        state.tab = 'bairros';
+        state.bairroSubTab = 'buscar';
+        state.bairroQuery = '';
+        state.bairroServico = el.getAttribute('data-go-servico');
+        state.bairroLimit = 30;
+        ensureBairrosLoaded();
+        render();
+      });
+    });
+
+    root.querySelectorAll('[data-go-rep-rua]').forEach((el) => {
+      el.addEventListener('click', () => {
+        state.tab = 'bairros';
+        state.bairroSubTab = 'repetidos';
+        state.repQuery = el.getAttribute('data-go-rep-rua');
+        state.repLimit = 25;
+        ensureBairrosLoaded();
+        render();
+      });
+    });
+
     const goRep = root.querySelector('#vstm-go-repetidos');
     if (goRep) {
       goRep.addEventListener('click', () => {
         state.tab = 'bairros';
         state.bairroSubTab = 'repetidos';
+        state.repQuery = '';
         ensureBairrosLoaded();
         render();
       });
