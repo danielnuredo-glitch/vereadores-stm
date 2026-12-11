@@ -589,6 +589,86 @@
     font-weight: 700;
   }
 
+  /* Chips rápidos e sub-abas de busca por bairro/rua */
+  #vstm-app .vstm-subtabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  #vstm-app .vstm-subtab {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--vstm-border);
+    background: var(--vstm-card);
+    color: var(--vstm-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  #vstm-app .vstm-subtab.active {
+    background: var(--vstm-navy);
+    border-color: var(--vstm-navy);
+    color: #fff;
+  }
+  #vstm-app .vstm-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  #vstm-app .vstm-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--vstm-border);
+    background: var(--vstm-bg);
+    color: var(--vstm-navy);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #vstm-app .vstm-chip:hover {
+    border-color: var(--vstm-navy);
+  }
+  #vstm-app .vstm-rep-card {
+    background: var(--vstm-card);
+    border: 1px solid var(--vstm-border);
+    border-radius: var(--vstm-radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  #vstm-app .vstm-rep-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #vstm-app .vstm-rep-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 8px 0 10px;
+  }
+  #vstm-app .vstm-rep-items {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--vstm-border);
+  }
+  body.dark-mode #vstm-app .vstm-subtab,
+  body.dark-mode #vstm-app .vstm-chip,
+  body.dark-mode #vstm-app .vstm-rep-card {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+  body.dark-mode #vstm-app .vstm-subtab.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+  }
+
   /* Footer */
   #vstm-app .vstm-footer {
     margin-top: 22px;
@@ -660,10 +740,22 @@
   const state = {
     resumo: null,
     votacoes: [],
+    pedidosBairros: null,
+    pedidosRepetidos: null,
+    loadingBairros: false,
     tab: 'vereadores',
     busca: '',
     partido: '',
     ordem: 'nome',
+    bairroSubTab: 'buscar',
+    bairroQuery: '',
+    bairroServico: '',
+    bairroVereador: '',
+    bairroLimit: 30,
+    repQuery: '',
+    repServico: '',
+    repLimit: 25,
+    repAbertos: new Set(),
     modalVereador: null,
     modalTab: 'proposicoes',
     modalBuscaProp: '',
@@ -672,6 +764,14 @@
     modalPropLimit: 30,
     cacheDetalhes: new Map()
   };
+
+  function normBusca(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
 
   function esc(str) {
     return String(str ?? '')
@@ -862,6 +962,218 @@
           }).join('')}
         </div>
       `}
+    `;
+  }
+
+  async function ensureBairrosLoaded() {
+    if (state.pedidosBairros && state.pedidosRepetidos) return;
+    if (state.loadingBairros) return;
+    state.loadingBairros = true;
+    render();
+    try {
+      const [bRes, rRes] = await Promise.all([
+        fetch(`${DATA_BASE_URL}/pedidos_bairros.json`, { cache: 'no-cache' }),
+        fetch(`${DATA_BASE_URL}/pedidos_repetidos.json`, { cache: 'no-cache' })
+      ]);
+      state.pedidosBairros = bRes.ok ? await bRes.json() : [];
+      state.pedidosRepetidos = rRes.ok ? await rRes.json() : [];
+    } catch (err) {
+      state.pedidosBairros = [];
+      state.pedidosRepetidos = [];
+    } finally {
+      state.loadingBairros = false;
+      render();
+    }
+  }
+
+  function renderBairrosTab() {
+    if (state.loadingBairros || !state.pedidosBairros || !state.pedidosRepetidos) {
+      return `
+        <div class="vstm-loading">
+          <div class="vstm-spinner"></div>
+          <p>Carregando pedidos de bairros e ruas de Santarém...</p>
+        </div>
+      `;
+    }
+
+    const subTabsHtml = `
+      <div class="vstm-subtabs">
+        <button type="button" class="vstm-subtab ${state.bairroSubTab === 'buscar' ? 'active' : ''}" data-bsub="buscar">
+          Buscar por bairro ou rua (${state.pedidosBairros.length.toLocaleString('pt-BR')} pedidos)
+        </button>
+        <button type="button" class="vstm-subtab ${state.bairroSubTab === 'repetidos' ? 'active' : ''}" data-bsub="repetidos">
+          Pedidos repetidos na mesma rua (${state.pedidosRepetidos.length})
+        </button>
+      </div>
+    `;
+
+    if (state.bairroSubTab === 'repetidos') {
+      const servicos = [...new Set(state.pedidosRepetidos.map((r) => r.servico))].sort();
+      const qNorm = normBusca(state.repQuery);
+      let lista = state.pedidosRepetidos;
+      if (qNorm) {
+        lista = lista.filter((r) => normBusca(`${r.rua} ${r.bairro || ''} ${r.servico}`).includes(qNorm));
+      }
+      if (state.repServico) {
+        lista = lista.filter((r) => r.servico === state.repServico);
+      }
+      const visiveis = lista.slice(0, state.repLimit);
+
+      return `
+        ${subTabsHtml}
+        <div class="vstm-notice">
+          <strong>Aviso importante:</strong> pedido repetido para a mesma rua <strong>não prova que a Prefeitura ignorou o problema</strong>.
+          O mesmo local pode receber vários pedidos porque vereadores diferentes protocolam solicitações parecidas, porque a obra é feita por trechos, porque o problema voltou após chuvas ou porque o serviço ainda está em andamento ou licitação. Os números abaixo mostram apenas quantas vezes o mesmo tipo de pedido aparece nos registros oficiais da Câmara.
+        </div>
+
+        <div class="vstm-controls">
+          <input id="vstm-rep-busca" class="vstm-input" type="search" placeholder="Filtrar rua ou bairro (ex.: Frei Vicente, Santarenzinho, Mendonça Furtado)..." value="${esc(state.repQuery)}" />
+          <select id="vstm-rep-serv" class="vstm-select">
+            <option value="">Todos os tipos de pedido (${servicos.length})</option>
+            ${servicos.map((s) => `<option value="${esc(s)}" ${state.repServico === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+          </select>
+        </div>
+
+        <p style="font-size:0.84rem;color:var(--vstm-muted);margin:0 0 12px;">
+          Mostrando ${visiveis.length} de <strong>${lista.length}</strong> combinações (mesma rua + mesmo tipo de pedido) com 2 ou mais pedidos em 2025–2026.
+        </p>
+
+        ${visiveis.length === 0 ? `<p style="color:var(--vstm-muted);padding:18px 0;">Nenhuma rua com pedidos repetidos encontrada para esse filtro.</p>` : visiveis.map((r, idx) => {
+          const key = `${r.rua}|||${r.servico}`;
+          const aberto = state.repAbertos.has(key);
+          const datasUnicas = [...new Set(r.pedidos.map((p) => formatDateBr(p.data)))];
+          return `
+            <div class="vstm-rep-card">
+              <div class="vstm-rep-head">
+                <div>
+                  <h3 class="vstm-vote-title">
+                    ${esc(r.rua)} ${r.bairro ? `<small style="font-weight:600;color:var(--vstm-muted);">(${esc(r.bairro)})</small>` : ''}
+                  </h3>
+                  <p class="vstm-vote-sub">
+                    Tipo de pedido: <strong>${esc(r.servico)}</strong> • De ${formatDateBr(r.primeira_data)} até ${formatDateBr(r.ultima_data)}
+                  </p>
+                </div>
+                <span class="vstm-pill vstm-pill-amber" style="font-size:0.82rem;padding:4px 10px;">${r.total}× pedidos</span>
+              </div>
+
+              <div class="vstm-rep-dates">
+                <span style="font-size:0.75rem;color:var(--vstm-muted);margin-right:4px;">Datas:</span>
+                ${datasUnicas.slice(0, 12).map((dt) => `<span class="vstm-pill">${esc(dt)}</span>`).join('')}
+                ${datasUnicas.length > 12 ? `<span class="vstm-pill">+${datasUnicas.length - 12} datas</span>` : ''}
+              </div>
+
+              <button type="button" class="vstm-btn vstm-btn-outline" style="width:auto;padding:6px 12px;font-size:0.82rem;" data-toggle-rep="${esc(key)}">
+                ${aberto ? 'Ocultar pedidos' : `Abrir os ${r.total} pedidos desta rua`}
+              </button>
+
+              ${aberto ? `
+                <div class="vstm-rep-items">
+                  ${r.pedidos.map((p) => `
+                    <div class="vstm-prop-item">
+                      <div class="vstm-prop-top">
+                        <span><strong>${esc(p.vereadores.join(', '))}</strong> • ${esc(p.tipo)} nº ${p.numero}/${p.ano}</span>
+                        <span style="color:var(--vstm-muted);">${formatDateBr(p.data)}</span>
+                      </div>
+                      <p class="vstm-prop-ementa">${esc(p.ementa)}</p>
+                      <div class="vstm-prop-links">
+                        <a href="${esc(p.sapl_url)}" target="_blank" rel="noopener">Ver no SAPL ↗</a>
+                        ${p.pdf_url ? `<a href="${esc(p.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial ↗</a>` : ''}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+
+        ${lista.length > visiveis.length ? `<button type="button" id="vstm-rep-more" class="vstm-btn vstm-btn-outline">Carregar mais ruas</button>` : ''}
+      `;
+    }
+
+    // Sub-aba: Busca por bairro ou rua
+    const servicos = [...new Set(state.pedidosBairros.map((p) => p.servico))].sort();
+    const vereadoresLista = state.resumo.vereadores.map((v) => `${v.nome_parlamentar} (${v.partido_sigla})`).sort();
+    const qNorm = normBusca(state.bairroQuery);
+
+    let filtrados = state.pedidosBairros;
+    if (qNorm) {
+      filtrados = filtrados.filter((p) => normBusca(`${p.rua || ''} ${p.bairro || ''} ${p.ementa}`).includes(qNorm));
+    }
+    if (state.bairroServico) {
+      filtrados = filtrados.filter((p) => p.servico === state.bairroServico);
+    }
+    if (state.bairroVereador) {
+      filtrados = filtrados.filter((p) => p.vereadores.includes(state.bairroVereador));
+    }
+
+    const vereadoresUnicos = new Set();
+    for (const p of filtrados) {
+      for (const vn of p.vereadores) vereadoresUnicos.add(vn);
+    }
+    const repetidosDaBusca = qNorm
+      ? state.pedidosRepetidos.filter((r) => normBusca(`${r.rua} ${r.bairro || ''}`).includes(qNorm))
+      : [];
+
+    const visiveis = filtrados.slice(0, state.bairroLimit);
+    const sugestoes = ['Santarenzinho', 'Maracanã', 'Salvação', 'Aeroporto Velho', 'Alter do Chão', 'Frei Vicente', 'Mendonça Furtado'];
+
+    return `
+      ${subTabsHtml}
+      <div class="vstm-controls">
+        <input id="vstm-b-busca" class="vstm-input" type="search" placeholder="Digite o nome do bairro ou da rua (ex.: Santarenzinho, Salvação, Frei Vicente)..." value="${esc(state.bairroQuery)}" />
+        <select id="vstm-b-serv" class="vstm-select">
+          <option value="">Todos os serviços</option>
+          ${servicos.map((s) => `<option value="${esc(s)}" ${state.bairroServico === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+        </select>
+        <select id="vstm-b-ver" class="vstm-select">
+          <option value="">Todos os vereadores</option>
+          ${vereadoresLista.map((vn) => `<option value="${esc(vn)}" ${state.bairroVereador === vn ? 'selected' : ''}>${esc(vn)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="vstm-chips">
+        <span style="font-size:0.78rem;color:var(--vstm-muted);align-self:center;">Exemplos:</span>
+        ${sugestoes.map((sg) => `<button type="button" class="vstm-chip" data-bchip="${esc(sg)}">${esc(sg)}</button>`).join('')}
+        ${(state.bairroQuery || state.bairroServico || state.bairroVereador) ? `<button type="button" class="vstm-chip" id="vstm-b-limpar" style="color:var(--vstm-red);">Limpar filtros ×</button>` : ''}
+      </div>
+
+      ${repetidosDaBusca.length > 0 ? `
+        <div class="vstm-notice" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span>
+            Foram encontradas <strong>${repetidosDaBusca.length}</strong> combinações de pedidos repetidos para "<strong>${esc(state.bairroQuery)}</strong>" (lembrando: pedido repetido não prova que a Prefeitura ignorou).
+          </span>
+          <button type="button" class="vstm-btn vstm-btn-outline" style="width:auto;padding:6px 12px;font-size:0.8rem;" id="vstm-b-ir-rep">
+            Ver pedidos repetidos →
+          </button>
+        </div>
+      ` : ''}
+
+      <p style="font-size:0.84rem;color:var(--vstm-muted);margin:0 0 12px;">
+        <strong>${filtrados.length.toLocaleString('pt-BR')}</strong> pedidos encontrados
+        ${qNorm ? `para "<strong>${esc(state.bairroQuery)}</strong>"` : '(todos os bairros e ruas)'}
+        • Feitos por <strong>${vereadoresUnicos.size}</strong> vereadores diferentes.
+      </p>
+
+      ${visiveis.length === 0 ? `<p style="color:var(--vstm-muted);padding:18px 0;">Nenhum pedido encontrado para esse bairro ou rua. Tente digitar apenas parte do nome.</p>` : visiveis.map((p) => `
+        <div class="vstm-prop-item">
+          <div class="vstm-prop-top">
+            <span>
+              <span class="vstm-pill" style="margin-right:6px;">${esc(p.servico)}</span>
+              <strong>${esc(p.vereadores.join(', '))}</strong>
+              <small style="color:var(--vstm-muted);"> • ${esc(p.tipo)} nº ${p.numero}/${p.ano}</small>
+            </span>
+            <span style="color:var(--vstm-muted);">${formatDateBr(p.data)}</span>
+          </div>
+          <p class="vstm-prop-ementa">${esc(p.ementa)}</p>
+          <div class="vstm-prop-links">
+            <a href="${esc(p.sapl_url)}" target="_blank" rel="noopener">Ver no SAPL ↗</a>
+            ${p.pdf_url ? `<a href="${esc(p.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial ↗</a>` : ''}
+          </div>
+        </div>
+      `).join('')}
+
+      ${filtrados.length > visiveis.length ? `<button type="button" id="vstm-b-more" class="vstm-btn vstm-btn-outline">Carregar mais pedidos</button>` : ''}
     `;
   }
 
@@ -1131,10 +1443,12 @@
       ${renderHero()}
       <div class="vstm-tabs">
         <button class="vstm-tab ${state.tab === 'vereadores' ? 'active' : ''}" data-tab="vereadores">Vereadores (${state.resumo.vereadores.length})</button>
+        <button class="vstm-tab ${state.tab === 'bairros' ? 'active' : ''}" data-tab="bairros">Buscar Bairro ou Rua</button>
         <button class="vstm-tab ${state.tab === 'votacoes' ? 'active' : ''}" data-tab="votacoes">Votações Nominais (${state.votacoes.length})</button>
         <button class="vstm-tab ${state.tab === 'sobre' ? 'active' : ''}" data-tab="sobre">Fonte e Metodologia</button>
       </div>
       ${state.tab === 'vereadores' ? renderVereadoresTab() : ''}
+      ${state.tab === 'bairros' ? renderBairrosTab() : ''}
       ${state.tab === 'votacoes' ? renderVotacoesTab() : ''}
       ${state.tab === 'sobre' ? renderSobreTab() : ''}
       <div class="vstm-footer">
@@ -1150,9 +1464,113 @@
     root.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.tab = btn.getAttribute('data-tab');
+        if (state.tab === 'bairros') {
+          ensureBairrosLoaded();
+        }
         render();
       });
     });
+
+    // Eventos da aba Buscar Bairro ou Rua / Pedidos Repetidos
+    root.querySelectorAll('[data-bsub]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.bairroSubTab = btn.getAttribute('data-bsub');
+        render();
+      });
+    });
+    const bBusca = root.querySelector('#vstm-b-busca');
+    if (bBusca) {
+      bBusca.addEventListener('input', (e) => {
+        const pos = e.target.selectionStart;
+        state.bairroQuery = e.target.value;
+        state.bairroLimit = 30;
+        render();
+        const next = root.querySelector('#vstm-b-busca');
+        if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+      });
+    }
+    const bServ = root.querySelector('#vstm-b-serv');
+    if (bServ) {
+      bServ.addEventListener('change', (e) => {
+        state.bairroServico = e.target.value;
+        state.bairroLimit = 30;
+        render();
+      });
+    }
+    const bVer = root.querySelector('#vstm-b-ver');
+    if (bVer) {
+      bVer.addEventListener('change', (e) => {
+        state.bairroVereador = e.target.value;
+        state.bairroLimit = 30;
+        render();
+      });
+    }
+    root.querySelectorAll('[data-bchip]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.bairroQuery = btn.getAttribute('data-bchip');
+        state.bairroLimit = 30;
+        render();
+      });
+    });
+    const bLimpar = root.querySelector('#vstm-b-limpar');
+    if (bLimpar) {
+      bLimpar.addEventListener('click', () => {
+        state.bairroQuery = '';
+        state.bairroServico = '';
+        state.bairroVereador = '';
+        state.bairroLimit = 30;
+        render();
+      });
+    }
+    const bIrRep = root.querySelector('#vstm-b-ir-rep');
+    if (bIrRep) {
+      bIrRep.addEventListener('click', () => {
+        state.repQuery = state.bairroQuery;
+        state.bairroSubTab = 'repetidos';
+        render();
+      });
+    }
+    const bMore = root.querySelector('#vstm-b-more');
+    if (bMore) {
+      bMore.addEventListener('click', () => {
+        state.bairroLimit += 40;
+        render();
+      });
+    }
+    const repBusca = root.querySelector('#vstm-rep-busca');
+    if (repBusca) {
+      repBusca.addEventListener('input', (e) => {
+        const pos = e.target.selectionStart;
+        state.repQuery = e.target.value;
+        state.repLimit = 25;
+        render();
+        const next = root.querySelector('#vstm-rep-busca');
+        if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+      });
+    }
+    const repServ = root.querySelector('#vstm-rep-serv');
+    if (repServ) {
+      repServ.addEventListener('change', (e) => {
+        state.repServico = e.target.value;
+        state.repLimit = 25;
+        render();
+      });
+    }
+    root.querySelectorAll('[data-toggle-rep]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-toggle-rep');
+        if (state.repAbertos.has(key)) state.repAbertos.delete(key);
+        else state.repAbertos.add(key);
+        render();
+      });
+    });
+    const repMore = root.querySelector('#vstm-rep-more');
+    if (repMore) {
+      repMore.addEventListener('click', () => {
+        state.repLimit += 30;
+        render();
+      });
+    }
 
     const buscaEl = root.querySelector('#vstm-busca');
     if (buscaEl) {

@@ -67,6 +67,58 @@ function classificarProposta(tipoSigla, ementa) {
   return 'outros';
 }
 
+function normUpper(str) {
+  return String(str || '')
+    .toUpperCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extrairRua(ementa) {
+  const txt = normUpper(ementa)
+    .replace(/\b(PROF|DR|DRA|ENG|PRES|GEN|CEL|MAL|PE|STA|STO|NS|SR|SRA|DEP|VER|GOV|SEN)\.\s*/g, '$1 ');
+  const re = /\b(RUA|AVENIDA|AV\.?|TRAVESSA|TRAV\.?|TV\.?|ALAMEDA|RODOVIA|ROD\.?|ESTRADA|RAMAL|BECO)\s+([A-Z0-9][A-Z0-9\sºª\/\-]{2,52}?)(?=\s*(?:,|;|–|\s-\s|\(|\bENTRE\b|\bNO\s+BAIRRO\b|\bBAIRRO\b|\bNA\s+COMUNIDADE\b|\bCOMUNIDADE\b|\bEM\s+TODA\b|\bNO\s+TRECHO\b|\bTRECHO\b|\bPERIMETRO\b|\bLOCALIZAD|\bSITUAD|\bAUTORIA\b|\bPROXIMO\b|\bEM\s+FRENTE\b|\bESQUINA\b|\bATE\s+A\b|\bCOM\s+A\b|\bNA\s+ALTURA\b|\bSENTIDO\b|\bNO\s+MUNICIPIO\b|\bEM\s+SANTAREM\b|\bSANTAREM\b|\.|$))/;
+  const m = txt.match(re);
+  if (!m) return null;
+  let prefix = m[1].replace(/\.$/, '');
+  if (prefix === 'AVENIDA' || prefix === 'AV') prefix = 'AV.';
+  else if (prefix === 'TRAVESSA' || prefix === 'TRAV' || prefix === 'TV') prefix = 'TRAV.';
+  else if (prefix === 'RODOVIA' || prefix === 'ROD') prefix = 'ROD.';
+  const nome = m[2]
+    .replace(/\s+/g, ' ')
+    .replace(/[\s\-\.,;:/]+$/, '')
+    .replace(/\b(DA|DE|DO|DAS|DOS|NA|NO|E|EM|A|O)$/, '')
+    .trim();
+  if (nome.length < 3 || /^\d+$/.test(nome)) return null;
+  if (/^(DO BAIRRO|DA COMUNIDADE|DO MUNICIPIO|PRINCIPAL|PUBLICA|VICINAL|SEM NOME|S\/N|PROF|DR|ENG)$/.test(nome)) return null;
+  return `${prefix} ${nome}`;
+}
+
+function extrairBairro(ementa) {
+  const txt = normUpper(ementa);
+  const m = txt.match(/\b(?:BAIRRO|COMUNIDADE|RESIDENCIAL)\s+(?:DO\s+|DA\s+|DE\s+)?([A-Z0-9][A-Z0-9\s\-]{2,36}?)(?=\s*(?:,|;|–|\s-\s|\(|\bREGIAO\b|\bZONA\b|\bNO\s+MUNICIPIO\b|\bEM\s+SANTAREM\b|\bSANTAREM\b|\bAUTORIA\b|\bLOCALIZAD|\bNA\s+AREA\b|\.|$))/);
+  if (!m) return null;
+  const b = m[1].replace(/[\s\-\.,;:/]+$/, '').trim();
+  if (b.length < 3 || /^(DO|DA|DE|EM|NO|NA)$/.test(b)) return null;
+  return b;
+}
+
+function classificarServico(ementa) {
+  const t = normUpper(ementa);
+  if (/\b(ILUMINACAO|LUMINARIA|LAMPADA|POSTE|LED|BRACO DE LUZ|ENERGIA ELETRICA)\b/.test(t)) return 'Iluminação pública';
+  if (/\b(DRENAGEM|BUEIRO|BOCA DE LOBO|ALAGAMENTO|AGUA SERVIDA|GALERIA|SARJETA|MEIO[\s\-]FIO|ESGOTO|CANALETA|VALA)\b/.test(t)) return 'Drenagem e saneamento';
+  if (/\b(ASFALT|PAVIMENT|TAPA[\s\-]BURACO|BURACO|RECUPERACAO|TERRAPLANAGEM|PICARR|EMBLOQUET|BLOQUETE|CALCAMENTO|MANUTENCAO|RECAPEAMENTO|NIVELAMENTO|COMPACTACAO|CALCADA)\b/.test(t)) return 'Asfalto e recuperação de via';
+  if (/\b(ABASTECIMENTO DE AGUA|MICROSSISTEMA|POCO ARTESIANO|CAIXA D|REDE DE AGUA|AGUA POTAVEL|COSANPA)\b/.test(t)) return 'Água e abastecimento';
+  if (/\b(LIMPEZA|CAPINA|ROCAGEM|PODA|ENTULHO|COLETA DE LIXO|LIXO|DESOBSTRUCAO|TERRENO BALDIO)\b/.test(t)) return 'Limpeza, capina e poda';
+  if (/\b(SINALIZACAO|SEMAFORO|LOMBADA|REDUTOR DE VELOCIDADE|FAIXA DE PEDESTRE|FAIXA ELEVADA|ROTATORIA|TRANSITO|PONTO DE ONIBUS|PARADA DE ONIBUS|ABRIGO DE PASSAGEIRO|CICLOVIA|ESTACIONAMENTO)\b/.test(t)) return 'Trânsito e sinalização';
+  if (/\b(UNIDADE BASICA DE SAUDE|UBS|POSTO DE SAUDE|AMBULANCIA|MEDICAMENTO|SAUDE)\b/.test(t)) return 'Saúde';
+  if (/\b(ESCOLA|CRECHE|CEMEI|QUADRA ESCOLAR|MERENDA|EDUCACAO)\b/.test(t)) return 'Educação e escolas';
+  if (/\b(PRACA|CAMPO DE FUTEBOL|QUADRA POLIESPORTIVA|PARQUE|ACADEMIA AO AR LIVRE)\b/.test(t)) return 'Praças e lazer';
+  return 'Outros serviços';
+}
+
 async function fetchJson(url, retries = 3) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
@@ -551,6 +603,86 @@ async function main() {
     JSON.stringify(votacoesNominais, null, 2),
     'utf8'
   );
+
+  // 7. Gera índice de busca por bairro/rua e cruzamento de pedidos repetidos
+  const gruposRepetidos = new Map();
+  const todosPedidosIndex = new Map();
+  for (const p of parlamentaresRaw) {
+    const part = getPartidoAtual(p.id);
+    const lbl = `${p.nome_parlamentar} (${part.sigla})`;
+    for (const mat of materiasByParl.get(p.id) || []) {
+      if (mat.grupo !== 'melhorias_bairros' && mat.grupo !== 'perguntas_cobrancas') continue;
+      const rua = extrairRua(mat.ementa);
+      const bairro = extrairBairro(mat.ementa);
+      const servico = classificarServico(mat.ementa);
+
+      if (!todosPedidosIndex.has(mat.id)) {
+        todosPedidosIndex.set(mat.id, {
+          id: mat.id,
+          vereadores: [lbl],
+          data: mat.data_apresentacao,
+          tipo: mat.tipo_descricao,
+          numero: mat.numero,
+          ano: mat.ano,
+          servico,
+          rua,
+          bairro,
+          ementa: mat.ementa,
+          sapl_url: mat.sapl_url,
+          pdf_url: mat.pdf_url
+        });
+      } else {
+        const ex = todosPedidosIndex.get(mat.id);
+        if (!ex.vereadores.includes(lbl)) ex.vereadores.push(lbl);
+      }
+
+      if (!rua || servico === 'Outros serviços') continue;
+      const key = `${rua}|||${servico}`;
+      if (!gruposRepetidos.has(key)) {
+        gruposRepetidos.set(key, { rua, servico, bairros: new Map(), byMatId: new Map() });
+      }
+      const g = gruposRepetidos.get(key);
+      if (bairro) g.bairros.set(bairro, (g.bairros.get(bairro) || 0) + 1);
+      if (!g.byMatId.has(mat.id)) {
+        g.byMatId.set(mat.id, {
+          id: mat.id,
+          vereadores: [lbl],
+          data: mat.data_apresentacao,
+          numero: mat.numero,
+          ano: mat.ano,
+          tipo: mat.tipo_descricao,
+          ementa: mat.ementa,
+          sapl_url: mat.sapl_url,
+          pdf_url: mat.pdf_url
+        });
+      } else {
+        const ex = g.byMatId.get(mat.id);
+        if (!ex.vereadores.includes(lbl)) ex.vereadores.push(lbl);
+      }
+    }
+  }
+
+  const pedidosRepetidos = [];
+  for (const g of gruposRepetidos.values()) {
+    const unicos = [...g.byMatId.values()].sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+    if (unicos.length >= 2) {
+      const bairroPrincipal = [...g.bairros.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+      pedidosRepetidos.push({
+        rua: g.rua,
+        bairro: bairroPrincipal,
+        servico: g.servico,
+        total: unicos.length,
+        primeira_data: unicos[unicos.length - 1].data,
+        ultima_data: unicos[0].data,
+        pedidos: unicos
+      });
+    }
+  }
+  pedidosRepetidos.sort((a, b) => b.total - a.total || (b.ultima_data || '').localeCompare(a.ultima_data || ''));
+  const pedidosBairros = [...todosPedidosIndex.values()].sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+
+  await fs.writeFile(path.join(OUT_DIR, 'pedidos_bairros.json'), JSON.stringify(pedidosBairros), 'utf8');
+  await fs.writeFile(path.join(OUT_DIR, 'pedidos_repetidos.json'), JSON.stringify(pedidosRepetidos), 'utf8');
 
   const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1);
   console.log(`\nConcluído em ${elapsed}s!`);
