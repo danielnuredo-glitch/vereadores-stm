@@ -1,0 +1,2085 @@
+{
+  "atualizado_em_iso": "2026-12-11T08:34:10.418Z",
+  "atualizado_em_br": "11/12/2026, 05:34",
+  "fonte": {
+    "nome": "SAPL - Câmara Municipal de Santarém-PA",
+    "url": "https://sapl.santarem.pa.leg.br",
+    "api": "https://sapl.santarem.pa.leg.br/api"
+  },
+  "legislatura": {
+    "id": 22,
+    "numero": 20,
+    "descricao": "20ª (2025 - 2028) (Atual)",
+    "data_inicio": "2025-01-01",
+    "data_fim": "2028-12-31"
+  },
+  "anos_coletados": [
+    2025,
+    2026
+  ],
+  "totais": {
+    "vereadores_ativos": 23,
+    "total_mandatos": 24,
+    "sessoes_total": 153,
+    "sessoes_com_presenca": 146,
+    "sessoes_por_ano": {
+      "2025": 86,
+      "2026": 67
+    },
+    "materias_camara_total": 10062,
+    "votacoes_nominais_20a": 9
+  },
+  "nota_transparencia": "Todos os dados são coletados automaticamente da API oficial do SAPL da Câmara Municipal de Santarém. Na Câmara de Santarém, a maioria das votações em plenário é simbólica (registra apenas o placar agregado, sem voto nominal por vereador). Por isso, a aba de votações exibe exclusivamente as votações nominais oficiais com voto individual registrado no sistema.",
+  "vereadores": [
+    {
+      "id": 91,
+      "nome_parlamentar": "ALAÉRCIO CARDOSO",
+      "nome_completo": "Alaércio Magalhães Cardoso",
+      "ativo": true,
+      "partido_sigla": "PSD",
+      "partido_nome": "Partido Social Democrático",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/91/alaercio_16_01_2025.jpeg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/91",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 140,
+        "presencas_ordem_dia": 140,
+        "faltas_justificadas": 3,
+        "faltas_nao_justificadas": 3,
+        "taxa_presenca_pct": 95.9,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 77,
+            "presencas_ordem_dia": 77,
+            "faltas_justificadas": 1,
+            "faltas_nao_justificadas": 1
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 63,
+            "presencas_ordem_dia": 63,
+            "faltas_justificadas": 2,
+            "faltas_nao_justificadas": 2
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 455,
+        "por_ano": {
+          "2025": 228,
+          "2026": 227
+        },
+        "por_tipo": [
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 208
+          },
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 156
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 36
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 35
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 9
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 4
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 3
+          },
+          {
+            "sigla": "PAUTA",
+            "descricao": "Pauta de Sessões",
+            "total": 2
+          },
+          {
+            "sigla": "PELO",
+            "descricao": "Projeto de Emenda a Lei Orgânica",
+            "total": 1
+          },
+          {
+            "sigla": "PORTR",
+            "descricao": "Portarias RH",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 9,
+        "sim": 7,
+        "nao": 2,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 183,
+      "nome_parlamentar": "ALBERTO PORTELA",
+      "nome_completo": "Alberto Portela de Sousa",
+      "ativo": true,
+      "partido_sigla": "UNIÃO",
+      "partido_nome": "União Brasil",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/183/img_3933.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/183",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 130,
+        "presencas_ordem_dia": 129,
+        "faltas_justificadas": 15,
+        "faltas_nao_justificadas": 1,
+        "taxa_presenca_pct": 89,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 69,
+            "presencas_ordem_dia": 69,
+            "faltas_justificadas": 9,
+            "faltas_nao_justificadas": 1
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 61,
+            "presencas_ordem_dia": 60,
+            "faltas_justificadas": 6,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 512,
+        "por_ano": {
+          "2025": 235,
+          "2026": 277
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 354
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 62
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 44
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 34
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 11
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 4
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 3
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 5,
+        "sim": 4,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 110,
+      "nome_parlamentar": "ALEXANDRE MADURO",
+      "nome_completo": "Alexandre Almeida Maduro",
+      "ativo": true,
+      "partido_sigla": "MDB",
+      "partido_nome": "Movimento Democrático Brasileiro",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/110/maduro_em_29_01_2026.jpeg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/110",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 133,
+        "presencas_ordem_dia": 133,
+        "faltas_justificadas": 11,
+        "faltas_nao_justificadas": 2,
+        "taxa_presenca_pct": 91.1,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 73,
+            "presencas_ordem_dia": 73,
+            "faltas_justificadas": 5,
+            "faltas_nao_justificadas": 1
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 60,
+            "presencas_ordem_dia": 60,
+            "faltas_justificadas": 6,
+            "faltas_nao_justificadas": 1
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 316,
+        "por_ano": {
+          "2025": 264,
+          "2026": 52
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 238
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 43
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 22
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 6
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 4
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 3
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 9,
+        "sim": 8,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 120,
+      "nome_parlamentar": "ANDREO RASERA",
+      "nome_completo": "Andreo Marceo dos Santos Rasera",
+      "ativo": true,
+      "partido_sigla": "PL",
+      "partido_nome": "Partido Liberal",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/120/andreo_rasera_foto_enviada_pelo_gabinete_em07_01_2025.jpeg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/120",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 136,
+        "presencas_ordem_dia": 136,
+        "faltas_justificadas": 9,
+        "faltas_nao_justificadas": 1,
+        "taxa_presenca_pct": 93.2,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 73,
+            "presencas_ordem_dia": 73,
+            "faltas_justificadas": 5,
+            "faltas_nao_justificadas": 1
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 63,
+            "presencas_ordem_dia": 63,
+            "faltas_justificadas": 4,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 404,
+        "por_ano": {
+          "2025": 229,
+          "2026": 175
+        },
+        "por_tipo": [
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 279
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 42
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 37
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 27
+          },
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 7
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 5
+          },
+          {
+            "sigla": "PRE",
+            "descricao": "Projeto de Resolução",
+            "total": 3
+          },
+          {
+            "sigla": "EMEND",
+            "descricao": "EMENDA MODIFICATIVA",
+            "total": 2
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 1
+          },
+          {
+            "sigla": "PELO",
+            "descricao": "Projeto de Emenda a Lei Orgânica",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 8,
+        "sim": 6,
+        "nao": 2,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 187,
+      "nome_parlamentar": "BARBARA MATOS",
+      "nome_completo": "Barbara Luzia de Oliveira Matos",
+      "ativo": true,
+      "partido_sigla": "PP",
+      "partido_nome": "Partido Progressista",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/187/barbara_matos.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/187",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 128,
+        "presencas_ordem_dia": 128,
+        "faltas_justificadas": 17,
+        "faltas_nao_justificadas": 1,
+        "taxa_presenca_pct": 87.7,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 67,
+            "presencas_ordem_dia": 67,
+            "faltas_justificadas": 11,
+            "faltas_nao_justificadas": 1
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 61,
+            "presencas_ordem_dia": 61,
+            "faltas_justificadas": 6,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 233,
+        "por_ano": {
+          "2025": 141,
+          "2026": 92
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 151
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 40
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 22
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 10
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 6
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 2
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 2
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 6,
+        "sim": 6,
+        "nao": 0,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 118,
+      "nome_parlamentar": "BIGA KALAHARE",
+      "nome_completo": "Marcio Adamos Lima Silva",
+      "ativo": true,
+      "partido_sigla": "PT",
+      "partido_nome": "Partido dos Trabalhadores",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/118/foto_oficial_do_vereador_biga_kalahare.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/118",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 121,
+        "presencas_ordem_dia": 121,
+        "faltas_justificadas": 20,
+        "faltas_nao_justificadas": 5,
+        "taxa_presenca_pct": 82.9,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 69,
+            "presencas_ordem_dia": 69,
+            "faltas_justificadas": 7,
+            "faltas_nao_justificadas": 3
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 52,
+            "presencas_ordem_dia": 52,
+            "faltas_justificadas": 13,
+            "faltas_nao_justificadas": 2
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 288,
+        "por_ano": {
+          "2025": 167,
+          "2026": 121
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 86
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 85
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 60
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 21
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 19
+          },
+          {
+            "sigla": "PLC",
+            "descricao": "Projeto de Lei Complementar",
+            "total": 8
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 6
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 1
+          },
+          {
+            "sigla": "ATAAU",
+            "descricao": "Ata de Audiência Pública",
+            "total": 1
+          },
+          {
+            "sigla": "PRE",
+            "descricao": "Projeto de Resolução",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 6,
+        "sim": 4,
+        "nao": 2,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 182,
+      "nome_parlamentar": "DAVID PAIVA",
+      "nome_completo": "David Viana de Abreu",
+      "ativo": true,
+      "partido_sigla": "REP",
+      "partido_nome": "Republicanos",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/182/david_paiva_17_01_2025.png",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/182",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 82,
+        "presencas_ordem_dia": 82,
+        "faltas_justificadas": 52,
+        "faltas_nao_justificadas": 12,
+        "taxa_presenca_pct": 56.2,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 48,
+            "presencas_ordem_dia": 48,
+            "faltas_justificadas": 25,
+            "faltas_nao_justificadas": 6
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 34,
+            "presencas_ordem_dia": 34,
+            "faltas_justificadas": 27,
+            "faltas_nao_justificadas": 6
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 215,
+        "por_ano": {
+          "2025": 137,
+          "2026": 78
+        },
+        "por_tipo": [
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 66
+          },
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 63
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 38
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 37
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 8
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 2
+          },
+          {
+            "sigla": "PLC",
+            "descricao": "Projeto de Lei Complementar",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 1,
+        "sim": 1,
+        "nao": 0,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 112,
+      "nome_parlamentar": "ELIELTON LIRA",
+      "nome_completo": "Elielton Rêgo Lira",
+      "ativo": true,
+      "partido_sigla": "PDT",
+      "partido_nome": "Partido Democrático Trabalhista",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/112/foto_oficial_do_ver_elielton_lira.png",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/112",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 115,
+        "presencas_ordem_dia": 116,
+        "faltas_justificadas": 24,
+        "faltas_nao_justificadas": 6,
+        "taxa_presenca_pct": 79.5,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 61,
+            "presencas_ordem_dia": 61,
+            "faltas_justificadas": 15,
+            "faltas_nao_justificadas": 3
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 54,
+            "presencas_ordem_dia": 55,
+            "faltas_justificadas": 9,
+            "faltas_nao_justificadas": 3
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 519,
+        "por_ano": {
+          "2025": 384,
+          "2026": 135
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 417
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 43
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 28
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 15
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 13
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 2
+          },
+          {
+            "sigla": "ATAAU",
+            "descricao": "Ata de Audiência Pública",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 7,
+        "sim": 5,
+        "nao": 2,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 185,
+      "nome_parlamentar": "ELITA BELTRÃO",
+      "nome_completo": "Elita Beltrão de Freitas",
+      "ativo": true,
+      "partido_sigla": "REP",
+      "partido_nome": "Republicanos",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/185/elita_beltrao_16_01_2025.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/185",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 131,
+        "presencas_ordem_dia": 131,
+        "faltas_justificadas": 10,
+        "faltas_nao_justificadas": 5,
+        "taxa_presenca_pct": 89.7,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 71,
+            "presencas_ordem_dia": 71,
+            "faltas_justificadas": 3,
+            "faltas_nao_justificadas": 5
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 60,
+            "presencas_ordem_dia": 60,
+            "faltas_justificadas": 7,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 388,
+        "por_ano": {
+          "2025": 207,
+          "2026": 181
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 214
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 87
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 38
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 38
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 5
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 4
+          },
+          {
+            "sigla": "PELO",
+            "descricao": "Projeto de Emenda a Lei Orgânica",
+            "total": 1
+          },
+          {
+            "sigla": "ATAAU",
+            "descricao": "Ata de Audiência Pública",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 7,
+        "sim": 5,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 1
+      }
+    },
+    {
+      "id": 116,
+      "nome_parlamentar": "ENF. MURILO TOLENTINO",
+      "nome_completo": "Murilo José Tolentino de Matos",
+      "ativo": true,
+      "partido_sigla": "PRD",
+      "partido_nome": "Partido Renovação Democrática",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/116/vereador_murilo_20a_legislatura.jpeg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/116",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 132,
+        "presencas_ordem_dia": 133,
+        "faltas_justificadas": 12,
+        "faltas_nao_justificadas": 1,
+        "taxa_presenca_pct": 91.1,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 69,
+            "presencas_ordem_dia": 69,
+            "faltas_justificadas": 9,
+            "faltas_nao_justificadas": 1
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 63,
+            "presencas_ordem_dia": 64,
+            "faltas_justificadas": 3,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 399,
+        "por_ano": {
+          "2025": 222,
+          "2026": 177
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 286
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 41
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 35
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 18
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 11
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 5
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 2
+          },
+          {
+            "sigla": "ATAAU",
+            "descricao": "Ata de Audiência Pública",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 7,
+        "sim": 6,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 108,
+      "nome_parlamentar": "ENFª. ALBA LEAL",
+      "nome_completo": "Maria Albanice Leal Dias",
+      "ativo": true,
+      "partido_sigla": "MDB",
+      "partido_nome": "Movimento Democrático Brasileiro",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/108/enfermeira_alba_18_09_2025.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/108",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 136,
+        "presencas_ordem_dia": 136,
+        "faltas_justificadas": 10,
+        "faltas_nao_justificadas": 0,
+        "taxa_presenca_pct": 93.2,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 75,
+            "presencas_ordem_dia": 75,
+            "faltas_justificadas": 4,
+            "faltas_nao_justificadas": 0
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 61,
+            "presencas_ordem_dia": 61,
+            "faltas_justificadas": 6,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 1129,
+        "por_ano": {
+          "2025": 537,
+          "2026": 592
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 642
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 452
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 15
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 8
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 6
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 4
+          },
+          {
+            "sigla": "ATAAU",
+            "descricao": "Ata de Audiência Pública",
+            "total": 1
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 6,
+        "sim": 6,
+        "nao": 0,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 184,
+      "nome_parlamentar": "ENFERMEIRO JOZIEL",
+      "nome_completo": "Joziel Marques Colares",
+      "ativo": true,
+      "partido_sigla": "PRD",
+      "partido_nome": "Partido Renovação Democrática",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/184/enfermeiro_joziel.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/184",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 133,
+        "presencas_ordem_dia": 133,
+        "faltas_justificadas": 10,
+        "faltas_nao_justificadas": 3,
+        "taxa_presenca_pct": 91.1,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 75,
+            "presencas_ordem_dia": 75,
+            "faltas_justificadas": 4,
+            "faltas_nao_justificadas": 0
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 58,
+            "presencas_ordem_dia": 58,
+            "faltas_justificadas": 6,
+            "faltas_nao_justificadas": 3
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 290,
+        "por_ano": {
+          "2025": 190,
+          "2026": 100
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 106
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 91
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 39
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 24
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 22
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 4
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 3
+          },
+          {
+            "sigla": "ATAAU",
+            "descricao": "Ata de Audiência Pública",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 9,
+        "sim": 8,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 9,
+      "nome_parlamentar": "ERASMO MAIA",
+      "nome_completo": "José Erasmo Maia Costa",
+      "ativo": true,
+      "partido_sigla": "UNIÃO",
+      "partido_nome": "União Brasil",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/9/erasmo_maia-28_2.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/9",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 136,
+        "presencas_ordem_dia": 135,
+        "faltas_justificadas": 8,
+        "faltas_nao_justificadas": 2,
+        "taxa_presenca_pct": 93.2,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 78,
+            "presencas_ordem_dia": 78,
+            "faltas_justificadas": 1,
+            "faltas_nao_justificadas": 0
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 58,
+            "presencas_ordem_dia": 57,
+            "faltas_justificadas": 7,
+            "faltas_nao_justificadas": 2
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 156,
+        "por_ano": {
+          "2025": 80,
+          "2026": 76
+        },
+        "por_tipo": [
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 102
+          },
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 34
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 8
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 8
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 2
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 2
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 9,
+        "sim": 8,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 107,
+      "nome_parlamentar": "ERLON ROCHA",
+      "nome_completo": "Erlon Pereira Rocha",
+      "ativo": true,
+      "partido_sigla": "MDB",
+      "partido_nome": "Movimento Democrático Brasileiro",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/107/vereador_erlon_rocha_16_01_2025.jpeg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/107",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 112,
+        "presencas_ordem_dia": 112,
+        "faltas_justificadas": 32,
+        "faltas_nao_justificadas": 2,
+        "taxa_presenca_pct": 76.7,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 58,
+            "presencas_ordem_dia": 58,
+            "faltas_justificadas": 19,
+            "faltas_nao_justificadas": 2
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 54,
+            "presencas_ordem_dia": 54,
+            "faltas_justificadas": 13,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 883,
+        "por_ano": {
+          "2025": 377,
+          "2026": 506
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 595
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 261
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 18
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 5
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 4
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 5,
+        "sim": 4,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 6,
+      "nome_parlamentar": "GERLANDE CASTRO",
+      "nome_completo": "Gerlande Corrêa Castro",
+      "ativo": true,
+      "partido_sigla": "PP",
+      "partido_nome": "Partido Progressista",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/6/foto_oficial_do_ver_gerlande_castro.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/6",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 127,
+        "presencas_ordem_dia": 127,
+        "faltas_justificadas": 17,
+        "faltas_nao_justificadas": 2,
+        "taxa_presenca_pct": 87,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 67,
+            "presencas_ordem_dia": 67,
+            "faltas_justificadas": 10,
+            "faltas_nao_justificadas": 2
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 60,
+            "presencas_ordem_dia": 60,
+            "faltas_justificadas": 7,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 63,
+        "por_ano": {
+          "2025": 49,
+          "2026": 14
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 44
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 12
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 4
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 1
+          },
+          {
+            "sigla": "PRE",
+            "descricao": "Projeto de Resolução",
+            "total": 1
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 8,
+        "sim": 7,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 186,
+      "nome_parlamentar": "IVANIRA FIGUEIRA",
+      "nome_completo": "Ivanira de Sousa Figueira",
+      "ativo": true,
+      "partido_sigla": "PSD",
+      "partido_nome": "Partido Social Democrático",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/186/ivanira_figueira.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/186",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 135,
+        "presencas_ordem_dia": 135,
+        "faltas_justificadas": 10,
+        "faltas_nao_justificadas": 1,
+        "taxa_presenca_pct": 92.5,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 70,
+            "presencas_ordem_dia": 70,
+            "faltas_justificadas": 8,
+            "faltas_nao_justificadas": 1
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 65,
+            "presencas_ordem_dia": 65,
+            "faltas_justificadas": 2,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 445,
+        "por_ano": {
+          "2025": 248,
+          "2026": 197
+        },
+        "por_tipo": [
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 286
+          },
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 115
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 18
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 10
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 10
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 5
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 7,
+        "sim": 6,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 97,
+      "nome_parlamentar": "JANDEILSON",
+      "nome_completo": "Jander Ilson Rêgo Pereira",
+      "ativo": true,
+      "partido_sigla": "UNIÃO",
+      "partido_nome": "União Brasil",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/97/vereador_jander_ilson_04_2025_b.jpeg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/97",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 101,
+        "presencas_ordem_dia": 101,
+        "faltas_justificadas": 38,
+        "faltas_nao_justificadas": 7,
+        "taxa_presenca_pct": 69.2,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 54,
+            "presencas_ordem_dia": 54,
+            "faltas_justificadas": 21,
+            "faltas_nao_justificadas": 4
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 47,
+            "presencas_ordem_dia": 47,
+            "faltas_justificadas": 17,
+            "faltas_nao_justificadas": 3
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 435,
+        "por_ano": {
+          "2025": 237,
+          "2026": 198
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 226
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 185
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 16
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 3
+          },
+          {
+            "sigla": "PAUTA",
+            "descricao": "Pauta de Sessões",
+            "total": 2
+          },
+          {
+            "sigla": "PRE",
+            "descricao": "Projeto de Resolução",
+            "total": 2
+          },
+          {
+            "sigla": "ATA",
+            "descricao": "Ata de Sessão",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 7,
+        "sim": 5,
+        "nao": 2,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 188,
+      "nome_parlamentar": "MALAQUIAS MOTTIN",
+      "nome_completo": "Malaquias José Mottin",
+      "ativo": true,
+      "partido_sigla": "PL",
+      "partido_nome": "Partido Liberal",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/188/malaquias_mottin_nova_07_01_2025.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/188",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 122,
+        "presencas_ordem_dia": 121,
+        "faltas_justificadas": 20,
+        "faltas_nao_justificadas": 4,
+        "taxa_presenca_pct": 83.6,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 69,
+            "presencas_ordem_dia": 69,
+            "faltas_justificadas": 6,
+            "faltas_nao_justificadas": 4
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 53,
+            "presencas_ordem_dia": 52,
+            "faltas_justificadas": 14,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 189,
+        "por_ano": {
+          "2025": 95,
+          "2026": 94
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 138
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 18
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 12
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 12
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 5
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 4
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 7,
+        "sim": 4,
+        "nao": 3,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 103,
+      "nome_parlamentar": "MANO DADAI",
+      "nome_completo": "YANGLYER GLAY SANTOS MATTOS",
+      "ativo": true,
+      "partido_sigla": "PSB",
+      "partido_nome": "Partido Socialista Brasileiro",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/103/mano_dadai.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/103",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 116,
+        "presencas_ordem_dia": 116,
+        "faltas_justificadas": 25,
+        "faltas_nao_justificadas": 5,
+        "taxa_presenca_pct": 79.5,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 66,
+            "presencas_ordem_dia": 66,
+            "faltas_justificadas": 11,
+            "faltas_nao_justificadas": 2
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 50,
+            "presencas_ordem_dia": 50,
+            "faltas_justificadas": 14,
+            "faltas_nao_justificadas": 3
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 250,
+        "por_ano": {
+          "2025": 159,
+          "2026": 91
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 189
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 26
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 17
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 13
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 4
+          },
+          {
+            "sigla": "RELAT",
+            "descricao": "Relatórios",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 6,
+        "sim": 4,
+        "nao": 2,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 180,
+      "nome_parlamentar": "RENILSON VINTE",
+      "nome_completo": "Renilson Marinho Alves",
+      "ativo": true,
+      "partido_sigla": "PSD",
+      "partido_nome": "Partido Social Democrático",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/180/foto_enviada_pelo_gabinete_do_vereador_renilson_vinte_07_01_2025.jpeg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/180",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 128,
+        "presencas_ordem_dia": 128,
+        "faltas_justificadas": 15,
+        "faltas_nao_justificadas": 3,
+        "taxa_presenca_pct": 87.7,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 66,
+            "presencas_ordem_dia": 66,
+            "faltas_justificadas": 10,
+            "faltas_nao_justificadas": 3
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 62,
+            "presencas_ordem_dia": 62,
+            "faltas_justificadas": 5,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 172,
+        "por_ano": {
+          "2025": 98,
+          "2026": 74
+        },
+        "por_tipo": [
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 76
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 43
+          },
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 40
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 6
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 3
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 3
+          },
+          {
+            "sigla": "ATAES",
+            "descricao": "Ata de Sessão Especial",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 5,
+        "sim": 4,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 18,
+      "nome_parlamentar": "RONAN LIBERAL JR",
+      "nome_completo": "Ronan Manuel Liberal Lira Júnior",
+      "ativo": true,
+      "partido_sigla": "MDB",
+      "partido_nome": "Movimento Democrático Brasileiro",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/18/vereador_ronan_em_19_08_2026.png",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/18",
+      "presenca": {
+        "sessoes_elegiveis": 50,
+        "presencas_sessao": 46,
+        "presencas_ordem_dia": 46,
+        "faltas_justificadas": 1,
+        "faltas_nao_justificadas": 3,
+        "taxa_presenca_pct": 92,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
+          },
+          "2026": {
+            "sessoes_elegiveis": 50,
+            "presencas_sessao": 46,
+            "presencas_ordem_dia": 46,
+            "faltas_justificadas": 1,
+            "faltas_nao_justificadas": 3
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 206,
+        "por_ano": {
+          "2025": 0,
+          "2026": 206
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 107
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 81
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 10
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 6
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 2
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 2,
+        "sim": 2,
+        "nao": 0,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 179,
+      "nome_parlamentar": "SÉRGIO PEREIRA",
+      "nome_completo": "Sérgio dos Santos Pereira",
+      "ativo": true,
+      "partido_sigla": "PP",
+      "partido_nome": "Partido Progressista",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/179/file_0000000088e871f9834f958f34c1ed53.png",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/179",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 127,
+        "presencas_ordem_dia": 127,
+        "faltas_justificadas": 15,
+        "faltas_nao_justificadas": 4,
+        "taxa_presenca_pct": 87,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 71,
+            "presencas_ordem_dia": 71,
+            "faltas_justificadas": 5,
+            "faltas_nao_justificadas": 3
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 56,
+            "presencas_ordem_dia": 56,
+            "faltas_justificadas": 10,
+            "faltas_nao_justificadas": 1
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 641,
+        "por_ano": {
+          "2025": 481,
+          "2026": 160
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 518
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 98
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 15
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 5
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 4
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 9,
+        "sim": 7,
+        "nao": 2,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 181,
+      "nome_parlamentar": "URIAS PINGARILHO",
+      "nome_completo": "Urias Paulo Pingarilho Castro",
+      "ativo": true,
+      "partido_sigla": "MDB",
+      "partido_nome": "Movimento Democrático Brasileiro",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/181/urias_pingarilho_foto_oficial_enviada_pelo_gabinete_08_01_2025.jpeg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/181",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 114,
+        "presencas_ordem_dia": 115,
+        "faltas_justificadas": 26,
+        "faltas_nao_justificadas": 5,
+        "taxa_presenca_pct": 78.8,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 61,
+            "presencas_ordem_dia": 61,
+            "faltas_justificadas": 13,
+            "faltas_nao_justificadas": 5
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 53,
+            "presencas_ordem_dia": 54,
+            "faltas_justificadas": 13,
+            "faltas_nao_justificadas": 0
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 405,
+        "por_ano": {
+          "2025": 269,
+          "2026": 136
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 319
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 35
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 21
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 14
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 10
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 4
+          },
+          {
+            "sigla": "ATAAU",
+            "descricao": "Ata de Audiência Pública",
+            "total": 1
+          },
+          {
+            "sigla": "PRE",
+            "descricao": "Projeto de Resolução",
+            "total": 1
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 7,
+        "sim": 5,
+        "nao": 2,
+        "abstencao": 0,
+        "outro": 0
+      }
+    },
+    {
+      "id": 10,
+      "nome_parlamentar": "JÚNIOR TAPAJÓS",
+      "nome_completo": "José Maria Júnior Pereira Tapajós",
+      "ativo": false,
+      "partido_sigla": "MDB",
+      "partido_nome": "Movimento Democrático Brasileiro",
+      "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/10/vereador_junior_tapajos_05_2021.jpg",
+      "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/10",
+      "presenca": {
+        "sessoes_elegiveis": 146,
+        "presencas_sessao": 72,
+        "presencas_ordem_dia": 71,
+        "faltas_justificadas": 20,
+        "faltas_nao_justificadas": 54,
+        "taxa_presenca_pct": 49.3,
+        "por_ano": {
+          "2025": {
+            "sessoes_elegiveis": 79,
+            "presencas_sessao": 60,
+            "presencas_ordem_dia": 60,
+            "faltas_justificadas": 16,
+            "faltas_nao_justificadas": 3
+          },
+          "2026": {
+            "sessoes_elegiveis": 67,
+            "presencas_sessao": 12,
+            "presencas_ordem_dia": 11,
+            "faltas_justificadas": 4,
+            "faltas_nao_justificadas": 51
+          }
+        }
+      },
+      "proposicoes": {
+        "total": 178,
+        "por_ano": {
+          "2025": 159,
+          "2026": 19
+        },
+        "por_tipo": [
+          {
+            "sigla": "REQ",
+            "descricao": "Requerimento",
+            "total": 144
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 24
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
+            "total": 5
+          },
+          {
+            "sigla": "IND",
+            "descricao": "Indicação",
+            "total": 3
+          },
+          {
+            "sigla": "PDL",
+            "descricao": "Projeto de Decreto Legislativo",
+            "total": 2
+          }
+        ]
+      },
+      "votacoes_nominais": {
+        "total": 6,
+        "sim": 5,
+        "nao": 1,
+        "abstencao": 0,
+        "outro": 0
+      }
+    }
+  ]
+}

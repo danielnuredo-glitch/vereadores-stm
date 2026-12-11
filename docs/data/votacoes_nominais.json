@@ -1,0 +1,1031 @@
+[
+  {
+    "votacao_id": 14602,
+    "ano": 2026,
+    "materia": "Projeto de Lei Ordinária nº 3067 de 2026",
+    "sessao": "27ª Sessão Ordinária do 2º Semestre de 2026 da 2ª Sessão Legislativa da 20ª Legislatura",
+    "resultado": "APROVADO",
+    "votos": [
+      {
+        "parlamentar_id": 91,
+        "nome_parlamentar": "ALAÉRCIO CARDOSO",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 183,
+        "nome_parlamentar": "ALBERTO PORTELA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 110,
+        "nome_parlamentar": "ALEXANDRE MADURO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 120,
+        "nome_parlamentar": "ANDREO RASERA",
+        "partido_sigla": "PL",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 187,
+        "nome_parlamentar": "BARBARA MATOS",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 118,
+        "nome_parlamentar": "BIGA KALAHARE",
+        "partido_sigla": "PT",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 112,
+        "nome_parlamentar": "ELIELTON LIRA",
+        "partido_sigla": "PDT",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 185,
+        "nome_parlamentar": "ELITA BELTRÃO",
+        "partido_sigla": "REP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 116,
+        "nome_parlamentar": "ENF. MURILO TOLENTINO",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 108,
+        "nome_parlamentar": "ENFª. ALBA LEAL",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 184,
+        "nome_parlamentar": "ENFERMEIRO JOZIEL",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 9,
+        "nome_parlamentar": "ERASMO MAIA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 107,
+        "nome_parlamentar": "ERLON ROCHA",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 6,
+        "nome_parlamentar": "GERLANDE CASTRO",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 186,
+        "nome_parlamentar": "IVANIRA FIGUEIRA",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 97,
+        "nome_parlamentar": "JANDEILSON",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 103,
+        "nome_parlamentar": "MANO DADAI",
+        "partido_sigla": "PSB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 180,
+        "nome_parlamentar": "RENILSON VINTE",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 18,
+        "nome_parlamentar": "RONAN LIBERAL JR",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 179,
+        "nome_parlamentar": "SÉRGIO PEREIRA",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 181,
+        "nome_parlamentar": "URIAS PINGARILHO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      }
+    ]
+  },
+  {
+    "votacao_id": 14578,
+    "ano": 2024,
+    "materia": "Projeto de Lei Ordinária nº 2214 de 2024",
+    "sessao": "23ª Sessão Ordinária do 2º Semestre de 2026 da 2ª Sessão Legislativa da 20ª Legislatura",
+    "resultado": "APROVADO",
+    "votos": [
+      {
+        "parlamentar_id": 91,
+        "nome_parlamentar": "ALAÉRCIO CARDOSO",
+        "partido_sigla": "PSD",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 183,
+        "nome_parlamentar": "ALBERTO PORTELA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 110,
+        "nome_parlamentar": "ALEXANDRE MADURO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 120,
+        "nome_parlamentar": "ANDREO RASERA",
+        "partido_sigla": "PL",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 187,
+        "nome_parlamentar": "BARBARA MATOS",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 118,
+        "nome_parlamentar": "BIGA KALAHARE",
+        "partido_sigla": "PT",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 112,
+        "nome_parlamentar": "ELIELTON LIRA",
+        "partido_sigla": "PDT",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 185,
+        "nome_parlamentar": "ELITA BELTRÃO",
+        "partido_sigla": "REP",
+        "voto": "Não Votou"
+      },
+      {
+        "parlamentar_id": 116,
+        "nome_parlamentar": "ENF. MURILO TOLENTINO",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 108,
+        "nome_parlamentar": "ENFª. ALBA LEAL",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 184,
+        "nome_parlamentar": "ENFERMEIRO JOZIEL",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 9,
+        "nome_parlamentar": "ERASMO MAIA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 107,
+        "nome_parlamentar": "ERLON ROCHA",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 6,
+        "nome_parlamentar": "GERLANDE CASTRO",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 186,
+        "nome_parlamentar": "IVANIRA FIGUEIRA",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 97,
+        "nome_parlamentar": "JANDEILSON",
+        "partido_sigla": "UNIÃO",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 188,
+        "nome_parlamentar": "MALAQUIAS MOTTIN",
+        "partido_sigla": "PL",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 103,
+        "nome_parlamentar": "MANO DADAI",
+        "partido_sigla": "PSB",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 180,
+        "nome_parlamentar": "RENILSON VINTE",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 18,
+        "nome_parlamentar": "RONAN LIBERAL JR",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 179,
+        "nome_parlamentar": "SÉRGIO PEREIRA",
+        "partido_sigla": "PP",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 181,
+        "nome_parlamentar": "URIAS PINGARILHO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      }
+    ]
+  },
+  {
+    "votacao_id": 13386,
+    "ano": 2025,
+    "materia": "Projeto de Emenda a Lei Orgânica nº 2407 de 2025",
+    "sessao": "55ª Sessão Ordinária do 2º Semestre de 2025 da 1ª Sessão Legislativa da 20ª Legislatura",
+    "resultado": "APROVADO",
+    "votos": [
+      {
+        "parlamentar_id": 91,
+        "nome_parlamentar": "ALAÉRCIO CARDOSO",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 110,
+        "nome_parlamentar": "ALEXANDRE MADURO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 120,
+        "nome_parlamentar": "ANDREO RASERA",
+        "partido_sigla": "PL",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 187,
+        "nome_parlamentar": "BARBARA MATOS",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 182,
+        "nome_parlamentar": "DAVID PAIVA",
+        "partido_sigla": "REP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 112,
+        "nome_parlamentar": "ELIELTON LIRA",
+        "partido_sigla": "PDT",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 185,
+        "nome_parlamentar": "ELITA BELTRÃO",
+        "partido_sigla": "REP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 108,
+        "nome_parlamentar": "ENFª. ALBA LEAL",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 184,
+        "nome_parlamentar": "ENFERMEIRO JOZIEL",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 9,
+        "nome_parlamentar": "ERASMO MAIA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 6,
+        "nome_parlamentar": "GERLANDE CASTRO",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 186,
+        "nome_parlamentar": "IVANIRA FIGUEIRA",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 10,
+        "nome_parlamentar": "JÚNIOR TAPAJÓS",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 180,
+        "nome_parlamentar": "RENILSON VINTE",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 179,
+        "nome_parlamentar": "SÉRGIO PEREIRA",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      }
+    ]
+  },
+  {
+    "votacao_id": 12396,
+    "ano": 2025,
+    "materia": "Projeto de Lei Ordinária nº 655 de 2025",
+    "sessao": "40ª Sessão Ordinária do 2º Semestre de 2025 da 1ª Sessão Legislativa da 20ª Legislatura",
+    "resultado": "APROVADO",
+    "votos": [
+      {
+        "parlamentar_id": 91,
+        "nome_parlamentar": "ALAÉRCIO CARDOSO",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 110,
+        "nome_parlamentar": "ALEXANDRE MADURO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 120,
+        "nome_parlamentar": "ANDREO RASERA",
+        "partido_sigla": "PL",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 187,
+        "nome_parlamentar": "BARBARA MATOS",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 118,
+        "nome_parlamentar": "BIGA KALAHARE",
+        "partido_sigla": "PT",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 112,
+        "nome_parlamentar": "ELIELTON LIRA",
+        "partido_sigla": "PDT",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 185,
+        "nome_parlamentar": "ELITA BELTRÃO",
+        "partido_sigla": "REP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 116,
+        "nome_parlamentar": "ENF. MURILO TOLENTINO",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 108,
+        "nome_parlamentar": "ENFª. ALBA LEAL",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 184,
+        "nome_parlamentar": "ENFERMEIRO JOZIEL",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 9,
+        "nome_parlamentar": "ERASMO MAIA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 107,
+        "nome_parlamentar": "ERLON ROCHA",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 6,
+        "nome_parlamentar": "GERLANDE CASTRO",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 186,
+        "nome_parlamentar": "IVANIRA FIGUEIRA",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 97,
+        "nome_parlamentar": "JANDEILSON",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 10,
+        "nome_parlamentar": "JÚNIOR TAPAJÓS",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 188,
+        "nome_parlamentar": "MALAQUIAS MOTTIN",
+        "partido_sigla": "PL",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 103,
+        "nome_parlamentar": "MANO DADAI",
+        "partido_sigla": "PSB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 179,
+        "nome_parlamentar": "SÉRGIO PEREIRA",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 181,
+        "nome_parlamentar": "URIAS PINGARILHO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      }
+    ]
+  },
+  {
+    "votacao_id": 12387,
+    "ano": 2025,
+    "materia": "Projeto de Lei Ordinária nº 1971 de 2025",
+    "sessao": "36ª Sessão Ordinária do 1º Semestre de 2025 da 1ª Sessão Legislativa da 20ª Legislatura",
+    "resultado": "APROVADO",
+    "votos": [
+      {
+        "parlamentar_id": 91,
+        "nome_parlamentar": "ALAÉRCIO CARDOSO",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 110,
+        "nome_parlamentar": "ALEXANDRE MADURO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 120,
+        "nome_parlamentar": "ANDREO RASERA",
+        "partido_sigla": "PL",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 185,
+        "nome_parlamentar": "ELITA BELTRÃO",
+        "partido_sigla": "REP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 116,
+        "nome_parlamentar": "ENF. MURILO TOLENTINO",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 184,
+        "nome_parlamentar": "ENFERMEIRO JOZIEL",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 9,
+        "nome_parlamentar": "ERASMO MAIA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 6,
+        "nome_parlamentar": "GERLANDE CASTRO",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 186,
+        "nome_parlamentar": "IVANIRA FIGUEIRA",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 10,
+        "nome_parlamentar": "JÚNIOR TAPAJÓS",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 188,
+        "nome_parlamentar": "MALAQUIAS MOTTIN",
+        "partido_sigla": "PL",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 103,
+        "nome_parlamentar": "MANO DADAI",
+        "partido_sigla": "PSB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 179,
+        "nome_parlamentar": "SÉRGIO PEREIRA",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 181,
+        "nome_parlamentar": "URIAS PINGARILHO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      }
+    ]
+  },
+  {
+    "votacao_id": 12386,
+    "ano": 2025,
+    "materia": "Projeto de Lei Ordinária nº 1816 de 2025",
+    "sessao": "35ª Sessão Ordinária do 1º Semestre de 2025 da 1ª Sessão Legislativa da 20ª Legislatura",
+    "resultado": "APROVADO",
+    "votos": [
+      {
+        "parlamentar_id": 91,
+        "nome_parlamentar": "ALAÉRCIO CARDOSO",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 183,
+        "nome_parlamentar": "ALBERTO PORTELA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 110,
+        "nome_parlamentar": "ALEXANDRE MADURO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 120,
+        "nome_parlamentar": "ANDREO RASERA",
+        "partido_sigla": "PL",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 118,
+        "nome_parlamentar": "BIGA KALAHARE",
+        "partido_sigla": "PT",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 112,
+        "nome_parlamentar": "ELIELTON LIRA",
+        "partido_sigla": "PDT",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 116,
+        "nome_parlamentar": "ENF. MURILO TOLENTINO",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 184,
+        "nome_parlamentar": "ENFERMEIRO JOZIEL",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 9,
+        "nome_parlamentar": "ERASMO MAIA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 107,
+        "nome_parlamentar": "ERLON ROCHA",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 6,
+        "nome_parlamentar": "GERLANDE CASTRO",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 186,
+        "nome_parlamentar": "IVANIRA FIGUEIRA",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 97,
+        "nome_parlamentar": "JANDEILSON",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 10,
+        "nome_parlamentar": "JÚNIOR TAPAJÓS",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 188,
+        "nome_parlamentar": "MALAQUIAS MOTTIN",
+        "partido_sigla": "PL",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 103,
+        "nome_parlamentar": "MANO DADAI",
+        "partido_sigla": "PSB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 180,
+        "nome_parlamentar": "RENILSON VINTE",
+        "partido_sigla": "PSD",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 179,
+        "nome_parlamentar": "SÉRGIO PEREIRA",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 181,
+        "nome_parlamentar": "URIAS PINGARILHO",
+        "partido_sigla": "MDB",
+        "voto": "Não"
+      }
+    ]
+  },
+  {
+    "votacao_id": 12385,
+    "ano": 2025,
+    "materia": "EMENDA MODIFICATIVA nº 1816 de 2025",
+    "sessao": "35ª Sessão Ordinária do 1º Semestre de 2025 da 1ª Sessão Legislativa da 20ª Legislatura",
+    "resultado": "Emenda Rejeitada",
+    "votos": [
+      {
+        "parlamentar_id": 91,
+        "nome_parlamentar": "ALAÉRCIO CARDOSO",
+        "partido_sigla": "PSD",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 183,
+        "nome_parlamentar": "ALBERTO PORTELA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 110,
+        "nome_parlamentar": "ALEXANDRE MADURO",
+        "partido_sigla": "MDB",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 120,
+        "nome_parlamentar": "ANDREO RASERA",
+        "partido_sigla": "PL",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 118,
+        "nome_parlamentar": "BIGA KALAHARE",
+        "partido_sigla": "PT",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 112,
+        "nome_parlamentar": "ELIELTON LIRA",
+        "partido_sigla": "PDT",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 116,
+        "nome_parlamentar": "ENF. MURILO TOLENTINO",
+        "partido_sigla": "PRD",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 184,
+        "nome_parlamentar": "ENFERMEIRO JOZIEL",
+        "partido_sigla": "PRD",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 9,
+        "nome_parlamentar": "ERASMO MAIA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 107,
+        "nome_parlamentar": "ERLON ROCHA",
+        "partido_sigla": "MDB",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 6,
+        "nome_parlamentar": "GERLANDE CASTRO",
+        "partido_sigla": "PP",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 186,
+        "nome_parlamentar": "IVANIRA FIGUEIRA",
+        "partido_sigla": "PSD",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 97,
+        "nome_parlamentar": "JANDEILSON",
+        "partido_sigla": "UNIÃO",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 10,
+        "nome_parlamentar": "JÚNIOR TAPAJÓS",
+        "partido_sigla": "MDB",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 188,
+        "nome_parlamentar": "MALAQUIAS MOTTIN",
+        "partido_sigla": "PL",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 103,
+        "nome_parlamentar": "MANO DADAI",
+        "partido_sigla": "PSB",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 180,
+        "nome_parlamentar": "RENILSON VINTE",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 179,
+        "nome_parlamentar": "SÉRGIO PEREIRA",
+        "partido_sigla": "PP",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 181,
+        "nome_parlamentar": "URIAS PINGARILHO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      }
+    ]
+  },
+  {
+    "votacao_id": 12301,
+    "ano": 2025,
+    "materia": "Projeto de Lei Ordinária nº 1817 de 2025",
+    "sessao": "34ª Sessão Ordinária do 1º Semestre de 2025 da 1ª Sessão Legislativa da 20ª Legislatura",
+    "resultado": "APROVADO",
+    "votos": [
+      {
+        "parlamentar_id": 91,
+        "nome_parlamentar": "ALAÉRCIO CARDOSO",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 183,
+        "nome_parlamentar": "ALBERTO PORTELA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 110,
+        "nome_parlamentar": "ALEXANDRE MADURO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 120,
+        "nome_parlamentar": "ANDREO RASERA",
+        "partido_sigla": "PL",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 187,
+        "nome_parlamentar": "BARBARA MATOS",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 118,
+        "nome_parlamentar": "BIGA KALAHARE",
+        "partido_sigla": "PT",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 185,
+        "nome_parlamentar": "ELITA BELTRÃO",
+        "partido_sigla": "REP",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 116,
+        "nome_parlamentar": "ENF. MURILO TOLENTINO",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 108,
+        "nome_parlamentar": "ENFª. ALBA LEAL",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 184,
+        "nome_parlamentar": "ENFERMEIRO JOZIEL",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 9,
+        "nome_parlamentar": "ERASMO MAIA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 97,
+        "nome_parlamentar": "JANDEILSON",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 188,
+        "nome_parlamentar": "MALAQUIAS MOTTIN",
+        "partido_sigla": "PL",
+        "voto": "Não"
+      },
+      {
+        "parlamentar_id": 179,
+        "nome_parlamentar": "SÉRGIO PEREIRA",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 181,
+        "nome_parlamentar": "URIAS PINGARILHO",
+        "partido_sigla": "MDB",
+        "voto": "Não"
+      }
+    ]
+  },
+  {
+    "votacao_id": 11088,
+    "ano": 2025,
+    "materia": "Projeto de Lei Ordinária nº 274 de 2025",
+    "sessao": "7ª Sessão Ordinária do 1º Semestre de 2025 da 1ª Sessão Legislativa da 20ª Legislatura",
+    "resultado": "APROVADO",
+    "votos": [
+      {
+        "parlamentar_id": 91,
+        "nome_parlamentar": "ALAÉRCIO CARDOSO",
+        "partido_sigla": "PSD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 110,
+        "nome_parlamentar": "ALEXANDRE MADURO",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 187,
+        "nome_parlamentar": "BARBARA MATOS",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 112,
+        "nome_parlamentar": "ELIELTON LIRA",
+        "partido_sigla": "PDT",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 185,
+        "nome_parlamentar": "ELITA BELTRÃO",
+        "partido_sigla": "REP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 108,
+        "nome_parlamentar": "ENFª. ALBA LEAL",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 184,
+        "nome_parlamentar": "ENFERMEIRO JOZIEL",
+        "partido_sigla": "PRD",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 9,
+        "nome_parlamentar": "ERASMO MAIA",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 6,
+        "nome_parlamentar": "GERLANDE CASTRO",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 97,
+        "nome_parlamentar": "JANDEILSON",
+        "partido_sigla": "UNIÃO",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 10,
+        "nome_parlamentar": "JÚNIOR TAPAJÓS",
+        "partido_sigla": "MDB",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 188,
+        "nome_parlamentar": "MALAQUIAS MOTTIN",
+        "partido_sigla": "PL",
+        "voto": "Sim"
+      },
+      {
+        "parlamentar_id": 179,
+        "nome_parlamentar": "SÉRGIO PEREIRA",
+        "partido_sigla": "PP",
+        "voto": "Sim"
+      }
+    ]
+  }
+]

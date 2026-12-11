@@ -1,0 +1,37 @@
+name: Atualizar dados oficiais dos vereadores (SAPL Santarém)
+
+on:
+  schedule:
+    # Roda automaticamente todo dia às 02:00 UTC (23:00 horário de Brasília)
+    - cron: '0 2 * * *'
+  workflow_dispatch: # Permite disparar manualmente pela aba Actions do GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Coletar dados oficiais da API do SAPL
+        run: node scripts/atualizar_dados.mjs
+
+      - name: Publicar arquivos JSON atualizados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/
+          if git diff --staged --quiet; then
+            echo "Nenhuma alteração nos dados."
+          else
+            git commit -m "chore: atualização automática dos dados oficiais do SAPL"
+            git push
+          fi
