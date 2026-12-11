@@ -1,14 +1,12 @@
 <!--
   =====================================================================
-  RAIO-X DOS VEREADORES DE SANTARÉM-PA — WIDGET PARA BLOGGER
-  Página destino: https://www.danielnufi.com.br/p/vereadores.html
+  VEREADORES EM DADOS • SANTARÉM-PA — WIDGET PARA BLOGGER
+  Página destino: https://www.danielnufi.com.br/p/vereadores-em-dados.html
   Fonte 100% oficial: API do SAPL (https://sapl.santarem.pa.leg.br/)
 
   COMO USAR NO BLOGGER:
-  1. Publique este repositório no GitHub com GitHub Pages ativado (pasta /docs).
-  2. Na linha "DATA_BASE_URL" abaixo, troque SEU_USUARIO e SEU_REPOSITORIO
-     pelo endereço real do seu GitHub Pages.
-  3. Copie TODO este arquivo e cole no editor HTML da página no Blogger.
+  Copie TODO este arquivo e cole na Visualização em HTML (<>) da página
+  https://www.danielnufi.com.br/p/vereadores-em-dados.html
   =====================================================================
 -->
 
@@ -864,8 +862,8 @@
       <div class="vstm-hero">
         <div class="vstm-hero-top">
           <div>
-            <h2>Raio-X dos Vereadores de Santarém-PA</h2>
-            <p>${esc(r.legislatura.descricao)} • Dados oficiais de ${esc(r.anos_coletados.join(' e '))}</p>
+            <h2>Vereadores em Dados • Santarém-PA</h2>
+            <p>${esc(r.legislatura.descricao)} • Presença, propostas, pedidos nos bairros e votações oficiais (${esc(r.anos_coletados.join(' e '))})</p>
           </div>
           <span class="vstm-badge-official">✓ Atualizado: ${esc(r.atualizado_em_br)}</span>
         </div>
@@ -1452,8 +1450,8 @@
       ${state.tab === 'votacoes' ? renderVotacoesTab() : ''}
       ${state.tab === 'sobre' ? renderSobreTab() : ''}
       <div class="vstm-footer">
-        <span>Fonte oficial: <a href="${esc(state.resumo.fonte.url)}" target="_blank" rel="noopener">${esc(state.resumo.fonte.nome)}</a></span>
-        <span>Atualização automática via API oficial do SAPL</span>
+        <span><strong>Vereadores em Dados</strong> • Fonte oficial: <a href="${esc(state.resumo.fonte.url)}" target="_blank" rel="noopener">${esc(state.resumo.fonte.nome)}</a></span>
+        <span>Atualização automática diária via API oficial do SAPL</span>
       </div>
       ${renderModal()}
     `;
