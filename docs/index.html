@@ -32,12 +32,23 @@
 
 <style>
   /* Alinha a página do Blogger à largura exata do cabeçalho (940px) em danielnufi.com.br */
+  body.myPage #content-wrapper:has(#vstm-app),
+  body.vstm-fullwidth-page.myPage #content-wrapper {
+    width: 100% !important;
+    max-width: 970px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    float: none !important;
+  }
   body.myPage #main-wrapper:has(#vstm-app),
   body.vstm-fullwidth-page.myPage #main-wrapper {
     flex: 1 1 100% !important;
     max-width: 100% !important;
     width: 100% !important;
     min-width: 0 !important;
+    float: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
 
   #vstm-app {
