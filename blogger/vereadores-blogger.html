@@ -1619,9 +1619,8 @@
       <div class="vstm-vote-card">
         <h3 style="margin-top:0;color:var(--vstm-navy);">De onde vêm estes dados?</h3>
         <p>
-          100% das informações exibidas nesta página são obtidas automaticamente da API oficial do
-          <strong><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a></strong>
-          (<code>${esc(f.api)}</code>), sem edição manual.
+          100% das informações exibidas nesta página são obtidas automaticamente do sistema oficial do
+          <strong><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a></strong>, sem edição manual.
         </p>
         <ul style="padding-left:20px;margin:10px 0;">
           <li><strong>Presença nas sessões:</strong> calculada sobre todas as sessões plenárias da 20ª Legislatura (2025–2026) que possuem registro oficial de frequência no SAPL, cruzando presença na abertura, presença na Ordem do Dia e justificativas de ausência.</li>
@@ -1852,7 +1851,6 @@
       ${state.tab === 'sobre' ? renderSobreTab() : ''}
       <div class="vstm-footer">
         <span><strong>Vereadores em Dados</strong> • Fonte oficial: <a href="${esc(state.resumo.fonte.url)}" target="_blank" rel="noopener">${esc(state.resumo.fonte.nome)}</a></span>
-        <span>Atualização automática diária via API oficial do SAPL</span>
       </div>
       ${renderModal()}
     `;
