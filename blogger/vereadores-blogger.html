@@ -1,21 +1,16 @@
 <!--
   =====================================================================
-  RAIO-X DOS VEREADORES DE SANTARÉM-PA — WIDGET PARA BLOGGER
-  Página destino: https://www.danielnufi.com.br/p/vereadores.html
-  Fonte 100% oficial: API do SAPL (https://sapl.santarem.pa.leg.br/)
-
-  COMO USAR NO BLOGGER:
-  1. Publique este repositório no GitHub com GitHub Pages ativado (pasta /docs).
-  2. Na linha "DATA_BASE_URL" abaixo, troque SEU_USUARIO e SEU_REPOSITORIO
-     pelo endereço real do seu GitHub Pages.
-  3. Copie TODO este arquivo e cole no editor HTML da página no Blogger.
+  VEREADORES DE SANTARÉM-PA — DADOS OFICIAIS (VERSÃO CIDADÃO)
+  Página destino: https://www.danielnufi.com.br/p/ved.html
+  Fonte 100% oficial: SAPL da Câmara Municipal de Santarém
+  Atualização automática diária via GitHub Actions + GitHub Pages
   =====================================================================
 -->
 
 <div id="vstm-app">
-  <div class="vstm-loading">
+  <div class="vstm-state-box">
     <div class="vstm-spinner"></div>
-    <p>Carregando dados oficiais da Câmara Municipal de Santarém...</p>
+    <p>Carregando dados oficiais da Câmara de Santarém...</p>
   </div>
 </div>
 
@@ -30,70 +25,31 @@
   }
 
   #vstm-app {
-    --vstm-navy: #0f2942;
-    --vstm-navy-2: #1a3d5e;
-    --vstm-green: #0d7a5f;
-    --vstm-green-bg: #e6f4f0;
-    --vstm-red: #b91c1c;
-    --vstm-red-bg: #fee2e2;
-    --vstm-amber: #b45309;
-    --vstm-amber-bg: #fef3c7;
-    --vstm-bg: #f8fafc;
-    --vstm-card: #ffffff;
-    --vstm-border: #e2e8f0;
-    --vstm-text: #1e293b;
-    --vstm-muted: #64748b;
+    --vstm-bg: #ffffff;
+    --vstm-surface: #f9fafb;
+    --vstm-border: #e5e7eb;
+    --vstm-border-strong: #d1d5db;
+    --vstm-text: #111827;
+    --vstm-muted: #4b5563;
+    --vstm-link: #1d4ed8;
+    --vstm-bar: #374151;
     --vstm-radius: 12px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--vstm-bg);
     color: var(--vstm-text);
+    font-size: 15px;
     line-height: 1.5;
     width: 100%;
     max-width: 100%;
     margin: 0 auto;
     box-sizing: border-box;
-  }
-  /* Suporte automático ao modo escuro (body.dark-mode) do tema */
-  body.dark-mode #vstm-app {
-    --vstm-bg: #1e293b;
-    --vstm-card: #0f172a;
-    --vstm-border: #334155;
-    --vstm-text: #e2e8f0;
-    --vstm-muted: #94a3b8;
-    --vstm-green-bg: rgba(13, 122, 95, 0.22);
-    --vstm-red-bg: rgba(185, 28, 28, 0.22);
-    --vstm-amber-bg: rgba(180, 83, 9, 0.22);
-  }
-  body.dark-mode #vstm-app .vstm-name,
-  body.dark-mode #vstm-app .vstm-mini-stat strong,
-  body.dark-mode #vstm-app .vstm-vote-title,
-  body.dark-mode #vstm-app .vstm-tab.active,
-  body.dark-mode #vstm-app .vstm-tab:hover,
-  body.dark-mode #vstm-app a {
-    color: #f1f5f9;
-  }
-  body.dark-mode #vstm-app .vstm-input,
-  body.dark-mode #vstm-app .vstm-select,
-  body.dark-mode #vstm-app .vstm-vote-card,
-  body.dark-mode #vstm-app .vstm-prop-item,
-  body.dark-mode #vstm-app .vstm-modal {
-    background: #0f172a;
-    color: #e2e8f0;
-    border-color: #334155;
-  }
-  body.dark-mode #vstm-app .vstm-pill {
-    background: #334155;
-    color: #e2e8f0;
-  }
-  body.dark-mode #vstm-app .vstm-notice {
-    background: rgba(180, 83, 9, 0.18);
-    border-color: rgba(251, 191, 36, 0.35);
-    color: #fde68a;
+    -webkit-font-smoothing: antialiased;
   }
   #vstm-app *, #vstm-app *::before, #vstm-app *::after {
     box-sizing: border-box;
   }
   #vstm-app a {
-    color: var(--vstm-navy-2);
+    color: var(--vstm-link);
     text-decoration: none;
   }
   #vstm-app a:hover {
@@ -101,156 +57,200 @@
   }
 
   /* Loading & Error */
-  #vstm-app .vstm-loading, #vstm-app .vstm-error {
+  #vstm-app .vstm-state-box {
     text-align: center;
-    padding: 48px 20px;
+    padding: 44px 20px;
     background: var(--vstm-bg);
     border: 1px solid var(--vstm-border);
     border-radius: var(--vstm-radius);
   }
   #vstm-app .vstm-spinner {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border: 3px solid var(--vstm-border);
-    border-top-color: var(--vstm-navy);
+    border-top-color: var(--vstm-text);
     border-radius: 50%;
-    margin: 0 auto 14px;
+    margin: 0 auto 12px;
     animation: vstmSpin 0.8s linear infinite;
   }
   @keyframes vstmSpin { to { transform: rotate(360deg); } }
 
-  /* Header */
-  #vstm-app .vstm-hero {
-    background: linear-gradient(135deg, var(--vstm-navy) 0%, var(--vstm-navy-2) 100%);
-    color: #fff;
-    padding: 24px 24px 20px;
+  /* Cabeçalho limpo em fundo branco */
+  #vstm-app .vstm-header {
+    background: #ffffff;
+    border: 1px solid var(--vstm-border);
     border-radius: var(--vstm-radius);
-    margin-bottom: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
   }
-  #vstm-app .vstm-hero-top {
+  #vstm-app .vstm-header-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  #vstm-app .vstm-hero h2 {
-    margin: 0 0 6px;
-    font-size: 1.45rem;
+  #vstm-app .vstm-title {
+    margin: 0 0 4px;
+    font-size: 1.4rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--vstm-text);
     line-height: 1.25;
   }
-  #vstm-app .vstm-hero p {
+  #vstm-app .vstm-subtitle {
     margin: 0;
     font-size: 0.92rem;
-    color: rgba(255,255,255,0.85);
+    color: var(--vstm-muted);
   }
-  #vstm-app .vstm-badge-official {
+  #vstm-app .vstm-updated {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.25);
-    color: #fff;
-    font-size: 0.78rem;
-    padding: 6px 11px;
+    font-size: 0.8rem;
+    color: var(--vstm-muted);
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border);
+    padding: 6px 10px;
     border-radius: 999px;
     white-space: nowrap;
   }
+
+  /* Números gerais clicáveis (cada número leva à fonte oficial) */
   #vstm-app .vstm-kpis {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    margin-top: 18px;
   }
   #vstm-app .vstm-kpi {
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.15);
+    display: block;
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border);
     border-radius: 10px;
     padding: 12px 14px;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  #vstm-app .vstm-kpi:hover {
+    border-color: var(--vstm-link);
+    background: #ffffff;
+    text-decoration: none;
   }
   #vstm-app .vstm-kpi-val {
     font-size: 1.35rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--vstm-link);
     line-height: 1.2;
   }
   #vstm-app .vstm-kpi-lbl {
-    font-size: 0.76rem;
-    color: rgba(255,255,255,0.8);
-    margin-top: 2px;
+    font-size: 0.8rem;
+    color: var(--vstm-muted);
+    margin-top: 3px;
+  }
+  #vstm-app .vstm-kpi-src {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 0.72rem;
+    color: var(--vstm-link);
   }
 
-  /* Main Tabs */
+  /* Abas principais (fáceis de tocar no celular) */
   #vstm-app .vstm-tabs {
     display: flex;
-    gap: 8px;
-    border-bottom: 2px solid var(--vstm-border);
-    margin-bottom: 18px;
-    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid var(--vstm-border);
+    margin-bottom: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   #vstm-app .vstm-tab {
     background: transparent;
     border: none;
-    padding: 10px 16px;
-    font-size: 0.92rem;
+    border-bottom: 2px solid transparent;
+    padding: 12px 14px;
+    font-size: 0.94rem;
     font-weight: 600;
     color: var(--vstm-muted);
     cursor: pointer;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -2px;
-    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    margin-bottom: -1px;
+    min-height: 44px;
   }
   #vstm-app .vstm-tab:hover {
-    color: var(--vstm-navy);
+    color: var(--vstm-text);
   }
   #vstm-app .vstm-tab.active {
-    color: var(--vstm-navy);
-    border-bottom-color: var(--vstm-green);
+    color: var(--vstm-text);
+    border-bottom-color: var(--vstm-text);
   }
 
-  /* Controls */
+  /* Filtros */
   #vstm-app .vstm-controls {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   #vstm-app .vstm-input, #vstm-app .vstm-select {
-    padding: 9px 12px;
-    border: 1px solid var(--vstm-border);
-    border-radius: 8px;
-    font-size: 0.9rem;
-    background: #fff;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--vstm-border-strong);
+    border-radius: 10px;
+    font-size: 0.94rem;
+    background: #ffffff;
     color: var(--vstm-text);
   }
   #vstm-app .vstm-input {
     flex: 1 1 220px;
   }
   #vstm-app .vstm-select {
-    flex: 0 1 200px;
+    flex: 1 1 170px;
   }
 
-  /* Cards Grid (3 colunas perfeitas nos 940px do site) */
+  /* Glossário rápido dobrável em linguagem simples */
+  #vstm-app .vstm-glossario {
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+  }
+  #vstm-app .vstm-glossario summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--vstm-text);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 28px;
+  }
+  #vstm-app .vstm-glossario summary::-webkit-details-marker { display: none; }
+  #vstm-app .vstm-glossario-list {
+    margin: 10px 0 2px;
+    padding-left: 18px;
+    color: var(--vstm-muted);
+  }
+  #vstm-app .vstm-glossario-list li {
+    margin-bottom: 6px;
+  }
+
+  /* Grade de vereadores (3 colunas no desktop 940px, 1 coluna no celular) */
   #vstm-app .vstm-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 14px;
   }
   #vstm-app .vstm-card {
-    background: var(--vstm-card);
+    background: #ffffff;
     border: 1px solid var(--vstm-border);
     border-radius: var(--vstm-radius);
     padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    transition: box-shadow 0.15s, border-color 0.15s;
-  }
-  #vstm-app .vstm-card:hover {
-    border-color: #cbd5e1;
-    box-shadow: 0 6px 18px rgba(15, 41, 66, 0.07);
   }
   #vstm-app .vstm-card-head {
     display: flex;
@@ -263,16 +263,17 @@
     border-radius: 50%;
     object-fit: cover;
     object-position: top;
-    background: #e2e8f0;
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border);
     flex-shrink: 0;
-    border: 2px solid var(--vstm-border);
   }
   #vstm-app .vstm-avatar-fallback {
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: var(--vstm-navy);
-    color: #fff;
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border-strong);
+    color: var(--vstm-text);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -284,8 +285,13 @@
     margin: 0;
     font-size: 1rem;
     font-weight: 700;
-    color: var(--vstm-navy);
     line-height: 1.25;
+  }
+  #vstm-app .vstm-name a {
+    color: var(--vstm-text);
+  }
+  #vstm-app .vstm-name a:hover {
+    color: var(--vstm-link);
   }
   #vstm-app .vstm-meta-row {
     display: flex;
@@ -293,100 +299,131 @@
     gap: 6px;
     margin-top: 4px;
   }
-  #vstm-app .vstm-pill {
+  #vstm-app .vstm-tag {
     display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-size: 0.76rem;
+    font-weight: 600;
     padding: 2px 8px;
     border-radius: 999px;
-    background: #e2e8f0;
-    color: var(--vstm-navy);
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border);
+    color: var(--vstm-muted);
   }
-  #vstm-app .vstm-pill-green { background: var(--vstm-green-bg); color: var(--vstm-green); }
-  #vstm-app .vstm-pill-red { background: var(--vstm-red-bg); color: var(--vstm-red); }
-  #vstm-app .vstm-pill-amber { background: var(--vstm-amber-bg); color: var(--vstm-amber); }
 
-  /* Progress bar */
+  /* Bloco de presença neutro (sem cor de julgamento) */
   #vstm-app .vstm-presenca-box {
-    background: var(--vstm-bg);
-    border-radius: 8px;
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border);
+    border-radius: 10px;
     padding: 10px 12px;
   }
   #vstm-app .vstm-presenca-top {
     display: flex;
     justify-content: space-between;
-    font-size: 0.82rem;
-    margin-bottom: 6px;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 7px;
+  }
+  #vstm-app .vstm-num-link {
+    font-weight: 700;
+    color: var(--vstm-link);
+    text-decoration: underline;
+    text-decoration-color: rgba(29, 78, 216, 0.35);
+    text-underline-offset: 2px;
+  }
+  #vstm-app .vstm-num-link:hover {
+    text-decoration-color: var(--vstm-link);
   }
   #vstm-app .vstm-bar-bg {
-    height: 7px;
-    background: #e2e8f0;
+    height: 6px;
+    background: var(--vstm-border);
     border-radius: 999px;
     overflow: hidden;
   }
   #vstm-app .vstm-bar-fill {
     height: 100%;
-    background: var(--vstm-green);
+    background: var(--vstm-bar);
     border-radius: 999px;
   }
+  #vstm-app .vstm-presenca-sub {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--vstm-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* 3 números clicáveis no card */
   #vstm-app .vstm-mini-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    text-align: center;
   }
   #vstm-app .vstm-mini-stat {
-    background: var(--vstm-bg);
-    border-radius: 8px;
-    padding: 8px 6px;
+    display: block;
+    text-align: center;
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border);
+    border-radius: 10px;
+    padding: 9px 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s;
+  }
+  #vstm-app .vstm-mini-stat:hover {
+    border-color: var(--vstm-link);
+    text-decoration: none;
   }
   #vstm-app .vstm-mini-stat strong {
     display: block;
-    font-size: 1rem;
-    color: var(--vstm-navy);
+    font-size: 1.05rem;
+    color: var(--vstm-link);
+    line-height: 1.2;
   }
   #vstm-app .vstm-mini-stat span {
-    font-size: 0.72rem;
+    display: block;
+    font-size: 0.73rem;
     color: var(--vstm-muted);
+    margin-top: 2px;
+    line-height: 1.2;
   }
 
   #vstm-app .vstm-btn {
     width: 100%;
-    padding: 9px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--vstm-navy);
-    background: var(--vstm-navy);
-    color: #fff;
-    font-size: 0.86rem;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--vstm-text);
+    background: #ffffff;
+    color: var(--vstm-text);
+    font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.15s, color 0.15s;
   }
   #vstm-app .vstm-btn:hover {
-    background: var(--vstm-navy-2);
-  }
-  #vstm-app .vstm-btn-outline {
-    background: #fff;
-    color: var(--vstm-navy);
-  }
-  #vstm-app .vstm-btn-outline:hover {
-    background: var(--vstm-bg);
+    background: var(--vstm-text);
+    color: #ffffff;
   }
 
-  /* Notice Box */
-  #vstm-app .vstm-notice {
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    color: #78350f;
-    border-radius: 10px;
+  /* Nota neutra */
+  #vstm-app .vstm-note {
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border);
+    border-left: 3px solid var(--vstm-text);
+    border-radius: 8px;
     padding: 12px 14px;
-    font-size: 0.86rem;
-    margin-bottom: 16px;
+    font-size: 0.88rem;
+    color: var(--vstm-muted);
+    margin-bottom: 14px;
   }
 
-  /* Votacoes Nominais Cards */
-  #vstm-app .vstm-vote-card {
-    background: #fff;
+  /* Votações nominais */
+  #vstm-app .vstm-box {
+    background: #ffffff;
     border: 1px solid var(--vstm-border);
     border-radius: var(--vstm-radius);
     padding: 16px;
@@ -403,16 +440,16 @@
     margin: 0 0 4px;
     font-size: 1rem;
     font-weight: 700;
-    color: var(--vstm-navy);
+    color: var(--vstm-text);
   }
   #vstm-app .vstm-vote-sub {
-    font-size: 0.82rem;
-    color: var(--vstm-muted);
     margin: 0;
+    font-size: 0.84rem;
+    color: var(--vstm-muted);
   }
   #vstm-app .vstm-vote-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
     gap: 6px;
     margin-top: 12px;
     padding-top: 12px;
@@ -422,65 +459,104 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.82rem;
-    padding: 6px 9px;
-    background: var(--vstm-bg);
-    border-radius: 6px;
     gap: 8px;
+    font-size: 0.84rem;
+    padding: 7px 10px;
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border);
+    border-radius: 8px;
   }
 
-  /* Modal / Ficha do Vereador */
+  /* Modal (tela cheia no celular, centralizado no desktop) */
   #vstm-app .vstm-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.6);
+    background: rgba(17, 24, 39, 0.55);
     z-index: 99999;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 14px;
   }
   #vstm-app .vstm-modal {
-    background: #fff;
+    background: #ffffff;
+    border: 1px solid var(--vstm-border);
     border-radius: 14px;
     width: 100%;
     max-width: 820px;
-    max-height: 88vh;
+    max-height: 90vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
   }
   #vstm-app .vstm-modal-header {
-    padding: 16px 20px;
-    background: var(--vstm-navy);
-    color: #fff;
+    padding: 16px 18px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--vstm-border);
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
   }
   #vstm-app .vstm-modal-close {
-    background: rgba(255,255,255,0.16);
-    border: none;
-    color: #fff;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    font-size: 1.2rem;
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border-strong);
+    color: var(--vstm-text);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 1.3rem;
     cursor: pointer;
     flex-shrink: 0;
   }
   #vstm-app .vstm-modal-body {
-    padding: 18px 20px;
+    padding: 16px 18px 22px;
     overflow-y: auto;
+    background: #ffffff;
+  }
+  #vstm-app .vstm-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  #vstm-app .vstm-cat-card {
+    display: block;
+    background: var(--vstm-surface);
+    border: 1px solid var(--vstm-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: inherit;
+  }
+  #vstm-app .vstm-cat-card:hover {
+    border-color: var(--vstm-link);
+    text-decoration: none;
+  }
+  #vstm-app .vstm-cat-card strong {
+    font-size: 1.1rem;
+    color: var(--vstm-link);
+    display: block;
+  }
+  #vstm-app .vstm-cat-card span {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--vstm-text);
+    display: block;
+  }
+  #vstm-app .vstm-cat-card small {
+    font-size: 0.74rem;
+    color: var(--vstm-muted);
+    display: block;
+    margin-top: 2px;
   }
   #vstm-app .vstm-prop-item {
     border: 1px solid var(--vstm-border);
     border-radius: 10px;
     padding: 12px 14px;
     margin-bottom: 10px;
-    background: #fff;
+    background: #ffffff;
   }
   #vstm-app .vstm-prop-top {
     display: flex;
@@ -488,42 +564,46 @@
     flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 6px;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
   }
   #vstm-app .vstm-prop-ementa {
     margin: 0 0 8px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--vstm-text);
   }
   #vstm-app .vstm-prop-links {
     display: flex;
-    gap: 12px;
-    font-size: 0.82rem;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.85rem;
     font-weight: 600;
+  }
+  #vstm-app .vstm-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 14px;
   }
   #vstm-app .vstm-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.86rem;
-    margin-bottom: 14px;
+    font-size: 0.88rem;
   }
   #vstm-app .vstm-table th, #vstm-app .vstm-table td {
     text-align: left;
-    padding: 8px 10px;
+    padding: 9px 10px;
     border-bottom: 1px solid var(--vstm-border);
   }
   #vstm-app .vstm-table th {
-    background: var(--vstm-bg);
-    color: var(--vstm-navy);
+    background: var(--vstm-surface);
+    color: var(--vstm-text);
     font-weight: 700;
   }
 
-  /* Footer */
+  /* Rodapé */
   #vstm-app .vstm-footer {
-    margin-top: 22px;
+    margin-top: 20px;
     padding-top: 14px;
     border-top: 1px solid var(--vstm-border);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--vstm-muted);
     display: flex;
     flex-wrap: wrap;
@@ -531,27 +611,96 @@
     gap: 8px;
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 680px) {
+    #vstm-app .vstm-header {
+      padding: 16px 14px;
+    }
+    #vstm-app .vstm-title {
+      font-size: 1.22rem;
+    }
     #vstm-app .vstm-kpis {
       grid-template-columns: repeat(2, 1fr);
     }
-    #vstm-app .vstm-hero {
-      padding: 18px 16px;
+    #vstm-app .vstm-grid {
+      grid-template-columns: 1fr;
+    }
+    #vstm-app .vstm-modal-backdrop {
+      padding: 0;
+      align-items: flex-end;
     }
     #vstm-app .vstm-modal {
       max-height: 94vh;
+      border-radius: 16px 16px 0 0;
     }
   }
 </style>
 
 <script>
 (function () {
-  // =========================================================================
-  // CONFIGURAÇÃO: informe aqui a URL pública da pasta /data no GitHub Pages.
-  // Exemplo: 'https://danielnufi.github.io/vereadores-stm/data'
-  // (Se estiver testando localmente via docs/index.html, usa './data')
-  // =========================================================================
   const DATA_BASE_URL = window.VSTM_DATA_BASE_URL || 'https://danielnuredo-glitch.github.io/vereadores-stm/data';
+  const SAPL_BASE = 'https://sapl.santarem.pa.leg.br';
+
+  const URLS_OFICIAIS = {
+    parlamentares: `${SAPL_BASE}/parlamentar/`,
+    presenca: `${SAPL_BASE}/sistema/relatorios/presenca?legislatura=22&exibir_ordem_dia=on&pesquisar=Pesquisar`,
+    materias: `${SAPL_BASE}/materia/pesquisar-materia?ano=2026&salvar=Pesquisar`,
+    votacoesNominais: `${SAPL_BASE}/sistema/relatorios/votacoes_nominais`,
+    materiasVereador: (id) => `${SAPL_BASE}/parlamentar/${id}/materias`,
+    perfilVereador: (id) => `${SAPL_BASE}/parlamentar/${id}`
+  };
+
+  // Traduz termos legislativos para linguagem simples do dia a dia
+  function traduzirCategoria(sigla, descricao) {
+    const s = String(sigla || '').toUpperCase();
+    const d = String(descricao || '').toLowerCase();
+    if (s === 'PLO' || s === 'PLC' || s === 'PELO' || d.includes('projeto de lei') || d.includes('emenda à lei') || d.includes('emenda a lei')) {
+      return {
+        chave: 'leis',
+        nome: 'Projetos de lei',
+        explicacao: 'Propostas que podem virar lei na cidade'
+      };
+    }
+    if (s === 'REQ' || d.includes('requerimento')) {
+      return {
+        chave: 'pedidos_prefeitura',
+        nome: 'Pedidos à Prefeitura',
+        explicacao: 'Cobranças de obras, serviços ou providências (requerimentos)'
+      };
+    }
+    if (s === 'IND' || d.includes('indica')) {
+      return {
+        chave: 'sugestoes',
+        nome: 'Sugestões à Prefeitura',
+        explicacao: 'Sugestões formais enviadas ao Executivo (indicações)'
+      };
+    }
+    if (s === 'MOC' || s === 'MOÇ' || d.includes('moç') || d.includes('mocao')) {
+      return {
+        chave: 'homenagens',
+        nome: 'Homenagens e notas',
+        explicacao: 'Votos de aplauso, pesar ou repúdio (moções)'
+      };
+    }
+    if (s === 'PINF' || s === 'PI' || d.includes('informaç') || d.includes('informac')) {
+      return {
+        chave: 'explicacoes',
+        nome: 'Pedidos de explicação',
+        explicacao: 'Perguntas formais enviadas à Prefeitura'
+      };
+    }
+    if (s === 'PDL' || s === 'PR' || d.includes('decreto') || d.includes('resoluç')) {
+      return {
+        chave: 'regras_titulos',
+        nome: 'Regras internas e títulos',
+        explicacao: 'Decretos legislativos, resoluções e honrarias'
+      };
+    }
+    return {
+      chave: 'outros',
+      nome: 'Outros documentos',
+      explicacao: 'Emendas, ofícios e demais registros legislativos'
+    };
+  }
 
   const root = document.getElementById('vstm-app');
   if (!root) return;
@@ -565,11 +714,11 @@
     partido: '',
     ordem: 'nome',
     modalVereador: null,
-    modalTab: 'proposicoes',
+    modalTab: 'propostas',
     modalBuscaProp: '',
     modalAnoProp: '',
-    modalTipoProp: '',
-    modalPropLimit: 30,
+    modalCatProp: '',
+    modalPropLimit: 25,
     cacheDetalhes: new Map()
   };
 
@@ -597,31 +746,21 @@
     return `${d}/${m}/${y}`;
   }
 
-  function voteBadgeClass(voto) {
-    const v = String(voto || '').toLowerCase();
-    if (v === 'sim') return 'vstm-pill-green';
-    if (v === 'não' || v === 'nao') return 'vstm-pill-red';
-    return 'vstm-pill-amber';
-  }
-
   async function init() {
     try {
       const [resumoRes, votacoesRes] = await Promise.all([
         fetch(`${DATA_BASE_URL}/resumo.json`, { cache: 'no-cache' }),
         fetch(`${DATA_BASE_URL}/votacoes_nominais.json`, { cache: 'no-cache' })
       ]);
-      if (!resumoRes.ok) throw new Error(`Falha ao carregar resumo.json (HTTP ${resumoRes.status})`);
+      if (!resumoRes.ok) throw new Error(`HTTP ${resumoRes.status} ao carregar resumo.json`);
       state.resumo = await resumoRes.json();
       state.votacoes = votacoesRes.ok ? await votacoesRes.json() : [];
       render();
     } catch (err) {
       root.innerHTML = `
-        <div class="vstm-error">
-          <h3 style="margin-top:0;color:#b91c1c;">Não foi possível carregar os dados oficiais</h3>
-          <p style="margin:8px 0;color:#475569;">${esc(err.message)}</p>
-          <p style="font-size:0.84rem;color:#64748b;">
-            Verifique se <code>DATA_BASE_URL</code> aponta para a pasta <code>/data</code> publicada no GitHub Pages.
-          </p>
+        <div class="vstm-state-box">
+          <p style="margin:0 0 8px;font-weight:700;">Não foi possível carregar os dados oficiais agora.</p>
+          <p style="margin:0;font-size:0.88rem;color:#4b5563;">${esc(err.message)}</p>
         </div>
       `;
     }
@@ -656,36 +795,45 @@
     return list;
   }
 
-  function renderHero() {
+  function renderHeader() {
     const r = state.resumo;
     const t = r.totais;
     const totalPropsVereadores = r.vereadores.reduce((acc, v) => acc + v.proposicoes.total, 0);
     return `
-      <div class="vstm-hero">
-        <div class="vstm-hero-top">
+      <div class="vstm-header">
+        <div class="vstm-header-top">
           <div>
-            <h2>Raio-X dos Vereadores de Santarém-PA</h2>
-            <p>${esc(r.legislatura.descricao)} • Dados oficiais de ${esc(r.anos_coletados.join(' e '))}</p>
+            <h2 class="vstm-title">O que fazem os vereadores de Santarém-PA</h2>
+            <p class="vstm-subtitle">
+              Mandato atual (2025–2028) • Dados oficiais de ${esc(r.anos_coletados.join(' e '))}. Clique em qualquer número para abrir a fonte oficial na Câmara.
+            </p>
           </div>
-          <span class="vstm-badge-official">✓ Atualizado: ${esc(r.atualizado_em_br)}</span>
+          <a class="vstm-updated" href="${esc(r.fonte.url)}" target="_blank" rel="noopener">
+            Atualizado em ${esc(r.atualizado_em_br)} ↗
+          </a>
         </div>
+
         <div class="vstm-kpis">
-          <div class="vstm-kpi">
+          <a class="vstm-kpi" href="${URLS_OFICIAIS.parlamentares}" target="_blank" rel="noopener" title="Abrir lista oficial de vereadores no SAPL">
             <div class="vstm-kpi-val">${t.vereadores_ativos}</div>
-            <div class="vstm-kpi-lbl">Vereadores ativos (${t.total_mandatos} mandatos)</div>
-          </div>
-          <div class="vstm-kpi">
+            <div class="vstm-kpi-lbl">Vereadores em exercício (${t.total_mandatos} mandatos)</div>
+            <span class="vstm-kpi-src">Ver fonte oficial ↗</span>
+          </a>
+          <a class="vstm-kpi" href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener" title="Abrir relatório oficial de presença no SAPL">
             <div class="vstm-kpi-val">${t.sessoes_com_presenca}</div>
-            <div class="vstm-kpi-lbl">Sessões com presença (${t.sessoes_total} total)</div>
-          </div>
-          <div class="vstm-kpi">
+            <div class="vstm-kpi-lbl">Reuniões com registro de presença</div>
+            <span class="vstm-kpi-src">Ver fonte oficial ↗</span>
+          </a>
+          <a class="vstm-kpi" href="${URLS_OFICIAIS.materias}" target="_blank" rel="noopener" title="Abrir pesquisa oficial de matérias no SAPL">
             <div class="vstm-kpi-val">${totalPropsVereadores.toLocaleString('pt-BR')}</div>
-            <div class="vstm-kpi-lbl">Proposições de vereadores</div>
-          </div>
-          <div class="vstm-kpi">
+            <div class="vstm-kpi-lbl">Propostas e pedidos dos vereadores</div>
+            <span class="vstm-kpi-src">Ver fonte oficial ↗</span>
+          </a>
+          <a class="vstm-kpi" href="${URLS_OFICIAIS.votacoesNominais}" target="_blank" rel="noopener" title="Abrir relatório oficial de votações nominais no SAPL">
             <div class="vstm-kpi-val">${t.votacoes_nominais_20a}</div>
-            <div class="vstm-kpi-lbl">Votações nominais oficiais</div>
-          </div>
+            <div class="vstm-kpi-lbl">Votações com voto individual registrado</div>
+            <span class="vstm-kpi-src">Ver fonte oficial ↗</span>
+          </a>
         </div>
       </div>
     `;
@@ -696,68 +844,92 @@
     const list = getFilteredVereadores();
 
     return `
+      <details class="vstm-glossario">
+        <summary>
+          <span>O que significa cada tipo de proposta? (clique para entender)</span>
+          <span>▾</span>
+        </summary>
+        <ul class="vstm-glossario-list">
+          <li><strong>Projetos de lei:</strong> propostas que, se aprovadas e sancionadas, viram lei na cidade.</li>
+          <li><strong>Pedidos à Prefeitura (requerimentos):</strong> pedidos oficiais de obras, limpeza, iluminação, saúde ou serviços públicos.</li>
+          <li><strong>Sugestões à Prefeitura (indicações):</strong> sugestões enviadas ao prefeito para avaliar alguma ação.</li>
+          <li><strong>Homenagens e notas (moções):</strong> votos de aplauso, parabéns, pesar ou repúdio.</li>
+          <li><strong>Pedidos de explicação (pedidos de informação):</strong> perguntas formais que a Prefeitura precisa responder.</li>
+        </ul>
+      </details>
+
       <div class="vstm-controls">
-        <input id="vstm-busca" class="vstm-input" type="search" placeholder="Buscar vereador por nome ou partido..." value="${esc(state.busca)}" />
-        <select id="vstm-partido" class="vstm-select">
+        <input id="vstm-busca" class="vstm-input" type="search" placeholder="Buscar vereador pelo nome ou partido..." value="${esc(state.busca)}" />
+        <select id="vstm-partido" class="vstm-select" aria-label="Filtrar por partido">
           <option value="">Todos os partidos (${partidos.length})</option>
           ${partidos.map((p) => `<option value="${esc(p)}" ${state.partido === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
         </select>
-        <select id="vstm-ordem" class="vstm-select">
-          <option value="nome" ${state.ordem === 'nome' ? 'selected' : ''}>Ordenar: Nome (A–Z)</option>
-          <option value="presenca_desc" ${state.ordem === 'presenca_desc' ? 'selected' : ''}>Maior presença (%)</option>
-          <option value="presenca_asc" ${state.ordem === 'presenca_asc' ? 'selected' : ''}>Menor presença (%)</option>
-          <option value="proposicoes_desc" ${state.ordem === 'proposicoes_desc' ? 'selected' : ''}>Mais proposições</option>
+        <select id="vstm-ordem" class="vstm-select" aria-label="Ordenar lista">
+          <option value="nome" ${state.ordem === 'nome' ? 'selected' : ''}>Ordem alfabética (A–Z)</option>
+          <option value="presenca_desc" ${state.ordem === 'presenca_desc' ? 'selected' : ''}>Mais presenças registradas</option>
+          <option value="presenca_asc" ${state.ordem === 'presenca_asc' ? 'selected' : ''}>Menos presenças registradas</option>
+          <option value="proposicoes_desc" ${state.ordem === 'proposicoes_desc' ? 'selected' : ''}>Mais propostas e pedidos</option>
         </select>
       </div>
 
-      ${list.length === 0 ? `<p style="text-align:center;color:#64748b;padding:24px;">Nenhum vereador encontrado para esse filtro.</p>` : `
+      ${list.length === 0 ? `<p style="text-align:center;color:#4b5563;padding:24px;">Nenhum vereador encontrado para essa busca.</p>` : `
         <div class="vstm-grid">
           ${list.map((v) => {
             const pres = v.presenca;
             const presEfetiva = Math.max(pres.presencas_sessao, pres.presencas_ordem_dia);
+            const urlPerfil = URLS_OFICIAIS.perfilVereador(v.id);
+            const urlMaterias = URLS_OFICIAIS.materiasVereador(v.id);
             return `
-              <div class="vstm-card">
+              <article class="vstm-card">
                 <div class="vstm-card-head">
                   ${v.foto_url
                     ? `<img class="vstm-avatar" src="${esc(v.foto_url)}" alt="${esc(v.nome_parlamentar)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="vstm-avatar-fallback" style="display:none;">${esc(iniciais(v.nome_parlamentar))}</div>`
                     : `<div class="vstm-avatar-fallback">${esc(iniciais(v.nome_parlamentar))}</div>`
                   }
                   <div>
-                    <h3 class="vstm-name">${esc(v.nome_parlamentar)}</h3>
+                    <h3 class="vstm-name">
+                      <a href="${esc(urlPerfil)}" target="_blank" rel="noopener" title="Abrir perfil oficial no SAPL">${esc(v.nome_parlamentar)} ↗</a>
+                    </h3>
                     <div class="vstm-meta-row">
-                      <span class="vstm-pill">${esc(v.partido_sigla)}</span>
-                      <span class="vstm-pill ${v.ativo ? 'vstm-pill-green' : 'vstm-pill-amber'}">${v.ativo ? 'Em exercício' : 'Afastado / Inativo'}</span>
+                      <span class="vstm-tag">${esc(v.partido_sigla)}</span>
+                      <span class="vstm-tag">${v.ativo ? 'Em exercício' : 'Afastado / Inativo'}</span>
                     </div>
                   </div>
                 </div>
 
                 <div class="vstm-presenca-box">
                   <div class="vstm-presenca-top">
-                    <span>Presença em plenário</span>
-                    <strong>${pres.taxa_presenca_pct.toLocaleString('pt-BR')}% (${presEfetiva}/${pres.sessoes_elegiveis})</strong>
+                    <span>Presença nas reuniões</span>
+                    <a class="vstm-num-link" href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener" title="Conferir no relatório oficial de presença">
+                      ${presEfetiva} de ${pres.sessoes_elegiveis} (${pres.taxa_presenca_pct.toLocaleString('pt-BR')}%) ↗
+                    </a>
                   </div>
                   <div class="vstm-bar-bg">
                     <div class="vstm-bar-fill" style="width:${Math.min(100, pres.taxa_presenca_pct)}%;"></div>
                   </div>
+                  <div class="vstm-presenca-sub">
+                    <a href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener">Faltas justificadas: ${pres.faltas_justificadas} ↗</a>
+                    <a href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener">Sem justificativa: ${pres.faltas_nao_justificadas} ↗</a>
+                  </div>
                 </div>
 
                 <div class="vstm-mini-stats">
-                  <div class="vstm-mini-stat">
-                    <strong>${v.proposicoes.total.toLocaleString('pt-BR')}</strong>
-                    <span>Proposições</span>
-                  </div>
-                  <div class="vstm-mini-stat">
-                    <strong>${pres.faltas_justificadas}</strong>
-                    <span>Faltas justif.</span>
-                  </div>
-                  <div class="vstm-mini-stat">
-                    <strong>${v.votacoes_nominais.total}</strong>
-                    <span>Votos nominais</span>
-                  </div>
+                  <a class="vstm-mini-stat" href="${esc(urlMaterias)}" target="_blank" rel="noopener" title="Ver todas as propostas deste vereador no SAPL">
+                    <strong>${v.proposicoes.total.toLocaleString('pt-BR')} ↗</strong>
+                    <span>Propostas e pedidos</span>
+                  </a>
+                  <a class="vstm-mini-stat" href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener" title="Ver faltas justificadas no SAPL">
+                    <strong>${pres.faltas_justificadas} ↗</strong>
+                    <span>Faltas justificadas</span>
+                  </a>
+                  <a class="vstm-mini-stat" href="${URLS_OFICIAIS.votacoesNominais}" target="_blank" rel="noopener" title="Ver votações nominais no SAPL">
+                    <strong>${v.votacoes_nominais.total} ↗</strong>
+                    <span>Votos registrados</span>
+                  </a>
                 </div>
 
-                <button class="vstm-btn" data-open-vereador="${v.id}">Ver ficha completa</button>
-              </div>
+                <button class="vstm-btn" data-open-vereador="${v.id}">Ver detalhes e propostas</button>
+              </article>
             `;
           }).join('')}
         </div>
@@ -767,32 +939,37 @@
 
   function renderVotacoesTab() {
     return `
-      <div class="vstm-notice">
-        <strong>Nota de transparência:</strong> ${esc(state.resumo.nota_transparencia)}
+      <div class="vstm-note">
+        <strong>Sobre os votos:</strong> na Câmara de Santarém, a maioria das votações é simbólica (o sistema registra apenas o placar geral, sem gravar o voto de cada vereador). Abaixo estão todas as
+        <a href="${URLS_OFICIAIS.votacoesNominais}" target="_blank" rel="noopener"><strong>${state.votacoes.length} votações oficiais de 2025–2026</strong> ↗</a>
+        em que o voto individual foi registrado.
       </div>
-      ${state.votacoes.length === 0 ? `<p>Nenhuma votação nominal registrada para a 20ª Legislatura.</p>` : state.votacoes.map((vn) => {
+      ${state.votacoes.length === 0 ? `<p>Nenhuma votação com voto individual registrada neste período.</p>` : state.votacoes.map((vn) => {
         const sim = vn.votos.filter((x) => (x.voto || '').toLowerCase() === 'sim').length;
         const nao = vn.votos.filter((x) => ['não', 'nao'].includes((x.voto || '').toLowerCase())).length;
         const outros = vn.votos.length - sim - nao;
         return `
-          <div class="vstm-vote-card">
+          <div class="vstm-box">
             <div class="vstm-vote-head">
               <div>
                 <h3 class="vstm-vote-title">${esc(vn.materia)}</h3>
                 <p class="vstm-vote-sub">${esc(vn.sessao)}</p>
               </div>
               <div class="vstm-meta-row">
-                <span class="vstm-pill vstm-pill-green">Sim: ${sim}</span>
-                <span class="vstm-pill vstm-pill-red">Não: ${nao}</span>
-                ${outros > 0 ? `<span class="vstm-pill vstm-pill-amber">Outros: ${outros}</span>` : ''}
-                ${vn.resultado ? `<span class="vstm-pill">${esc(vn.resultado)}</span>` : ''}
+                <a class="vstm-tag" href="${URLS_OFICIAIS.votacoesNominais}" target="_blank" rel="noopener">Sim: ${sim} ↗</a>
+                <a class="vstm-tag" href="${URLS_OFICIAIS.votacoesNominais}" target="_blank" rel="noopener">Não: ${nao} ↗</a>
+                ${outros > 0 ? `<a class="vstm-tag" href="${URLS_OFICIAIS.votacoesNominais}" target="_blank" rel="noopener">Outros: ${outros} ↗</a>` : ''}
+                ${vn.resultado ? `<span class="vstm-tag">${esc(vn.resultado)}</span>` : ''}
               </div>
             </div>
             <div class="vstm-vote-list">
               ${vn.votos.map((vt) => `
                 <div class="vstm-vote-item">
-                  <span><strong>${esc(vt.nome_parlamentar)}</strong> <small style="color:#64748b;">(${esc(vt.partido_sigla)})</small></span>
-                  <span class="vstm-pill ${voteBadgeClass(vt.voto)}">${esc(vt.voto)}</span>
+                  <span>
+                    <a href="${URLS_OFICIAIS.perfilVereador(vt.parlamentar_id)}" target="_blank" rel="noopener" style="color:var(--vstm-text);font-weight:600;">${esc(vt.nome_parlamentar)}</a>
+                    <small style="color:var(--vstm-muted);">(${esc(vt.partido_sigla)})</small>
+                  </span>
+                  <a class="vstm-num-link" href="${URLS_OFICIAIS.votacoesNominais}" target="_blank" rel="noopener">${esc(vt.voto)} ↗</a>
                 </div>
               `).join('')}
             </div>
@@ -805,137 +982,175 @@
   function renderSobreTab() {
     const f = state.resumo.fonte;
     return `
-      <div class="vstm-vote-card">
-        <h3 style="margin-top:0;color:var(--vstm-navy);">De onde vêm estes dados?</h3>
+      <div class="vstm-box">
+        <h3 style="margin-top:0;">De onde vêm esses dados?</h3>
         <p>
-          100% das informações exibidas nesta página são obtidas automaticamente da API oficial do
-          <strong><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a></strong>
-          (<code>${esc(f.api)}</code>), sem edição manual.
+          Todos os números desta página são coletados automaticamente do sistema oficial da Câmara Municipal de Santarém:
+          <a href="${esc(f.url)}" target="_blank" rel="noopener"><strong>${esc(f.nome)}</strong> ↗</a>.
+          Esta página não dá notas, não faz rankings de qualidade e não emite opinião — apenas organiza os registros públicos oficiais em linguagem simples.
         </p>
-        <ul style="padding-left:20px;margin:10px 0;">
-          <li><strong>Presença nas sessões:</strong> calculada sobre todas as sessões plenárias da 20ª Legislatura (2025–2026) que possuem registro oficial de frequência no SAPL, cruzando presença na abertura, presença na Ordem do Dia e justificativas de ausência.</li>
-          <li><strong>Proposições apresentadas:</strong> inclui todas as matérias legislativas (Projetos de Lei, Requerimentos, Indicações, Moções, Pedidos de Informação etc.) vinculadas oficialmente à autoria ou coautoria do vereador no SAPL, com link direto para o documento oficial e PDF original.</li>
-          <li><strong>Como votou:</strong> exibe todas as <em>votações nominais</em> registradas individualmente no SAPL. Na Câmara de Santarém, a maioria das deliberações ocorre por <em>votação simbólica</em>, na qual o sistema oficial registra apenas o placar agregado (ex.: "Aprovado por unanimidade"), sem discriminar o voto individual de cada parlamentar.</li>
+        <ul style="padding-left:20px;margin:10px 0;color:var(--vstm-muted);">
+          <li><strong>Presença nas reuniões:</strong> obtida do <a href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener">Relatório Oficial de Presença ↗</a>, considerando todas as reuniões de 2025 e 2026 com registro de frequência.</li>
+          <li><strong>Propostas e pedidos:</strong> obtidos da <a href="${URLS_OFICIAIS.materias}" target="_blank" rel="noopener">Pesquisa Oficial de Matérias ↗</a>. Para facilitar a leitura, agrupamos termos técnicos (como requerimentos, indicações e moções) em nomes do dia a dia, mantendo o nome oficial e o link para o documento original em cada item.</li>
+          <li><strong>Como votou:</strong> obtido do <a href="${URLS_OFICIAIS.votacoesNominais}" target="_blank" rel="noopener">Relatório Oficial de Votações Nominais ↗</a>. Quando uma votação é simbólica na Câmara, não existe registro oficial do voto individual de cada vereador.</li>
         </ul>
         <p style="margin-bottom:0;font-size:0.86rem;color:var(--vstm-muted);">
-          Última sincronização automática: <strong>${esc(state.resumo.atualizado_em_br)}</strong>.
+          Última atualização automática: <strong>${esc(state.resumo.atualizado_em_br)}</strong> •
+          API oficial consultada: <a href="${esc(f.api)}" target="_blank" rel="noopener">${esc(f.api)} ↗</a>
         </p>
       </div>
     `;
+  }
+
+  function agruparCategoriasSimples(porTipo) {
+    const mapa = new Map();
+    for (const t of porTipo || []) {
+      const cat = traduzirCategoria(t.sigla, t.descricao);
+      if (!mapa.has(cat.chave)) {
+        mapa.set(cat.chave, { ...cat, total: 0 });
+      }
+      mapa.get(cat.chave).total += t.total;
+    }
+    return [...mapa.values()].sort((a, b) => b.total - a.total);
   }
 
   function renderModal() {
     const v = state.modalVereador;
     if (!v) return '';
 
+    const urlMaterias = URLS_OFICIAIS.materiasVereador(v.id);
+    const urlPerfil = URLS_OFICIAIS.perfilVereador(v.id);
     let bodyHtml = '';
+
     if (v._loading) {
-      bodyHtml = `<div class="vstm-loading"><div class="vstm-spinner"></div><p>Carregando ficha oficial de ${esc(v.nome_parlamentar)}...</p></div>`;
-    } else if (state.modalTab === 'proposicoes') {
-      const tipos = v.proposicoes.por_tipo || [];
+      bodyHtml = `<div class="vstm-state-box"><div class="vstm-spinner"></div><p>Carregando dados oficiais de ${esc(v.nome_parlamentar)}...</p></div>`;
+    } else if (state.modalTab === 'propostas') {
+      const cats = agruparCategoriasSimples(v.proposicoes.por_tipo);
       let props = v.proposicoes_lista || [];
       if (state.modalAnoProp) props = props.filter((p) => String(p.ano) === state.modalAnoProp);
-      if (state.modalTipoProp) props = props.filter((p) => p.tipo_sigla === state.modalTipoProp);
+      if (state.modalCatProp) {
+        props = props.filter((p) => traduzirCategoria(p.tipo_sigla, p.tipo_descricao).chave === state.modalCatProp);
+      }
       if (state.modalBuscaProp.trim()) {
         const q = state.modalBuscaProp.trim().toLowerCase();
         props = props.filter(
           (p) =>
             (p.ementa || '').toLowerCase().includes(q) ||
-            `${p.tipo_sigla} ${p.numero}/${p.ano}`.toLowerCase().includes(q)
+            `${p.tipo_descricao} ${p.numero}/${p.ano}`.toLowerCase().includes(q)
         );
       }
       const visiveis = props.slice(0, state.modalPropLimit);
 
       bodyHtml = `
-        <div class="vstm-meta-row" style="margin-bottom:12px;">
-          ${tipos.slice(0, 8).map((t) => `<span class="vstm-pill">${esc(t.sigla)}: ${t.total}</span>`).join('')}
+        <div class="vstm-cat-grid">
+          ${cats.map((c) => `
+            <a class="vstm-cat-card" href="${esc(urlMaterias)}" target="_blank" rel="noopener" title="Conferir no SAPL">
+              <strong>${c.total.toLocaleString('pt-BR')} ↗</strong>
+              <span>${esc(c.nome)}</span>
+              <small>${esc(c.explicacao)}</small>
+            </a>
+          `).join('')}
         </div>
+
         <div class="vstm-controls">
-          <input id="vstm-m-busca" class="vstm-input" type="search" placeholder="Filtrar ementa ou número..." value="${esc(state.modalBuscaProp)}" />
+          <input id="vstm-m-busca" class="vstm-input" type="search" placeholder="Buscar assunto (ex.: asfalto, saúde, escola)..." value="${esc(state.modalBuscaProp)}" />
           <select id="vstm-m-ano" class="vstm-select" style="flex:0 1 130px;">
-            <option value="">Todos anos</option>
+            <option value="">2025 e 2026</option>
             ${state.resumo.anos_coletados.map((a) => `<option value="${a}" ${state.modalAnoProp === String(a) ? 'selected' : ''}>${a}</option>`).join('')}
           </select>
-          <select id="vstm-m-tipo" class="vstm-select" style="flex:0 1 190px;">
+          <select id="vstm-m-cat" class="vstm-select" style="flex:1 1 200px;">
             <option value="">Todos os tipos</option>
-            ${tipos.map((t) => `<option value="${esc(t.sigla)}" ${state.modalTipoProp === t.sigla ? 'selected' : ''}>${esc(t.descricao)} (${t.total})</option>`).join('')}
+            ${cats.map((c) => `<option value="${esc(c.chave)}" ${state.modalCatProp === c.chave ? 'selected' : ''}>${esc(c.nome)} (${c.total})</option>`).join('')}
           </select>
         </div>
-        <p style="font-size:0.82rem;color:var(--vstm-muted);margin:0 0 10px;">
-          Exibindo ${visiveis.length} de ${props.length} proposições encontradas.
+
+        <p style="font-size:0.84rem;color:var(--vstm-muted);margin:0 0 10px;">
+          Mostrando ${visiveis.length} de <a class="vstm-num-link" href="${esc(urlMaterias)}" target="_blank" rel="noopener">${props.length} registros oficiais ↗</a>.
         </p>
-        ${visiveis.map((p) => `
-          <div class="vstm-prop-item">
-            <div class="vstm-prop-top">
-              <strong>${esc(p.tipo_descricao)} nº ${p.numero}/${p.ano}</strong>
-              <span style="color:var(--vstm-muted);">${formatDateBr(p.data_apresentacao)}</span>
+
+        ${visiveis.map((p) => {
+          const cat = traduzirCategoria(p.tipo_sigla, p.tipo_descricao);
+          return `
+            <div class="vstm-prop-item">
+              <div class="vstm-prop-top">
+                <span>
+                  <strong>${esc(cat.nome)}</strong>
+                  <small style="color:var(--vstm-muted);"> (${esc(p.tipo_descricao)} nº ${p.numero}/${p.ano})</small>
+                </span>
+                <span style="color:var(--vstm-muted);">${formatDateBr(p.data_apresentacao)}</span>
+              </div>
+              <p class="vstm-prop-ementa">${esc(p.ementa || 'Sem resumo registrado no sistema oficial.')}</p>
+              <div class="vstm-prop-links">
+                <a href="${esc(p.sapl_url)}" target="_blank" rel="noopener">Abrir fonte oficial na Câmara ↗</a>
+                ${p.pdf_url ? `<a href="${esc(p.pdf_url)}" target="_blank" rel="noopener">Ler documento original (PDF) ↗</a>` : ''}
+              </div>
             </div>
-            <p class="vstm-prop-ementa">${esc(p.ementa || 'Sem ementa registrada no SAPL.')}</p>
-            <div class="vstm-prop-links">
-              <a href="${esc(p.sapl_url)}" target="_blank" rel="noopener">Ver no SAPL ↗</a>
-              ${p.pdf_url ? `<a href="${esc(p.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial ↗</a>` : ''}
-            </div>
-          </div>
-        `).join('')}
-        ${props.length > visiveis.length ? `<button id="vstm-m-more" class="vstm-btn vstm-btn-outline">Carregar mais proposições</button>` : ''}
+          `;
+        }).join('')}
+        ${props.length > visiveis.length ? `<button id="vstm-m-more" class="vstm-btn">Mostrar mais propostas</button>` : ''}
       `;
     } else if (state.modalTab === 'presenca') {
       const anos = Object.entries(v.presenca.por_ano || {});
       const justs = v.ultimas_justificativas || [];
       bodyHtml = `
-        <table class="vstm-table">
-          <thead>
-            <tr>
-              <th>Ano</th>
-              <th>Sessões</th>
-              <th>Presença Abertura</th>
-              <th>Presença Ordem do Dia</th>
-              <th>Faltas Justificadas</th>
-              <th>Sem Justificativa</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${anos.map(([ano, st]) => `
-              <tr>
-                <td><strong>${esc(ano)}</strong></td>
-                <td>${st.sessoes_elegiveis}</td>
-                <td>${st.presencas_sessao}</td>
-                <td>${st.presencas_ordem_dia}</td>
-                <td>${st.faltas_justificadas}</td>
-                <td>${st.faltas_nao_justificadas}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-        <h4 style="margin:14px 0 8px;color:var(--vstm-navy);">Últimas justificativas de ausência registradas</h4>
-        ${justs.length === 0 ? `<p style="color:var(--vstm-muted);font-size:0.86rem;">Nenhuma justificativa de ausência registrada.</p>` : `
+        <div class="vstm-table-wrap">
           <table class="vstm-table">
-            <thead><tr><th>Data</th><th>Motivo</th><th>Observação</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Ano</th>
+                <th>Reuniões</th>
+                <th>Presenças (abertura)</th>
+                <th>Presenças (votação)</th>
+                <th>Faltas justificadas</th>
+                <th>Sem justificativa</th>
+              </tr>
+            </thead>
             <tbody>
-              ${justs.map((j) => `
+              ${anos.map(([ano, st]) => `
                 <tr>
-                  <td style="white-space:nowrap;">${formatDateBr(j.data)}</td>
-                  <td>${esc(j.motivo)}</td>
-                  <td>${esc(j.observacao || '—')}</td>
+                  <td><strong>${esc(ano)}</strong></td>
+                  <td><a class="vstm-num-link" href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener">${st.sessoes_elegiveis} ↗</a></td>
+                  <td><a class="vstm-num-link" href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener">${st.presencas_sessao} ↗</a></td>
+                  <td><a class="vstm-num-link" href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener">${st.presencas_ordem_dia} ↗</a></td>
+                  <td><a class="vstm-num-link" href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener">${st.faltas_justificadas} ↗</a></td>
+                  <td><a class="vstm-num-link" href="${URLS_OFICIAIS.presenca}" target="_blank" rel="noopener">${st.faltas_nao_justificadas} ↗</a></td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
+        </div>
+        <h4 style="margin:14px 0 8px;">Justificativas de ausência registradas</h4>
+        ${justs.length === 0 ? `<p style="color:var(--vstm-muted);font-size:0.88rem;">Nenhuma justificativa de ausência registrada.</p>` : `
+          <div class="vstm-table-wrap">
+            <table class="vstm-table">
+              <thead><tr><th>Data</th><th>Motivo oficial</th><th>Observação</th></tr></thead>
+              <tbody>
+                ${justs.map((j) => `
+                  <tr>
+                    <td style="white-space:nowrap;">${formatDateBr(j.data)}</td>
+                    <td>${esc(j.motivo)}</td>
+                    <td>${esc(j.observacao || '—')}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
         `}
       `;
     } else if (state.modalTab === 'votos') {
       const vl = v.votos_nominais_lista || [];
       bodyHtml = `
-        <div class="vstm-notice">
-          Exibindo todas as <strong>votações nominais oficiais</strong> registradas no SAPL para este vereador na 20ª Legislatura.
+        <div class="vstm-note">
+          Mostrando todas as votações de 2025–2026 em que o voto individual deste vereador foi registrado no
+          <a href="${URLS_OFICIAIS.votacoesNominais}" target="_blank" rel="noopener">sistema oficial da Câmara ↗</a>.
         </div>
-        ${vl.length === 0 ? `<p style="color:var(--vstm-muted);">Nenhum voto nominal registrado no SAPL para este vereador em 2025–2026.</p>` : vl.map((item) => `
+        ${vl.length === 0 ? `<p style="color:var(--vstm-muted);">Nenhum voto individual registrado no sistema oficial neste período.</p>` : vl.map((item) => `
           <div class="vstm-prop-item">
             <div class="vstm-prop-top">
               <strong>${esc(item.materia)}</strong>
-              <span class="vstm-pill ${voteBadgeClass(item.voto)}">Voto: ${esc(item.voto)}</span>
+              <a class="vstm-num-link" href="${URLS_OFICIAIS.votacoesNominais}" target="_blank" rel="noopener">Voto: ${esc(item.voto)} ↗</a>
             </div>
-            <p class="vstm-vote-sub">${esc(item.sessao)} ${item.resultado ? `• Resultado: ${esc(item.resultado)}` : ''}</p>
+            <p class="vstm-vote-sub">${esc(item.sessao)} ${item.resultado ? `• Resultado oficial: ${esc(item.resultado)}` : ''}</p>
           </div>
         `).join('')}
       `;
@@ -946,18 +1161,18 @@
         <div class="vstm-modal" role="dialog" aria-modal="true">
           <div class="vstm-modal-header">
             <div>
-              <h3 style="margin:0;font-size:1.12rem;color:#fff;">${esc(v.nome_parlamentar)} (${esc(v.partido_sigla)})</h3>
-              <div style="font-size:0.8rem;color:rgba(255,255,255,0.82);margin-top:2px;">
-                ${esc(v.nome_completo)} • <a href="${esc(v.sapl_url)}" target="_blank" rel="noopener" style="color:#93c5fd;">Perfil oficial no SAPL ↗</a>
+              <h3 style="margin:0;font-size:1.12rem;color:var(--vstm-text);">${esc(v.nome_parlamentar)} (${esc(v.partido_sigla)})</h3>
+              <div style="font-size:0.84rem;color:var(--vstm-muted);margin-top:3px;">
+                ${esc(v.nome_completo)} • <a href="${esc(urlPerfil)}" target="_blank" rel="noopener">Ver perfil oficial na Câmara ↗</a>
               </div>
             </div>
             <button class="vstm-modal-close" id="vstm-modal-close" aria-label="Fechar">×</button>
           </div>
           <div class="vstm-modal-body">
             <div class="vstm-tabs" style="margin-bottom:14px;">
-              <button class="vstm-tab ${state.modalTab === 'proposicoes' ? 'active' : ''}" data-mtab="proposicoes">Proposições (${v.proposicoes.total})</button>
+              <button class="vstm-tab ${state.modalTab === 'propostas' ? 'active' : ''}" data-mtab="propostas">Propostas e pedidos (${v.proposicoes.total})</button>
               <button class="vstm-tab ${state.modalTab === 'presenca' ? 'active' : ''}" data-mtab="presenca">Presença (${v.presenca.taxa_presenca_pct}%)</button>
-              <button class="vstm-tab ${state.modalTab === 'votos' ? 'active' : ''}" data-mtab="votos">Votações Nominais (${v.votacoes_nominais.total})</button>
+              <button class="vstm-tab ${state.modalTab === 'votos' ? 'active' : ''}" data-mtab="votos">Como votou (${v.votacoes_nominais.total})</button>
             </div>
             ${bodyHtml}
           </div>
@@ -969,11 +1184,11 @@
   async function openVereador(id) {
     const basic = state.resumo.vereadores.find((x) => x.id === Number(id));
     if (!basic) return;
-    state.modalTab = 'proposicoes';
+    state.modalTab = 'propostas';
     state.modalBuscaProp = '';
     state.modalAnoProp = '';
-    state.modalTipoProp = '';
-    state.modalPropLimit = 30;
+    state.modalCatProp = '';
+    state.modalPropLimit = 25;
 
     if (state.cacheDetalhes.has(basic.id)) {
       state.modalVereador = state.cacheDetalhes.get(basic.id);
@@ -999,18 +1214,18 @@
 
   function render() {
     root.innerHTML = `
-      ${renderHero()}
+      ${renderHeader()}
       <div class="vstm-tabs">
         <button class="vstm-tab ${state.tab === 'vereadores' ? 'active' : ''}" data-tab="vereadores">Vereadores (${state.resumo.vereadores.length})</button>
-        <button class="vstm-tab ${state.tab === 'votacoes' ? 'active' : ''}" data-tab="votacoes">Votações Nominais (${state.votacoes.length})</button>
-        <button class="vstm-tab ${state.tab === 'sobre' ? 'active' : ''}" data-tab="sobre">Fonte e Metodologia</button>
+        <button class="vstm-tab ${state.tab === 'votacoes' ? 'active' : ''}" data-tab="votacoes">Como votaram (${state.votacoes.length})</button>
+        <button class="vstm-tab ${state.tab === 'sobre' ? 'active' : ''}" data-tab="sobre">De onde vêm os dados</button>
       </div>
       ${state.tab === 'vereadores' ? renderVereadoresTab() : ''}
       ${state.tab === 'votacoes' ? renderVotacoesTab() : ''}
       ${state.tab === 'sobre' ? renderSobreTab() : ''}
       <div class="vstm-footer">
-        <span>Fonte oficial: <a href="${esc(state.resumo.fonte.url)}" target="_blank" rel="noopener">${esc(state.resumo.fonte.nome)}</a></span>
-        <span>Atualização automática via API oficial do SAPL</span>
+        <span>Fonte oficial: <a href="${esc(state.resumo.fonte.url)}" target="_blank" rel="noopener">${esc(state.resumo.fonte.nome)} ↗</a></span>
+        <span>Somente dados públicos oficiais • Sem notas ou opiniões</span>
       </div>
       ${renderModal()}
     `;
@@ -1079,7 +1294,7 @@
       mBusca.addEventListener('input', (e) => {
         const pos = e.target.selectionStart;
         state.modalBuscaProp = e.target.value;
-        state.modalPropLimit = 30;
+        state.modalPropLimit = 25;
         render();
         const next = root.querySelector('#vstm-m-busca');
         if (next) { next.focus(); next.setSelectionRange(pos, pos); }
@@ -1089,22 +1304,22 @@
     if (mAno) {
       mAno.addEventListener('change', (e) => {
         state.modalAnoProp = e.target.value;
-        state.modalPropLimit = 30;
+        state.modalPropLimit = 25;
         render();
       });
     }
-    const mTipo = root.querySelector('#vstm-m-tipo');
-    if (mTipo) {
-      mTipo.addEventListener('change', (e) => {
-        state.modalTipoProp = e.target.value;
-        state.modalPropLimit = 30;
+    const mCat = root.querySelector('#vstm-m-cat');
+    if (mCat) {
+      mCat.addEventListener('change', (e) => {
+        state.modalCatProp = e.target.value;
+        state.modalPropLimit = 25;
         render();
       });
     }
     const mMore = root.querySelector('#vstm-m-more');
     if (mMore) {
       mMore.addEventListener('click', () => {
-        state.modalPropLimit += 40;
+        state.modalPropLimit += 35;
         render();
       });
     }
