@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Raio-X dos Vereadores de Santarém-PA — Dados Oficiais</title>
-  <style>body { margin: 0; padding: 20px 14px 48px; background: #f1f5f9; }</style>
+  <style>body { margin: 0; padding: 20px 14px 48px; background: #f1f5f9; } .preview-wrap { max-width: 940px; margin: 0 auto; }</style>
   <script>window.VSTM_DATA_BASE_URL = './data';</script>
 </head>
 <body>
+<div class="preview-wrap">
 <!--
   =====================================================================
   RAIO-X DOS VEREADORES DE SANTARÉM-PA — WIDGET PARA BLOGGER
@@ -30,6 +31,15 @@
 </div>
 
 <style>
+  /* Alinha a página do Blogger à largura exata do cabeçalho (940px) em danielnufi.com.br */
+  body.myPage #main-wrapper:has(#vstm-app),
+  body.vstm-fullwidth-page.myPage #main-wrapper {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
   #vstm-app {
     --vstm-navy: #0f2942;
     --vstm-navy-2: #1a3d5e;
@@ -48,9 +58,47 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     color: var(--vstm-text);
     line-height: 1.5;
-    max-width: 1080px;
+    width: 100%;
+    max-width: 100%;
     margin: 0 auto;
     box-sizing: border-box;
+  }
+  /* Suporte automático ao modo escuro (body.dark-mode) do tema */
+  body.dark-mode #vstm-app {
+    --vstm-bg: #1e293b;
+    --vstm-card: #0f172a;
+    --vstm-border: #334155;
+    --vstm-text: #e2e8f0;
+    --vstm-muted: #94a3b8;
+    --vstm-green-bg: rgba(13, 122, 95, 0.22);
+    --vstm-red-bg: rgba(185, 28, 28, 0.22);
+    --vstm-amber-bg: rgba(180, 83, 9, 0.22);
+  }
+  body.dark-mode #vstm-app .vstm-name,
+  body.dark-mode #vstm-app .vstm-mini-stat strong,
+  body.dark-mode #vstm-app .vstm-vote-title,
+  body.dark-mode #vstm-app .vstm-tab.active,
+  body.dark-mode #vstm-app .vstm-tab:hover,
+  body.dark-mode #vstm-app a {
+    color: #f1f5f9;
+  }
+  body.dark-mode #vstm-app .vstm-input,
+  body.dark-mode #vstm-app .vstm-select,
+  body.dark-mode #vstm-app .vstm-vote-card,
+  body.dark-mode #vstm-app .vstm-prop-item,
+  body.dark-mode #vstm-app .vstm-modal {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #334155;
+  }
+  body.dark-mode #vstm-app .vstm-pill {
+    background: #334155;
+    color: #e2e8f0;
+  }
+  body.dark-mode #vstm-app .vstm-notice {
+    background: rgba(180, 83, 9, 0.18);
+    border-color: rgba(251, 191, 36, 0.35);
+    color: #fde68a;
   }
   #vstm-app *, #vstm-app *::before, #vstm-app *::after {
     box-sizing: border-box;
@@ -195,10 +243,10 @@
     flex: 0 1 200px;
   }
 
-  /* Cards Grid */
+  /* Cards Grid (3 colunas perfeitas nos 940px do site) */
   #vstm-app .vstm-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 14px;
   }
   #vstm-app .vstm-card {
@@ -514,10 +562,11 @@
   // Exemplo: 'https://danielnufi.github.io/vereadores-stm/data'
   // (Se estiver testando localmente via docs/index.html, usa './data')
   // =========================================================================
-  const DATA_BASE_URL = window.VSTM_DATA_BASE_URL || 'https://SEU_USUARIO.github.io/vereadores-stm/data';
+  const DATA_BASE_URL = window.VSTM_DATA_BASE_URL || 'https://danielnuredo-glitch.github.io/vereadores-stm/data';
 
   const root = document.getElementById('vstm-app');
   if (!root) return;
+  document.body.classList.add('vstm-fullwidth-page');
 
   const state = {
     resumo: null,
@@ -1076,5 +1125,6 @@
 })();
 </script>
 
+</div>
 </body>
 </html>
