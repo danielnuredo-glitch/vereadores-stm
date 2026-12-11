@@ -681,6 +681,40 @@ async function main() {
   pedidosRepetidos.sort((a, b) => b.total - a.total || (b.ultima_data || '').localeCompare(a.ultima_data || ''));
   const pedidosBairros = [...todosPedidosIndex.values()].sort((a, b) => (b.data || '').localeCompare(a.data || ''));
 
+  // Resumo leve de serviços, bairros e grupos para carregamento instantâneo na home
+  const servMap = new Map();
+  const bairroMap = new Map();
+  for (const p of pedidosBairros) {
+    if (p.servico && p.servico !== 'Outros serviços') {
+      servMap.set(p.servico, (servMap.get(p.servico) || 0) + 1);
+    }
+    if (p.bairro) {
+      bairroMap.set(p.bairro, (bairroMap.get(p.bairro) || 0) + 1);
+    }
+  }
+  const totaisGrupos = { melhorias_bairros: 0, perguntas_cobrancas: 0, homenagens: 0, propostas_lei: 0, outros: 0 };
+  for (const vr of vereadoresResumo) {
+    for (const k of Object.keys(totaisGrupos)) {
+      totaisGrupos[k] += vr.proposicoes.por_grupo?.[k] || 0;
+    }
+  }
+  resumoFinal.totais.proposicoes_por_grupo = totaisGrupos;
+  resumoFinal.resumo_bairros = {
+    total_pedidos: pedidosBairros.length,
+    total_repetidos: pedidosRepetidos.length,
+    top_servicos: [...servMap.entries()].map(([nome, total]) => ({ nome, total })).sort((a, b) => b.total - a.total).slice(0, 6),
+    top_bairros: [...bairroMap.entries()].map(([nome, total]) => ({ nome, total })).sort((a, b) => b.total - a.total).slice(0, 6),
+    top_repetidos: pedidosRepetidos.slice(0, 5).map((r) => ({
+      rua: r.rua,
+      bairro: r.bairro,
+      servico: r.servico,
+      total: r.total,
+      primeira_data: r.primeira_data,
+      ultima_data: r.ultima_data
+    }))
+  };
+
+  await fs.writeFile(path.join(OUT_DIR, 'resumo.json'), JSON.stringify(resumoFinal, null, 2), 'utf8');
   await fs.writeFile(path.join(OUT_DIR, 'pedidos_bairros.json'), JSON.stringify(pedidosBairros), 'utf8');
   await fs.writeFile(path.join(OUT_DIR, 'pedidos_repetidos.json'), JSON.stringify(pedidosRepetidos), 'utf8');
 

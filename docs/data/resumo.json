@@ -2256,5 +2256,103 @@
         "outro": 0
       }
     }
-  ]
+  ],
+  "resumo_bairros": {
+    "total_pedidos": 8131,
+    "total_repetidos": 719,
+    "top_servicos": [
+      {
+        "nome": "Asfalto e recuperação de via",
+        "total": 2251
+      },
+      {
+        "nome": "Drenagem e saneamento",
+        "total": 1011
+      },
+      {
+        "nome": "Educação e escolas",
+        "total": 789
+      },
+      {
+        "nome": "Trânsito e sinalização",
+        "total": 543
+      },
+      {
+        "nome": "Limpeza, capina e poda",
+        "total": 429
+      },
+      {
+        "nome": "Saúde",
+        "total": 407
+      }
+    ],
+    "top_bairros": [
+      {
+        "nome": "AEROPORTO VELHO",
+        "total": 313
+      },
+      {
+        "nome": "SANTARENZINHO",
+        "total": 273
+      },
+      {
+        "nome": "DIAMANTINO",
+        "total": 246
+      },
+      {
+        "nome": "JARDIM",
+        "total": 157
+      },
+      {
+        "nome": "MARACANA",
+        "total": 147
+      },
+      {
+        "nome": "NOVA REPUBLICA",
+        "total": 141
+      }
+    ],
+    "top_repetidos": [
+      {
+        "rua": "AV. FREI VICENTE",
+        "bairro": "AEROPORTO VELHO",
+        "servico": "Asfalto e recuperação de via",
+        "total": 16,
+        "primeira_data": "2025-03-17",
+        "ultima_data": "2026-09-22"
+      },
+      {
+        "rua": "AV. MENDONCA FURTADO",
+        "bairro": "LIBERDADE",
+        "servico": "Trânsito e sinalização",
+        "total": 15,
+        "primeira_data": "2025-02-17",
+        "ultima_data": "2026-12-07"
+      },
+      {
+        "rua": "TRAV. TURIANO MEIRA",
+        "bairro": "SANTO ANDRE",
+        "servico": "Asfalto e recuperação de via",
+        "total": 15,
+        "primeira_data": "2025-02-17",
+        "ultima_data": "2026-06-23"
+      },
+      {
+        "rua": "AV. PRESIDENTE VARGAS",
+        "bairro": "CARANAZAL",
+        "servico": "Asfalto e recuperação de via",
+        "total": 15,
+        "primeira_data": "2025-03-11",
+        "ultima_data": "2026-06-23"
+      },
+      {
+        "rua": "AV. DOM FREDERICO COSTA",
+        "bairro": "LIVRAMENTO",
+        "servico": "Asfalto e recuperação de via",
+        "total": 14,
+        "primeira_data": "2025-03-17",
+        "ultima_data": "2026-05-12"
+      }
+    ]
+  }
 }

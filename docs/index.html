@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -678,6 +678,241 @@
     color: #fff;
   }
 
+  /* Novas visualizações: barra empilhada 5 cores, faixa de 3 rankings e rosca SVG */
+  #vstm-app .vstm-panel {
+    background: var(--vstm-card);
+    border: 1px solid var(--vstm-border);
+    border-radius: var(--vstm-radius);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  #vstm-app .vstm-panel-title {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--vstm-navy);
+  }
+  #vstm-app .vstm-panel-sub {
+    margin: 0 0 12px;
+    font-size: 0.82rem;
+    color: var(--vstm-muted);
+  }
+  #vstm-app .vstm-stacked-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #e2e8f0;
+    gap: 2px;
+    margin-bottom: 12px;
+  }
+  #vstm-app .vstm-stacked-bar-sm {
+    height: 7px;
+    margin-bottom: 6px;
+    gap: 1px;
+  }
+  #vstm-app .vstm-stacked-seg {
+    height: 100%;
+    min-width: 3px;
+  }
+  #vstm-app .vstm-city-groups {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  #vstm-app .vstm-city-gcard {
+    text-align: left;
+    background: var(--vstm-bg);
+    border: 1px solid var(--vstm-border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+    color: var(--vstm-text);
+  }
+  #vstm-app .vstm-city-gcard:hover {
+    border-color: var(--vstm-navy);
+    transform: translateY(-1px);
+  }
+  #vstm-app .vstm-city-gtop {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  #vstm-app .vstm-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  #vstm-app .vstm-city-gcard strong {
+    font-size: 1rem;
+    color: var(--vstm-navy);
+  }
+  #vstm-app .vstm-city-gcard span {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--vstm-text);
+    line-height: 1.25;
+  }
+  #vstm-app .vstm-city-gcard small {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--vstm-muted);
+    margin-top: 2px;
+  }
+
+  /* Faixa de 3 rankings por bairro e rua */
+  #vstm-app .vstm-strip3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  #vstm-app .vstm-strip-card {
+    background: var(--vstm-card);
+    border: 1px solid var(--vstm-border);
+    border-radius: var(--vstm-radius);
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #vstm-app .vstm-strip-card h4 {
+    margin: 0 0 2px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--vstm-navy);
+  }
+  #vstm-app .vstm-rank-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.78rem;
+  }
+  #vstm-app .vstm-rank-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  #vstm-app .vstm-rank-bar {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  #vstm-app .vstm-rank-fill {
+    height: 100%;
+    background: var(--vstm-navy-2);
+    border-radius: 999px;
+  }
+  #vstm-app .vstm-rep-mini {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    background: var(--vstm-bg);
+    border-radius: 8px;
+    font-size: 0.77rem;
+  }
+  #vstm-app .vstm-btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: #0d7a5f;
+    color: #fff !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-decoration: none !important;
+  }
+  #vstm-app .vstm-btn-wa:hover {
+    background: #0a634d;
+  }
+
+  /* Rosca SVG de presença no card do vereador */
+  #vstm-app .vstm-donut-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--vstm-bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  #vstm-app .vstm-donut-wrap {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    flex-shrink: 0;
+  }
+  #vstm-app .vstm-donut-pct {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--vstm-navy);
+  }
+  #vstm-app .vstm-donut-info {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.77rem;
+    line-height: 1.4;
+    color: var(--vstm-muted);
+  }
+  #vstm-app .vstm-donut-info strong {
+    color: var(--vstm-text);
+  }
+  #vstm-app .vstm-card-mix {
+    background: var(--vstm-bg);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  #vstm-app .vstm-card-mix-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.77rem;
+    margin-bottom: 5px;
+    color: var(--vstm-muted);
+  }
+  #vstm-app .vstm-card-mix-top strong {
+    color: var(--vstm-navy);
+  }
+  #vstm-app .vstm-card-mix-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.7rem;
+    color: var(--vstm-muted);
+  }
+  body.dark-mode #vstm-app .vstm-panel,
+  body.dark-mode #vstm-app .vstm-strip-card {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  body.dark-mode #vstm-app .vstm-panel-title,
+  body.dark-mode #vstm-app .vstm-strip-card h4,
+  body.dark-mode #vstm-app .vstm-city-gcard strong,
+  body.dark-mode #vstm-app .vstm-donut-pct,
+  body.dark-mode #vstm-app .vstm-card-mix-top strong {
+    color: #f1f5f9;
+  }
+  body.dark-mode #vstm-app .vstm-city-gcard,
+  body.dark-mode #vstm-app .vstm-rep-mini {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+
   /* Footer */
   #vstm-app .vstm-footer {
     margin-top: 22px;
@@ -694,6 +929,12 @@
   @media (max-width: 720px) {
     #vstm-app .vstm-kpis {
       grid-template-columns: repeat(2, 1fr);
+    }
+    #vstm-app .vstm-city-groups {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    #vstm-app .vstm-strip3 {
+      grid-template-columns: 1fr;
     }
     #vstm-app .vstm-hero {
       padding: 18px 16px;
@@ -721,26 +962,36 @@
     {
       chave: 'melhorias_bairros',
       nome: 'Pedidos de melhoria nos bairros',
+      curto: 'Bairros',
+      cor: '#2563eb',
       desc: 'Obras, ruas, iluminação, água, escolas e saúde'
-    },
-    {
-      chave: 'perguntas_cobrancas',
-      nome: 'Perguntas e cobranças',
-      desc: 'Pedidos de informação, fiscalização e audiências'
     },
     {
       chave: 'homenagens',
       nome: 'Homenagens',
+      curto: 'Homenagens',
+      cor: '#db2777',
       desc: 'Parabéns, pesar, títulos, nome de rua e datas'
+    },
+    {
+      chave: 'perguntas_cobrancas',
+      nome: 'Perguntas e cobranças',
+      curto: 'Cobranças',
+      cor: '#ea580c',
+      desc: 'Pedidos de informação, fiscalização e audiências'
     },
     {
       chave: 'propostas_lei',
       nome: 'Propostas de lei',
+      curto: 'Leis',
+      cor: '#0d7a5f',
       desc: 'Projetos de lei, emendas e resoluções'
     },
     {
       chave: 'outros',
       nome: 'Outros',
+      curto: 'Outros',
+      cor: '#64748b',
       desc: 'Atas, pautas e demais registros'
     }
   ];
@@ -854,8 +1105,16 @@
       list.sort((a, b) => b.presenca.taxa_presenca_pct - a.presenca.taxa_presenca_pct);
     } else if (state.ordem === 'presenca_asc') {
       list.sort((a, b) => a.presenca.taxa_presenca_pct - b.presenca.taxa_presenca_pct);
+    } else if (state.ordem === 'faltas_desc') {
+      list.sort((a, b) => b.presenca.faltas_nao_justificadas - a.presenca.faltas_nao_justificadas);
     } else if (state.ordem === 'proposicoes_desc') {
       list.sort((a, b) => b.proposicoes.total - a.proposicoes.total);
+    } else if (state.ordem === 'leis_desc') {
+      list.sort((a, b) => (b.proposicoes.por_grupo?.propostas_lei || 0) - (a.proposicoes.por_grupo?.propostas_lei || 0));
+    } else if (state.ordem === 'bairros_desc') {
+      list.sort((a, b) => (b.proposicoes.por_grupo?.melhorias_bairros || 0) - (a.proposicoes.por_grupo?.melhorias_bairros || 0));
+    } else if (state.ordem === 'homenagens_desc') {
+      list.sort((a, b) => (b.proposicoes.por_grupo?.homenagens || 0) - (a.proposicoes.por_grupo?.homenagens || 0));
     } else {
       list.sort((a, b) => {
         if (a.ativo !== b.ativo) return a.ativo ? -1 : 1;
@@ -900,11 +1159,136 @@
     `;
   }
 
+  function renderDonutSvg(presEfetiva, faltasJust, faltasSemJust, totalSessoes, pct) {
+    const r = 25;
+    const c = 2 * Math.PI * r;
+    const tot = Math.max(1, totalSessoes);
+    const lenPres = (presEfetiva / tot) * c;
+    const lenJust = (faltasJust / tot) * c;
+    const lenSem = (faltasSemJust / tot) * c;
+    return `
+      <div class="vstm-donut-wrap" title="Presente: ${presEfetiva} | Justificadas: ${faltasJust} | Sem justificativa: ${faltasSemJust}">
+        <svg viewBox="0 0 66 66" width="66" height="66" style="transform:rotate(-90deg);">
+          <circle cx="33" cy="33" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="7"></circle>
+          ${lenPres > 0 ? `<circle cx="33" cy="33" r="${r}" fill="none" stroke="#0d7a5f" stroke-width="7" stroke-dasharray="${lenPres.toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="0"></circle>` : ''}
+          ${lenJust > 0 ? `<circle cx="33" cy="33" r="${r}" fill="none" stroke="#d97706" stroke-width="7" stroke-dasharray="${lenJust.toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="-${lenPres.toFixed(2)}"></circle>` : ''}
+          ${lenSem > 0 ? `<circle cx="33" cy="33" r="${r}" fill="none" stroke="#dc2626" stroke-width="7" stroke-dasharray="${lenSem.toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="-${(lenPres + lenJust).toFixed(2)}"></circle>` : ''}
+        </svg>
+        <div class="vstm-donut-pct">${pct.toLocaleString('pt-BR')}%</div>
+      </div>
+    `;
+  }
+
+  function renderStackedBar(porGrupo, total, small) {
+    const tot = Math.max(1, total || 0);
+    return `
+      <div class="vstm-stacked-bar ${small ? 'vstm-stacked-bar-sm' : ''}">
+        ${GRUPOS_PROPOSTAS.map((g) => {
+          const val = porGrupo?.[g.chave] || 0;
+          if (!val) return '';
+          const pct = (val / tot) * 100;
+          return `<div class="vstm-stacked-seg" style="width:${pct.toFixed(2)}%;background:${g.cor};" title="${esc(g.nome)}: ${val.toLocaleString('pt-BR')} (${pct.toFixed(1)}%)"></div>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderResumoCamaraEBairros() {
+    const tGrupos = state.resumo.totais.proposicoes_por_grupo || {};
+    const totalGeral = GRUPOS_PROPOSTAS.reduce((acc, g) => acc + (tGrupos[g.chave] || 0), 0);
+    const rb = state.resumo.resumo_bairros;
+
+    const topVereadores = [...state.resumo.vereadores]
+      .sort((a, b) => (b.proposicoes.por_grupo?.melhorias_bairros || 0) - (a.proposicoes.por_grupo?.melhorias_bairros || 0))
+      .slice(0, 4);
+    const maxVer = Math.max(1, topVereadores[0]?.proposicoes?.por_grupo?.melhorias_bairros || 1);
+
+    const topServs = (rb?.top_servicos || []).slice(0, 4);
+    const maxServ = Math.max(1, topServs[0]?.total || 1);
+
+    const topReps = (rb?.top_repetidos || []).slice(0, 3);
+
+    return `
+      <div class="vstm-panel">
+        <h3 class="vstm-panel-title">O trabalho da Câmara (2025–2026)</h3>
+        <p class="vstm-panel-sub">Distribuição oficial das ${totalGeral.toLocaleString('pt-BR')} propostas dos 24 vereadores em 5 grupos. Clique em um grupo para ordenar os vereadores.</p>
+        ${renderStackedBar(tGrupos, totalGeral, false)}
+        <div class="vstm-city-groups">
+          ${GRUPOS_PROPOSTAS.map((g) => {
+            const val = tGrupos[g.chave] || 0;
+            const pct = totalGeral > 0 ? ((val / totalGeral) * 100).toFixed(1) : '0.0';
+            return `
+              <button type="button" class="vstm-city-gcard" data-city-group="${esc(g.chave)}">
+                <div class="vstm-city-gtop">
+                  <span class="vstm-dot" style="background:${g.cor};"></span>
+                  <strong>${val.toLocaleString('pt-BR')}</strong>
+                </div>
+                <span>${esc(g.nome)}</span>
+                <small>${pct.replace('.', ',')}% do total</small>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      ${rb ? `
+        <div class="vstm-strip3">
+          <div class="vstm-strip-card">
+            <h4>Quem mais pediu para os bairros</h4>
+            ${topVereadores.map((v) => {
+              const cnt = v.proposicoes.por_grupo?.melhorias_bairros || 0;
+              return `
+                <div class="vstm-rank-row">
+                  <div class="vstm-rank-top">
+                    <span><strong>${esc(v.nome_parlamentar)}</strong> <small style="color:var(--vstm-muted);">(${esc(v.partido_sigla)})</small></span>
+                    <strong>${cnt}</strong>
+                  </div>
+                  <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((cnt / maxVer) * 100).toFixed(1)}%;background:#2563eb;"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="vstm-strip-card">
+            <h4>Serviços mais pedidos</h4>
+            ${topServs.map((s) => `
+              <div class="vstm-rank-row">
+                <div class="vstm-rank-top">
+                  <span>${esc(s.nome)}</span>
+                  <strong>${s.total.toLocaleString('pt-BR')}</strong>
+                </div>
+                <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((s.total / maxServ) * 100).toFixed(1)}%;background:#0d7a5f;"></div></div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="vstm-strip-card">
+            <h4>Pedidos repetidos na mesma rua</h4>
+            ${topReps.map((r) => `
+              <div class="vstm-rep-mini">
+                <div style="min-width:0;">
+                  <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.rua)}</strong>
+                  <small style="color:var(--vstm-muted);">${esc(r.servico)}</small>
+                </div>
+                <span class="vstm-pill vstm-pill-amber" style="flex-shrink:0;">${r.total}×</span>
+              </div>
+            `).join('')}
+            <button type="button" class="vstm-btn vstm-btn-outline" style="margin-top:auto;padding:7px 10px;font-size:0.8rem;" id="vstm-go-repetidos">
+              Ver todas as ${rb.total_repetidos} ruas e cobrar →
+            </button>
+          </div>
+        </div>
+      ` : ''}
+    `;
+  }
+
   function renderVereadoresTab() {
     const partidos = [...new Set(state.resumo.vereadores.map((v) => v.partido_sigla))].sort();
     const list = getFilteredVereadores();
 
     return `
+      ${renderResumoCamaraEBairros()}
+
       <div class="vstm-controls">
         <input id="vstm-busca" class="vstm-input" type="search" placeholder="Buscar vereador por nome ou partido..." value="${esc(state.busca)}" />
         <select id="vstm-partido" class="vstm-select">
@@ -915,7 +1299,11 @@
           <option value="nome" ${state.ordem === 'nome' ? 'selected' : ''}>Ordenar: Nome (A–Z)</option>
           <option value="presenca_desc" ${state.ordem === 'presenca_desc' ? 'selected' : ''}>Maior presença (%)</option>
           <option value="presenca_asc" ${state.ordem === 'presenca_asc' ? 'selected' : ''}>Menor presença (%)</option>
-          <option value="proposicoes_desc" ${state.ordem === 'proposicoes_desc' ? 'selected' : ''}>Mais proposições</option>
+          <option value="faltas_desc" ${state.ordem === 'faltas_desc' ? 'selected' : ''}>Mais faltas sem justificativa</option>
+          <option value="proposicoes_desc" ${state.ordem === 'proposicoes_desc' ? 'selected' : ''}>Mais proposições (total)</option>
+          <option value="leis_desc" ${state.ordem === 'leis_desc' ? 'selected' : ''}>Mais propostas de lei</option>
+          <option value="bairros_desc" ${state.ordem === 'bairros_desc' ? 'selected' : ''}>Mais pedidos nos bairros</option>
+          <option value="homenagens_desc" ${state.ordem === 'homenagens_desc' ? 'selected' : ''}>Mais homenagens</option>
         </select>
       </div>
 
@@ -924,6 +1312,7 @@
           ${list.map((v) => {
             const pres = v.presenca;
             const presEfetiva = Math.max(pres.presencas_sessao, pres.presencas_ordem_dia);
+            const pg = v.proposicoes.por_grupo || {};
             return `
               <div class="vstm-card">
                 <div class="vstm-card-head">
@@ -940,28 +1329,25 @@
                   </div>
                 </div>
 
-                <div class="vstm-presenca-box">
-                  <div class="vstm-presenca-top">
-                    <span>Presença em plenário</span>
-                    <strong>${pres.taxa_presenca_pct.toLocaleString('pt-BR')}% (${presEfetiva}/${pres.sessoes_elegiveis})</strong>
-                  </div>
-                  <div class="vstm-bar-bg">
-                    <div class="vstm-bar-fill" style="width:${Math.min(100, pres.taxa_presenca_pct)}%;"></div>
+                <div class="vstm-donut-row">
+                  ${renderDonutSvg(presEfetiva, pres.faltas_justificadas, pres.faltas_nao_justificadas, pres.sessoes_elegiveis, pres.taxa_presenca_pct)}
+                  <div class="vstm-donut-info">
+                    <div><strong>${presEfetiva} de ${pres.sessoes_elegiveis}</strong> sessões</div>
+                    <div><span style="color:#d97706;">●</span> ${pres.faltas_justificadas} faltas justificadas</div>
+                    <div><span style="color:#dc2626;">●</span> ${pres.faltas_nao_justificadas} sem justificativa</div>
                   </div>
                 </div>
 
-                <div class="vstm-mini-stats">
-                  <div class="vstm-mini-stat">
+                <div class="vstm-card-mix">
+                  <div class="vstm-card-mix-top">
+                    <span>Propostas (2025–2026)</span>
                     <strong>${v.proposicoes.total.toLocaleString('pt-BR')}</strong>
-                    <span>Proposições</span>
                   </div>
-                  <div class="vstm-mini-stat">
-                    <strong>${pres.faltas_justificadas}</strong>
-                    <span>Faltas justif.</span>
-                  </div>
-                  <div class="vstm-mini-stat">
-                    <strong>${v.votacoes_nominais.total}</strong>
-                    <span>Votos nominais</span>
+                  ${renderStackedBar(pg, v.proposicoes.total, true)}
+                  <div class="vstm-card-mix-legend">
+                    <span><b style="color:#2563eb;">●</b> Bairros: ${pg.melhorias_bairros || 0}</span>
+                    <span><b style="color:#0d7a5f;">●</b> Leis: ${pg.propostas_lei || 0}</span>
+                    <span><b style="color:#db2777;">●</b> Hom.: ${pg.homenagens || 0}</span>
                   </div>
                 </div>
 
@@ -1071,9 +1457,14 @@
                 ${datasUnicas.length > 12 ? `<span class="vstm-pill">+${datasUnicas.length - 12} datas</span>` : ''}
               </div>
 
-              <button type="button" class="vstm-btn vstm-btn-outline" style="width:auto;padding:6px 12px;font-size:0.82rem;" data-toggle-rep="${esc(key)}">
-                ${aberto ? 'Ocultar pedidos' : `Abrir os ${r.total} pedidos desta rua`}
-              </button>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button type="button" class="vstm-btn vstm-btn-outline" style="width:auto;padding:6px 12px;font-size:0.82rem;" data-toggle-rep="${esc(key)}">
+                  ${aberto ? 'Ocultar pedidos' : `Abrir os ${r.total} pedidos desta rua`}
+                </button>
+                <a class="vstm-btn-wa" href="https://wa.me/?text=${encodeURIComponent(`Vereadores em Dados (Santarém-PA): ${r.rua}${r.bairro ? ' (' + r.bairro + ')' : ''} tem ${r.total} pedidos oficiais sobre "${r.servico}" entre ${formatDateBr(r.primeira_data)} e ${formatDateBr(r.ultima_data)} no SAPL da Câmara (obs.: pedido repetido não prova que a Prefeitura ignorou). Confira os dados oficiais: ${window.location.href}`)}" target="_blank" rel="noopener">
+                  Mandar no WhatsApp ↗
+                </a>
+              </div>
 
               ${aberto ? `
                 <div class="vstm-rep-items">
@@ -1479,6 +1870,27 @@
         render();
       });
     });
+
+    root.querySelectorAll('[data-city-group]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const g = btn.getAttribute('data-city-group');
+        if (g === 'melhorias_bairros') state.ordem = 'bairros_desc';
+        else if (g === 'propostas_lei') state.ordem = 'leis_desc';
+        else if (g === 'homenagens') state.ordem = 'homenagens_desc';
+        else state.ordem = 'proposicoes_desc';
+        render();
+      });
+    });
+
+    const goRep = root.querySelector('#vstm-go-repetidos');
+    if (goRep) {
+      goRep.addEventListener('click', () => {
+        state.tab = 'bairros';
+        state.bairroSubTab = 'repetidos';
+        ensureBairrosLoaded();
+        render();
+      });
+    }
 
     // Eventos da aba Buscar Bairro ou Rua / Pedidos Repetidos
     root.querySelectorAll('[data-bsub]').forEach((btn) => {
