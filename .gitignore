@@ -1,0 +1,5 @@
+# Arquivos temporários da fase de exploração inicial
+dados_coletados/
+node_modules/
+.DS_Store
+Thumbs.db
