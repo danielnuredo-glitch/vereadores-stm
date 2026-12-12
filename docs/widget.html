@@ -233,9 +233,12 @@
       if (n >= 1_000) return `R$ ${(n / 1_000).toFixed(0)} mil`;
       return `R$ ${n.toFixed(0)}`;
     }
+    let lastSentHeight = 0;
     function notifyHeight() {
-      const h = document.documentElement.scrollHeight || document.body.scrollHeight;
-      if (window.parent && window.parent !== window) {
+      const card = root.firstElementChild;
+      const h = card ? Math.ceil(card.getBoundingClientRect().height) : 0;
+      if (h > 50 && h !== lastSentHeight && window.parent && window.parent !== window) {
+        lastSentHeight = h;
         window.parent.postMessage({ type: 'vstm-widget-height', height: h }, '*');
       }
     }
