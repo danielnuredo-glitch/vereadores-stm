@@ -2,8 +2,8 @@ name: Atualizar dados oficiais dos vereadores (SAPL Santarém)
 
 on:
   schedule:
-    # Roda automaticamente todo dia às 02:00 UTC (23:00 horário de Brasília)
-    - cron: '0 2 * * *'
+    # Roda automaticamente todo dia às 02:17 UTC (23:17 horário de Brasília — minuto fora de pico no GitHub)
+    - cron: '17 2 * * *'
   workflow_dispatch: # Permite disparar manualmente pela aba Actions do GitHub
 
 permissions:
