@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -1041,6 +1041,124 @@
     border-color: #334155;
   }
 
+  /* Ícone ? clicável para explicações em linguagem simples (celular + desktop) */
+  :is(#vstm-app, #vstm-modal-root) .vstm-help-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: var(--vstm-muted);
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-left: 5px;
+    padding: 0;
+    vertical-align: middle;
+    line-height: 1;
+    opacity: 0.8;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-help-btn:hover {
+    opacity: 1;
+    background: var(--vstm-navy);
+    border-color: var(--vstm-navy);
+    color: #fff;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-hero .vstm-help-btn {
+    color: rgba(255,255,255,0.85);
+    border-color: rgba(255,255,255,0.55);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-help-popover {
+    background: var(--vstm-navy);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(15, 41, 66, 0.18);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-help-close {
+    background: rgba(255,255,255,0.18);
+    border: none;
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  /* Gestão da Câmara: 4 KPIs brancos + cards */
+  :is(#vstm-app, #vstm-modal-root) .vstm-gkpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-gkpi {
+    background: var(--vstm-card);
+    border: 1px solid var(--vstm-border);
+    border-top: 3px solid var(--vstm-navy);
+    border-radius: var(--vstm-radius);
+    padding: 13px 14px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-gkpi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--vstm-muted);
+    margin-bottom: 5px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-gkpi-val {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--vstm-navy);
+    line-height: 1.2;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-gkpi-sub {
+    font-size: 0.74rem;
+    color: var(--vstm-muted);
+    margin-top: 4px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mesa-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--vstm-border);
+    font-size: 0.83rem;
+    gap: 8px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mesa-row:last-child { border-bottom: none; }
+  :is(#vstm-app, #vstm-modal-root) .vstm-zero-strip {
+    background: var(--vstm-bg);
+    border: 1px solid var(--vstm-border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-top: 12px;
+    font-size: 0.78rem;
+    color: var(--vstm-muted);
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-gkpi,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-zero-strip {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-gkpi-val {
+    color: #f1f5f9;
+  }
+
   /* Footer */
   :is(#vstm-app, #vstm-modal-root) .vstm-footer {
     margin-top: 22px;
@@ -1055,7 +1173,8 @@
   }
 
   @media (max-width: 720px) {
-    :is(#vstm-app, #vstm-modal-root) .vstm-kpis {
+    :is(#vstm-app, #vstm-modal-root) .vstm-kpis,
+    :is(#vstm-app, #vstm-modal-root) .vstm-gkpis {
       grid-template-columns: repeat(2, 1fr);
     }
     :is(#vstm-app, #vstm-modal-root) .vstm-city-groups {
@@ -1135,16 +1254,46 @@
   ];
   const GRUPO_BY_CHAVE = Object.fromEntries(GRUPOS_PROPOSTAS.map((g) => [g.chave, g]));
 
+  const AJUDA_TERMOS = {
+    duodecimo: {
+      titulo: 'O que é Duodécimo (Repasse mensal)?',
+      texto: 'É o dinheiro que a Prefeitura transfere todos os meses (1/12 do orçamento anual) para a Câmara Municipal pagar salários, contratos e manutenção. O repasse é obrigatório por lei e a sobra no fim do ano volta para a Prefeitura.'
+    },
+    contratos: {
+      titulo: 'O que são Contratos e Aditivos?',
+      texto: 'São acordos firmados pela Câmara com empresas para compra de produtos ou serviços (como internet, limpeza, manutenção e sistemas). Aditivos são prorrogações de prazo ou ajustes de valor em contratos já existentes.'
+    },
+    licitacoes: {
+      titulo: 'O que são Licitações, Dispensas e Inexigibilidades?',
+      texto: 'Licitação é a disputa pública para escolher o menor preço ou melhor proposta. Dispensa e Inexigibilidade são contratações diretas previstas em lei para casos específicos (como valores baixos ou serviço técnico especializado).'
+    },
+    diarias: {
+      titulo: 'O que são Diárias de Viagem?',
+      texto: 'É o valor pago para custear hospedagem e alimentação quando um vereador ou servidor viaja oficialmente a serviço da Câmara (ex.: reuniões em Belém ou Brasília).'
+    },
+    votacoes: {
+      titulo: 'O que são Votações Nominais?',
+      texto: 'São votações em que o sistema registra o voto individual ("Sim", "Não" ou "Abstenção") de cada vereador. Na Câmara de Santarém, a maioria das votações é simbólica e registra apenas o placar geral.'
+    }
+  };
+
   const state = {
     resumo: null,
     votacoes: [],
+    gestao: null,
+    loadingGestao: false,
     pedidosBairros: null,
     pedidosRepetidos: null,
     projetosLeiLista: null,
     loadingBairros: false,
     loadingPLs: false,
+    ajudaAtiva: null,
     periodo: 'todos',
     tab: 'vereadores',
+    gestaoDiariasModo: 'pessoas',
+    gestaoListaModo: 'contratos',
+    gestaoBusca: '',
+    gestaoLimit: 12,
     busca: '',
     partido: '',
     ordem: 'nome',
@@ -1171,6 +1320,35 @@
     modalPropLimit: 30,
     cacheDetalhes: new Map()
   };
+
+  function formatBRL(val) {
+    return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function formatBRLCurto(val) {
+    const n = Number(val || 0);
+    if (n >= 1_000_000) return `R$ ${(n / 1_000_000).toFixed(2).replace('.', ',')} mi`;
+    if (n >= 1_000) return `R$ ${(n / 1_000).toFixed(1).replace('.', ',')} mil`;
+    return formatBRL(n);
+  }
+
+  function helpIcon(key) {
+    return `<button type="button" class="vstm-help-btn" data-help="${esc(key)}" aria-label="Explicação" title="Clique para entender">?</button>`;
+  }
+
+  function renderHelpBanner() {
+    if (!state.ajudaAtiva || !AJUDA_TERMOS[state.ajudaAtiva]) return '';
+    const h = AJUDA_TERMOS[state.ajudaAtiva];
+    return `
+      <div class="vstm-help-popover" role="status">
+        <div>
+          <strong style="display:block;margin-bottom:3px;">${esc(h.titulo)}</strong>
+          <span style="opacity:0.92;">${esc(h.texto)}</span>
+        </div>
+        <button type="button" class="vstm-help-close" id="vstm-help-close" aria-label="Fechar explicação">×</button>
+      </div>
+    `;
+  }
 
   function getPresencaPeriodo(v) {
     if (state.periodo !== 'todos' && v.presenca.por_ano && v.presenca.por_ano[state.periodo]) {
@@ -1335,6 +1513,9 @@
         state.bairroQuery = hash.replace('#bairro=', '');
         state.tab = 'bairros';
         ensureBairrosLoaded();
+      } else if (hash === '#gestao') {
+        state.tab = 'gestao';
+        ensureGestaoLoaded();
       }
       render();
     } catch (err) {
@@ -1430,7 +1611,7 @@
           </div>
           <div class="vstm-kpi">
             <div class="vstm-kpi-val">${votPeriodo}</div>
-            <div class="vstm-kpi-lbl">Votações nominais oficiais</div>
+            <div class="vstm-kpi-lbl">Votações nominais ${helpIcon('votacoes')}</div>
           </div>
         </div>
       </div>
@@ -2133,6 +2314,266 @@
     `;
   }
 
+  async function ensureGestaoLoaded() {
+    if (state.gestao) return;
+    if (state.loadingGestao) return;
+    state.loadingGestao = true;
+    render();
+    try {
+      const res = await fetch(`${DATA_BASE_URL}/gestao.json`, { cache: 'no-cache' });
+      state.gestao = res.ok ? await res.json() : null;
+    } catch {
+      state.gestao = null;
+    } finally {
+      state.loadingGestao = false;
+      render();
+    }
+  }
+
+  function renderGestaoTab() {
+    if (state.loadingGestao || !state.gestao) {
+      return `
+        <div class="vstm-loading">
+          <div class="vstm-spinner"></div>
+          <p>Carregando dados oficiais da Gestão da Câmara (Portal CR2 + SAPL)...</p>
+        </div>
+      `;
+    }
+    const g = state.gestao;
+    const isAno = state.periodo !== 'todos';
+
+    const repasses = g.repasses.filter((x) => !isAno || String(x.ano) === state.periodo);
+    const contratos = g.contratos.filter((x) => !isAno || String(x.ano) === state.periodo);
+    const licitacoes = g.licitacoes.filter((x) => !isAno || String(x.ano) === state.periodo);
+    const diarias = g.diarias_lista.filter((x) => !isAno || String(x.ano) === state.periodo);
+
+    const totDuo = repasses.reduce((a, x) => a + x.valor_realizado, 0);
+    const totContVal = contratos.reduce((a, x) => a + x.valor, 0);
+    const totDiarVal = diarias.reduce((a, x) => a + x.valor, 0);
+    const maxDuo = Math.max(1, ...repasses.map((x) => x.valor_realizado));
+
+    // Ranking dinâmico de diárias para o período selecionado
+    const pMap = new Map();
+    const dMap = new Map();
+    for (const d of diarias) {
+      if (!pMap.has(d.nome)) pMap.set(d.nome, { nome: d.nome, cargo: d.cargo, viagens: 0, valor: 0 });
+      const p = pMap.get(d.nome);
+      p.viagens++;
+      p.valor += d.valor;
+
+      if (!dMap.has(d.destino)) dMap.set(d.destino, { destino: d.destino, viagens: 0, valor: 0 });
+      const dst = dMap.get(d.destino);
+      dst.viagens++;
+      dst.valor += d.valor;
+    }
+    const rankPessoas = [...pMap.values()].sort((a, b) => b.valor - a.valor).slice(0, 6);
+    const rankDestinos = [...dMap.values()].sort((a, b) => b.valor - a.valor).slice(0, 6);
+    const maxP = Math.max(1, rankPessoas[0]?.valor || 1);
+    const maxD = Math.max(1, rankDestinos[0]?.valor || 1);
+
+    // Filtro da lista de Contratos / Licitações / Diárias
+    const qNorm = normBusca(state.gestaoBusca);
+    let listaItens = [];
+    if (state.gestaoListaModo === 'contratos') {
+      listaItens = qNorm
+        ? contratos.filter((c) => normBusca(`${c.numero} ${c.tipo} ${c.objeto} ${c.fiscal || ''}`).includes(qNorm))
+        : contratos;
+    } else if (state.gestaoListaModo === 'licitacoes') {
+      listaItens = qNorm
+        ? licitacoes.filter((l) => normBusca(`${l.numero} ${l.modalidade} ${l.objeto} ${l.situacao || ''}`).includes(qNorm))
+        : licitacoes;
+    } else {
+      listaItens = qNorm
+        ? diarias.filter((d) => normBusca(`${d.nome} ${d.cargo} ${d.destino} ${d.motivo} ${d.portaria}`).includes(qNorm))
+        : diarias;
+    }
+    const visiveis = listaItens.slice(0, state.gestaoLimit);
+
+    return `
+      <div class="vstm-gkpis">
+        <div class="vstm-gkpi" style="border-top-color:#2563eb;">
+          <div class="vstm-gkpi-head">
+            <span>Repasse mensal (Duodécimo) ${helpIcon('duodecimo')}</span>
+          </div>
+          <div class="vstm-gkpi-val" title="${esc(formatBRL(totDuo))}">${esc(formatBRLCurto(totDuo))}</div>
+          <div class="vstm-gkpi-sub">
+            ${repasses.length} meses • <a href="${esc(g.fontes.repasses)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
+          </div>
+        </div>
+
+        <div class="vstm-gkpi" style="border-top-color:#0f2942;">
+          <div class="vstm-gkpi-head">
+            <span>Contratos e Aditivos ${helpIcon('contratos')}</span>
+          </div>
+          <div class="vstm-gkpi-val" title="${esc(formatBRL(totContVal))}">${contratos.length} <small style="font-size:0.78rem;font-weight:600;color:var(--vstm-muted);">(${esc(formatBRLCurto(totContVal))})</small></div>
+          <div class="vstm-gkpi-sub">
+            Registros oficiais • <a href="${esc(g.fontes.contratos)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
+          </div>
+        </div>
+
+        <div class="vstm-gkpi" style="border-top-color:#d97706;">
+          <div class="vstm-gkpi-head">
+            <span>Licitações e Dispensas ${helpIcon('licitacoes')}</span>
+          </div>
+          <div class="vstm-gkpi-val">${licitacoes.length}</div>
+          <div class="vstm-gkpi-sub">
+            Processos publicados • <a href="${esc(g.fontes.licitacoes)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
+          </div>
+        </div>
+
+        <div class="vstm-gkpi" style="border-top-color:#0d7a5f;">
+          <div class="vstm-gkpi-head">
+            <span>Diárias de Viagem ${helpIcon('diarias')}</span>
+          </div>
+          <div class="vstm-gkpi-val" title="${esc(formatBRL(totDiarVal))}">${esc(formatBRLCurto(totDiarVal))}</div>
+          <div class="vstm-gkpi-sub">
+            ${diarias.length} viagens • <a href="${esc(g.fontes.diarias)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="vstm-grid2" style="margin-bottom:16px;">
+        <div class="vstm-panel" style="margin-bottom:0;">
+          <h3 class="vstm-panel-title">Repasses do Duodécimo (mês a mês) ${helpIcon('duodecimo')}</h3>
+          <p class="vstm-panel-sub">Valores reais repassados pela Prefeitura à Câmara (${state.periodo === 'todos' ? g.periodo : state.periodo}). Total exato: <strong>${esc(formatBRL(totDuo))}</strong>.</p>
+          <div class="vstm-mchart" style="height:165px;">
+            ${repasses.map((r) => {
+              const hPct = Math.max(6, Math.round((r.valor_realizado / maxDuo) * 100));
+              const mi = (r.valor_realizado / 1_000_000).toFixed(1).replace('.', ',');
+              const cor = r.ano === 2025 ? '#2563eb' : '#0d7a5f';
+              return `
+                <div class="vstm-mbar-col" title="${esc(r.label)}: ${esc(formatBRL(r.valor_realizado))} (Previsto: ${esc(formatBRL(r.valor_previsto))})">
+                  <span class="vstm-mbar-val">${mi}M</span>
+                  <div class="vstm-mbar" style="height:${hPct}%;background:${cor};"></div>
+                  <span class="vstm-mbar-lbl">${esc(r.label)}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="vstm-panel" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 class="vstm-panel-title" style="margin:0;">Diárias de Viagem ${helpIcon('diarias')}</h3>
+            <div class="vstm-subtabs" style="margin:0;">
+              <button type="button" class="vstm-subtab ${state.gestaoDiariasModo === 'pessoas' ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" data-gdmodo="pessoas">Quem recebeu</button>
+              <button type="button" class="vstm-subtab ${state.gestaoDiariasModo === 'destinos' ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" data-gdmodo="destinos">Por destino</button>
+            </div>
+          </div>
+          <p class="vstm-panel-sub">Total no período: <strong>${esc(formatBRL(totDiarVal))}</strong> em ${diarias.length} viagens oficiais.</p>
+          ${state.gestaoDiariasModo === 'pessoas'
+            ? rankPessoas.map((p) => `
+                <div class="vstm-rank-row" style="margin-bottom:8px;">
+                  <div class="vstm-rank-top">
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${esc(p.nome)}</strong> <small style="color:var(--vstm-muted);">(${p.viagens}×)</small></span>
+                    <strong style="flex-shrink:0;">${esc(formatBRL(p.valor))}</strong>
+                  </div>
+                  <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((p.valor / maxP) * 100).toFixed(1)}%;background:#0d7a5f;"></div></div>
+                </div>
+              `).join('')
+            : rankDestinos.map((d) => `
+                <div class="vstm-rank-row" style="margin-bottom:8px;">
+                  <div class="vstm-rank-top">
+                    <span><strong>${esc(d.destino)}</strong> <small style="color:var(--vstm-muted);">(${d.viagens} viagens)</small></span>
+                    <strong>${esc(formatBRL(d.valor))}</strong>
+                  </div>
+                  <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((d.valor / maxD) * 100).toFixed(1)}%;background:#2563eb;"></div></div>
+                </div>
+              `).join('')
+          }
+        </div>
+      </div>
+
+      <div class="vstm-grid2">
+        <div class="vstm-panel" style="margin-bottom:0;">
+          <div class="vstm-subtabs" style="margin-bottom:10px;">
+            <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'contratos' ? 'active' : ''}" data-glmodo="contratos">Contratos (${contratos.length})</button>
+            <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'licitacoes' ? 'active' : ''}" data-glmodo="licitacoes">Licitações (${licitacoes.length})</button>
+            <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'diarias' ? 'active' : ''}" data-glmodo="diarias">Diárias (${diarias.length})</button>
+          </div>
+          <div class="vstm-controls" style="margin-bottom:10px;">
+            <input id="vstm-g-busca" class="vstm-input" type="search" placeholder="Filtrar por assunto, número, nome ou destino..." value="${esc(state.gestaoBusca)}" />
+          </div>
+          <p style="font-size:0.8rem;color:var(--vstm-muted);margin:0 0 10px;">
+            Mostrando ${visiveis.length} de <strong>${listaItens.length}</strong> registros oficiais do Portal CR2.
+          </p>
+
+          ${visiveis.length === 0 ? `<p style="color:var(--vstm-muted);">Nenhum registro encontrado para esse filtro.</p>` : visiveis.map((item) => {
+            if (state.gestaoListaModo === 'contratos') {
+              return `
+                <div class="vstm-prop-item">
+                  <div class="vstm-prop-top">
+                    <span><span class="vstm-pill" style="margin-right:6px;">${esc(item.tipo)}</span><strong>Nº ${esc(item.numero)}</strong></span>
+                    <strong style="color:var(--vstm-navy);">${esc(formatBRL(item.valor))}</strong>
+                  </div>
+                  <p class="vstm-prop-ementa">${esc(item.objeto || 'Sem objeto detalhado.')}</p>
+                  <div class="vstm-prop-links">
+                    <span style="font-weight:400;color:var(--vstm-muted);">Vigência: ${formatDateBr(item.inicio)} a ${formatDateBr(item.fim)}</span>
+                    ${item.pdf_url ? `<a href="${esc(item.pdf_url)}" target="_blank" rel="noopener">Abrir PDF oficial ↗</a>` : ''}
+                    <a href="${esc(g.fontes.contratos)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
+                  </div>
+                </div>
+              `;
+            }
+            if (state.gestaoListaModo === 'licitacoes') {
+              return `
+                <div class="vstm-prop-item">
+                  <div class="vstm-prop-top">
+                    <span><span class="vstm-pill vstm-pill-amber" style="margin-right:6px;">${esc(item.modalidade)}</span><strong>Nº ${esc(item.numero)}</strong></span>
+                    <strong style="color:var(--vstm-navy);">${item.valor_estimado > 0 ? esc(formatBRL(item.valor_estimado)) : 'Sem valor'}</strong>
+                  </div>
+                  <p class="vstm-prop-ementa">${esc(item.objeto || 'Sem objeto detalhado.')}</p>
+                  <div class="vstm-prop-links">
+                    <span style="font-weight:400;color:var(--vstm-muted);">${formatDateBr(item.data)} ${item.situacao ? `• ${esc(item.situacao)}` : ''}</span>
+                    <a href="${esc(g.fontes.licitacoes)}" target="_blank" rel="noopener">Ver no Portal CR2 ↗</a>
+                  </div>
+                </div>
+              `;
+            }
+            return `
+              <div class="vstm-prop-item">
+                <div class="vstm-prop-top">
+                  <span><strong>${esc(item.nome)}</strong> <small style="color:var(--vstm-muted);">(${esc(item.cargo)})</small></span>
+                  <strong style="color:var(--vstm-green);">${esc(formatBRL(item.valor))}</strong>
+                </div>
+                <p class="vstm-prop-ementa"><strong>${esc(item.destino)}</strong> (${formatDateBr(item.inicio)} a ${formatDateBr(item.fim)}) — ${esc(item.motivo)}</p>
+                <div class="vstm-prop-links">
+                  <span style="font-weight:400;color:var(--vstm-muted);">Portaria ${esc(item.portaria)}</span>
+                  <a href="${esc(g.fontes.diarias)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          ${listaItens.length > visiveis.length ? `<button type="button" id="vstm-g-more" class="vstm-btn vstm-btn-outline">Carregar mais registros</button>` : ''}
+        </div>
+
+        <div class="vstm-panel" style="margin-bottom:0;">
+          <h3 class="vstm-panel-title">Mesa Diretora e Estrutura</h3>
+          <p class="vstm-panel-sub">${esc(g.mesa_diretora.descricao)} • <a href="${esc(g.fontes.mesa_sapl)}" target="_blank" rel="noopener">SAPL ↗</a></p>
+
+          ${g.mesa_diretora.membros.map((m) => `
+            <div class="vstm-mesa-row">
+              <strong>${esc(m.nome)}</strong>
+              <span class="vstm-pill">${esc(m.cargo)}</span>
+            </div>
+          `).join('')}
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center;">
+            <div class="vstm-mini-stat"><strong>${g.resumo.comissoes_total}</strong><span>Comissões</span></div>
+            <div class="vstm-mini-stat"><strong>${g.resumo.reunioes_comissoes_total}</strong><span>Reuniões</span></div>
+            <div class="vstm-mini-stat"><strong>${g.resumo.audiencias_publicas_total}</strong><span>Audiências</span></div>
+          </div>
+
+          <div class="vstm-zero-strip">
+            <strong style="display:block;color:var(--vstm-navy);margin-bottom:4px;">Declarações oficiais de gasto R$ 0 (2025–2026):</strong>
+            ${g.declaracoes_zero_gasto.map((z) => `<a href="${esc(z.url)}" target="_blank" rel="noopener" style="display:inline-block;margin-right:10px;margin-top:3px;">${esc(z.item)} ↗</a>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderVotacoesTab() {
     return `
       <div class="vstm-notice">
@@ -2397,14 +2838,17 @@
   function render() {
     root.innerHTML = `
       ${renderHero()}
+      ${renderHelpBanner()}
       <div class="vstm-tabs">
         <button class="vstm-tab ${state.tab === 'vereadores' ? 'active' : ''}" data-tab="vereadores">Vereadores (${state.resumo.vereadores.length})</button>
+        <button class="vstm-tab ${state.tab === 'gestao' ? 'active' : ''}" data-tab="gestao">Gestão da Câmara</button>
         <button class="vstm-tab ${state.tab === 'bairros' ? 'active' : ''}" data-tab="bairros">Buscar Bairro ou Rua</button>
         <button class="vstm-tab ${state.tab === 'insights' ? 'active' : ''}" data-tab="insights">Insights e Comparador</button>
         <button class="vstm-tab ${state.tab === 'votacoes' ? 'active' : ''}" data-tab="votacoes">Votações Nominais (${state.votacoes.length})</button>
         <button class="vstm-tab ${state.tab === 'sobre' ? 'active' : ''}" data-tab="sobre">Fonte e Metodologia</button>
       </div>
       ${state.tab === 'vereadores' ? renderVereadoresTab() : ''}
+      ${state.tab === 'gestao' ? renderGestaoTab() : ''}
       ${state.tab === 'bairros' ? renderBairrosTab() : ''}
       ${state.tab === 'insights' ? renderInsightsTab() : ''}
       ${state.tab === 'votacoes' ? renderVotacoesTab() : ''}
@@ -2488,11 +2932,50 @@
       });
     }
 
+    // Botões ? de explicação em linguagem simples
+    root.querySelectorAll('[data-help]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const k = btn.getAttribute('data-help');
+        state.ajudaAtiva = state.ajudaAtiva === k ? null : k;
+        render();
+      });
+    });
+    const helpClose = root.querySelector('#vstm-help-close');
+    if (helpClose) {
+      helpClose.addEventListener('click', () => { state.ajudaAtiva = null; render(); });
+    }
+
+    // Eventos da aba Gestão da Câmara
+    root.querySelectorAll('[data-gdmodo]').forEach((btn) => {
+      btn.addEventListener('click', () => { state.gestaoDiariasModo = btn.getAttribute('data-gdmodo'); render(); });
+    });
+    root.querySelectorAll('[data-glmodo]').forEach((btn) => {
+      btn.addEventListener('click', () => { state.gestaoListaModo = btn.getAttribute('data-glmodo'); state.gestaoLimit = 12; render(); });
+    });
+    const gBusca = root.querySelector('#vstm-g-busca');
+    if (gBusca) {
+      gBusca.addEventListener('input', (e) => {
+        const pos = e.target.selectionStart;
+        state.gestaoBusca = e.target.value;
+        state.gestaoLimit = 12;
+        render();
+        const next = root.querySelector('#vstm-g-busca');
+        if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+      });
+    }
+    const gMore = root.querySelector('#vstm-g-more');
+    if (gMore) {
+      gMore.addEventListener('click', () => { state.gestaoLimit += 20; render(); });
+    }
+
     root.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.tab = btn.getAttribute('data-tab');
         if (state.tab === 'bairros') {
           ensureBairrosLoaded();
+        } else if (state.tab === 'gestao') {
+          ensureGestaoLoaded();
         }
         render();
       });

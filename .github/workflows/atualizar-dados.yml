@@ -21,8 +21,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Coletar dados oficiais da API do SAPL
-        run: node scripts/atualizar_dados.mjs
+      - name: Coletar dados oficiais da API do SAPL e Gestão (Portal CR2)
+        run: |
+          node scripts/atualizar_dados.mjs
+          node scripts/atualizar_gestao.mjs
 
       - name: Publicar arquivos JSON atualizados
         run: |
