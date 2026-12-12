@@ -135,6 +135,22 @@
           "homenagens": 44,
           "propostas_lei": 32,
           "outros": 5
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 172,
+            "perguntas_cobrancas": 11,
+            "homenagens": 28,
+            "propostas_lei": 17,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 187,
+            "perguntas_cobrancas": 4,
+            "homenagens": 16,
+            "propostas_lei": 15,
+            "outros": 5
+          }
         }
       },
       "votacoes_nominais": {
@@ -227,6 +243,22 @@
           "homenagens": 67,
           "propostas_lei": 33,
           "outros": 3
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 163,
+            "perguntas_cobrancas": 11,
+            "homenagens": 44,
+            "propostas_lei": 17,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 230,
+            "perguntas_cobrancas": 5,
+            "homenagens": 23,
+            "propostas_lei": 16,
+            "outros": 3
+          }
         }
       },
       "votacoes_nominais": {
@@ -314,6 +346,22 @@
           "homenagens": 26,
           "propostas_lei": 6,
           "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 239,
+            "perguntas_cobrancas": 4,
+            "homenagens": 17,
+            "propostas_lei": 4,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 41,
+            "perguntas_cobrancas": 0,
+            "homenagens": 9,
+            "propostas_lei": 2,
+            "outros": 0
+          }
         }
       },
       "votacoes_nominais": {
@@ -421,6 +469,22 @@
           "homenagens": 46,
           "propostas_lei": 29,
           "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 157,
+            "perguntas_cobrancas": 27,
+            "homenagens": 28,
+            "propostas_lei": 17,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 123,
+            "perguntas_cobrancas": 21,
+            "homenagens": 18,
+            "propostas_lei": 12,
+            "outros": 1
+          }
         }
       },
       "votacoes_nominais": {
@@ -513,6 +577,22 @@
           "homenagens": 32,
           "propostas_lei": 8,
           "outros": 2
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 109,
+            "perguntas_cobrancas": 8,
+            "homenagens": 22,
+            "propostas_lei": 2,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 74,
+            "perguntas_cobrancas": 0,
+            "homenagens": 10,
+            "propostas_lei": 6,
+            "outros": 2
+          }
         }
       },
       "votacoes_nominais": {
@@ -620,6 +700,22 @@
           "homenagens": 33,
           "propostas_lei": 61,
           "outros": 2
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 92,
+            "perguntas_cobrancas": 22,
+            "homenagens": 20,
+            "propostas_lei": 33,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 74,
+            "perguntas_cobrancas": 4,
+            "homenagens": 13,
+            "propostas_lei": 28,
+            "outros": 2
+          }
         }
       },
       "votacoes_nominais": {
@@ -712,6 +808,22 @@
           "homenagens": 20,
           "propostas_lei": 29,
           "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 73,
+            "perguntas_cobrancas": 27,
+            "homenagens": 17,
+            "propostas_lei": 20,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 49,
+            "perguntas_cobrancas": 17,
+            "homenagens": 3,
+            "propostas_lei": 9,
+            "outros": 0
+          }
         }
       },
       "votacoes_nominais": {
@@ -804,6 +916,22 @@
           "homenagens": 16,
           "propostas_lei": 15,
           "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 346,
+            "perguntas_cobrancas": 20,
+            "homenagens": 8,
+            "propostas_lei": 10,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 107,
+            "perguntas_cobrancas": 14,
+            "homenagens": 8,
+            "propostas_lei": 5,
+            "outros": 1
+          }
         }
       },
       "votacoes_nominais": {
@@ -901,6 +1029,22 @@
           "homenagens": 14,
           "propostas_lei": 34,
           "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 165,
+            "perguntas_cobrancas": 19,
+            "homenagens": 7,
+            "propostas_lei": 16,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 127,
+            "perguntas_cobrancas": 28,
+            "homenagens": 7,
+            "propostas_lei": 18,
+            "outros": 1
+          }
         }
       },
       "votacoes_nominais": {
@@ -998,6 +1142,22 @@
           "homenagens": 40,
           "propostas_lei": 18,
           "outros": 3
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 175,
+            "perguntas_cobrancas": 7,
+            "homenagens": 31,
+            "propostas_lei": 9,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 148,
+            "perguntas_cobrancas": 8,
+            "homenagens": 9,
+            "propostas_lei": 9,
+            "outros": 3
+          }
         }
       },
       "votacoes_nominais": {
@@ -1095,6 +1255,22 @@
           "homenagens": 20,
           "propostas_lei": 8,
           "outros": 2
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 504,
+            "perguntas_cobrancas": 16,
+            "homenagens": 14,
+            "propostas_lei": 3,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 572,
+            "perguntas_cobrancas": 7,
+            "homenagens": 6,
+            "propostas_lei": 5,
+            "outros": 2
+          }
         }
       },
       "votacoes_nominais": {
@@ -1192,6 +1368,22 @@
           "homenagens": 44,
           "propostas_lei": 23,
           "outros": 4
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 138,
+            "perguntas_cobrancas": 19,
+            "homenagens": 22,
+            "propostas_lei": 11,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 55,
+            "perguntas_cobrancas": 7,
+            "homenagens": 22,
+            "propostas_lei": 12,
+            "outros": 4
+          }
         }
       },
       "votacoes_nominais": {
@@ -1279,6 +1471,22 @@
           "homenagens": 10,
           "propostas_lei": 8,
           "outros": 2
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 69,
+            "perguntas_cobrancas": 0,
+            "homenagens": 7,
+            "propostas_lei": 4,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 67,
+            "perguntas_cobrancas": 0,
+            "homenagens": 3,
+            "propostas_lei": 4,
+            "outros": 2
+          }
         }
       },
       "votacoes_nominais": {
@@ -1361,6 +1569,22 @@
           "homenagens": 15,
           "propostas_lei": 12,
           "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 362,
+            "perguntas_cobrancas": 0,
+            "homenagens": 10,
+            "propostas_lei": 5,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 493,
+            "perguntas_cobrancas": 1,
+            "homenagens": 5,
+            "propostas_lei": 7,
+            "outros": 0
+          }
         }
       },
       "votacoes_nominais": {
@@ -1448,6 +1672,22 @@
           "homenagens": 16,
           "propostas_lei": 2,
           "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 34,
+            "perguntas_cobrancas": 0,
+            "homenagens": 13,
+            "propostas_lei": 2,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 11,
+            "perguntas_cobrancas": 0,
+            "homenagens": 3,
+            "propostas_lei": 0,
+            "outros": 0
+          }
         }
       },
       "votacoes_nominais": {
@@ -1540,6 +1780,22 @@
           "homenagens": 28,
           "propostas_lei": 6,
           "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 224,
+            "perguntas_cobrancas": 7,
+            "homenagens": 15,
+            "propostas_lei": 2,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 176,
+            "perguntas_cobrancas": 3,
+            "homenagens": 13,
+            "propostas_lei": 4,
+            "outros": 1
+          }
         }
       },
       "votacoes_nominais": {
@@ -1632,6 +1888,22 @@
           "homenagens": 20,
           "propostas_lei": 2,
           "outros": 3
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 219,
+            "perguntas_cobrancas": 1,
+            "homenagens": 14,
+            "propostas_lei": 2,
+            "outros": 1
+          },
+          "2026": {
+            "melhorias_bairros": 190,
+            "perguntas_cobrancas": 0,
+            "homenagens": 6,
+            "propostas_lei": 0,
+            "outros": 2
+          }
         }
       },
       "votacoes_nominais": {
@@ -1719,6 +1991,22 @@
           "homenagens": 9,
           "propostas_lei": 12,
           "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 71,
+            "perguntas_cobrancas": 8,
+            "homenagens": 7,
+            "propostas_lei": 9,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 79,
+            "perguntas_cobrancas": 10,
+            "homenagens": 2,
+            "propostas_lei": 3,
+            "outros": 0
+          }
         }
       },
       "votacoes_nominais": {
@@ -1806,6 +2094,22 @@
           "homenagens": 31,
           "propostas_lei": 12,
           "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 135,
+            "perguntas_cobrancas": 0,
+            "homenagens": 16,
+            "propostas_lei": 8,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 72,
+            "perguntas_cobrancas": 0,
+            "homenagens": 15,
+            "propostas_lei": 4,
+            "outros": 0
+          }
         }
       },
       "votacoes_nominais": {
@@ -1898,6 +2202,22 @@
           "homenagens": 6,
           "propostas_lei": 6,
           "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 67,
+            "perguntas_cobrancas": 20,
+            "homenagens": 6,
+            "propostas_lei": 5,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 40,
+            "perguntas_cobrancas": 32,
+            "homenagens": 0,
+            "propostas_lei": 1,
+            "outros": 1
+          }
         }
       },
       "votacoes_nominais": {
@@ -1980,6 +2300,22 @@
           "homenagens": 12,
           "propostas_lei": 6,
           "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 188,
+            "perguntas_cobrancas": 0,
+            "homenagens": 12,
+            "propostas_lei": 6,
+            "outros": 0
+          }
         }
       },
       "votacoes_nominais": {
@@ -2067,6 +2403,22 @@
           "homenagens": 21,
           "propostas_lei": 3,
           "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 461,
+            "perguntas_cobrancas": 3,
+            "homenagens": 15,
+            "propostas_lei": 2,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 153,
+            "perguntas_cobrancas": 0,
+            "homenagens": 6,
+            "propostas_lei": 1,
+            "outros": 0
+          }
         }
       },
       "votacoes_nominais": {
@@ -2164,6 +2516,22 @@
           "homenagens": 28,
           "propostas_lei": 8,
           "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 237,
+            "perguntas_cobrancas": 11,
+            "homenagens": 16,
+            "propostas_lei": 5,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 114,
+            "perguntas_cobrancas": 6,
+            "homenagens": 12,
+            "propostas_lei": 3,
+            "outros": 1
+          }
         }
       },
       "votacoes_nominais": {
@@ -2246,6 +2614,22 @@
           "homenagens": 26,
           "propostas_lei": 5,
           "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 132,
+            "perguntas_cobrancas": 0,
+            "homenagens": 23,
+            "propostas_lei": 4,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 15,
+            "perguntas_cobrancas": 0,
+            "homenagens": 3,
+            "propostas_lei": 1,
+            "outros": 0
+          }
         }
       },
       "votacoes_nominais": {
@@ -2354,5 +2738,222 @@
         "ultima_data": "2026-05-12"
       }
     ]
+  },
+  "evolucao_mensal": [
+    {
+      "ym": "2025-02",
+      "label": "Fev/25",
+      "ano": 2025,
+      "total": 314,
+      "bairros": 213,
+      "leis": 17,
+      "homenagens": 58,
+      "cobrancas": 26
+    },
+    {
+      "ym": "2025-03",
+      "label": "Mar/25",
+      "ano": 2025,
+      "total": 902,
+      "bairros": 795,
+      "leis": 17,
+      "homenagens": 60,
+      "cobrancas": 30
+    },
+    {
+      "ym": "2025-04",
+      "label": "Abr/25",
+      "ano": 2025,
+      "total": 548,
+      "bairros": 459,
+      "leis": 17,
+      "homenagens": 46,
+      "cobrancas": 26
+    },
+    {
+      "ym": "2025-05",
+      "label": "Mai/25",
+      "ano": 2025,
+      "total": 697,
+      "bairros": 624,
+      "leis": 13,
+      "homenagens": 33,
+      "cobrancas": 27
+    },
+    {
+      "ym": "2025-06",
+      "label": "Jun/25",
+      "ano": 2025,
+      "total": 480,
+      "bairros": 436,
+      "leis": 14,
+      "homenagens": 14,
+      "cobrancas": 16
+    },
+    {
+      "ym": "2025-07",
+      "label": "Jul/25",
+      "ano": 2025,
+      "total": 228,
+      "bairros": 227,
+      "leis": 0,
+      "homenagens": 0,
+      "cobrancas": 0
+    },
+    {
+      "ym": "2025-08",
+      "label": "Ago/25",
+      "ano": 2025,
+      "total": 410,
+      "bairros": 320,
+      "leis": 31,
+      "homenagens": 37,
+      "cobrancas": 22
+    },
+    {
+      "ym": "2025-09",
+      "label": "Set/25",
+      "ano": 2025,
+      "total": 474,
+      "bairros": 375,
+      "leis": 23,
+      "homenagens": 32,
+      "cobrancas": 44
+    },
+    {
+      "ym": "2025-10",
+      "label": "Out/25",
+      "ano": 2025,
+      "total": 507,
+      "bairros": 428,
+      "leis": 21,
+      "homenagens": 24,
+      "cobrancas": 34
+    },
+    {
+      "ym": "2025-11",
+      "label": "Nov/25",
+      "ano": 2025,
+      "total": 363,
+      "bairros": 236,
+      "leis": 45,
+      "homenagens": 71,
+      "cobrancas": 11
+    },
+    {
+      "ym": "2025-12",
+      "label": "Dez/25",
+      "ano": 2025,
+      "total": 262,
+      "bairros": 226,
+      "leis": 9,
+      "homenagens": 23,
+      "cobrancas": 4
+    },
+    {
+      "ym": "2026-02",
+      "label": "Fev/26",
+      "ano": 2026,
+      "total": 324,
+      "bairros": 252,
+      "leis": 21,
+      "homenagens": 21,
+      "cobrancas": 30
+    },
+    {
+      "ym": "2026-03",
+      "label": "Mar/26",
+      "ano": 2026,
+      "total": 515,
+      "bairros": 436,
+      "leis": 28,
+      "homenagens": 25,
+      "cobrancas": 24
+    },
+    {
+      "ym": "2026-04",
+      "label": "Abr/26",
+      "ano": 2026,
+      "total": 348,
+      "bairros": 298,
+      "leis": 13,
+      "homenagens": 23,
+      "cobrancas": 12
+    },
+    {
+      "ym": "2026-05",
+      "label": "Mai/26",
+      "ano": 2026,
+      "total": 670,
+      "bairros": 599,
+      "leis": 22,
+      "homenagens": 20,
+      "cobrancas": 25
+    },
+    {
+      "ym": "2026-06",
+      "label": "Jun/26",
+      "ano": 2026,
+      "total": 517,
+      "bairros": 465,
+      "leis": 14,
+      "homenagens": 19,
+      "cobrancas": 12
+    },
+    {
+      "ym": "2026-08",
+      "label": "Ago/26",
+      "ano": 2026,
+      "total": 476,
+      "bairros": 409,
+      "leis": 19,
+      "homenagens": 28,
+      "cobrancas": 17
+    },
+    {
+      "ym": "2026-09",
+      "label": "Set/26",
+      "ano": 2026,
+      "total": 199,
+      "bairros": 170,
+      "leis": 4,
+      "homenagens": 8,
+      "cobrancas": 11
+    },
+    {
+      "ym": "2026-10",
+      "label": "Out/26",
+      "ano": 2026,
+      "total": 342,
+      "bairros": 295,
+      "leis": 7,
+      "homenagens": 18,
+      "cobrancas": 18
+    },
+    {
+      "ym": "2026-11",
+      "label": "Nov/26",
+      "ano": 2026,
+      "total": 215,
+      "bairros": 114,
+      "leis": 35,
+      "homenagens": 48,
+      "cobrancas": 15
+    },
+    {
+      "ym": "2026-12",
+      "label": "Dez/26",
+      "ano": 2026,
+      "total": 372,
+      "bairros": 347,
+      "leis": 8,
+      "homenagens": 14,
+      "cobrancas": 3
+    }
+  ],
+  "projetos_lei_resumo": {
+    "total_unicos": 378,
+    "em_tramitacao": 297,
+    "encerrados_ou_resultado": 81
   }
 }

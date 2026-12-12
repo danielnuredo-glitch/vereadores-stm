@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -922,6 +922,125 @@
     color: #e2e8f0;
   }
 
+  /* Controles do topo: seletor de período + Exportar CSV */
+  :is(#vstm-app, #vstm-modal-root) .vstm-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-period-group {
+    display: inline-flex;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-period-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.86);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-period-btn.active {
+    background: #fff;
+    color: var(--vstm-navy);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-csv-btn {
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-csv-btn:hover {
+    background: rgba(255,255,255,0.22);
+  }
+
+  /* Gráfico de evolução mensal + Comparador + Bancadas + PLs */
+  :is(#vstm-app, #vstm-modal-root) .vstm-mchart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 170px;
+    padding: 16px 6px 4px;
+    border-bottom: 1px solid var(--vstm-border);
+    overflow-x: auto;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mbar-col {
+    flex: 1 0 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 4px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mbar-val {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--vstm-muted);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mbar {
+    width: 100%;
+    max-width: 28px;
+    border-radius: 5px 5px 0 0;
+    min-height: 4px;
+    transition: opacity 0.15s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mbar:hover { opacity: 0.85; }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mbar-lbl {
+    font-size: 0.66rem;
+    color: var(--vstm-muted);
+    white-space: nowrap;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-comp-selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-comp-box {
+    background: var(--vstm-bg);
+    border: 1px solid var(--vstm-border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-comp-metric {
+    margin-top: 10px;
+    font-size: 0.8rem;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-comp-metric-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-grid2 {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 14px;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-comp-box {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
   /* Footer */
   :is(#vstm-app, #vstm-modal-root) .vstm-footer {
     margin-top: 22px;
@@ -942,7 +1061,9 @@
     :is(#vstm-app, #vstm-modal-root) .vstm-city-groups {
       grid-template-columns: repeat(2, 1fr);
     }
-    :is(#vstm-app, #vstm-modal-root) .vstm-strip3 {
+    :is(#vstm-app, #vstm-modal-root) .vstm-strip3,
+    :is(#vstm-app, #vstm-modal-root) .vstm-comp-grid,
+    :is(#vstm-app, #vstm-modal-root) .vstm-grid2 {
       grid-template-columns: 1fr;
     }
     :is(#vstm-app, #vstm-modal-root) .vstm-hero {
@@ -1019,11 +1140,20 @@
     votacoes: [],
     pedidosBairros: null,
     pedidosRepetidos: null,
+    projetosLeiLista: null,
     loadingBairros: false,
+    loadingPLs: false,
+    periodo: 'todos',
     tab: 'vereadores',
     busca: '',
     partido: '',
     ordem: 'nome',
+    compId1: null,
+    compId2: null,
+    modalPLsAberto: false,
+    plBusca: '',
+    plStatus: '',
+    plLimit: 30,
     bairroSubTab: 'buscar',
     bairroQuery: '',
     bairroServico: '',
@@ -1041,6 +1171,99 @@
     modalPropLimit: 30,
     cacheDetalhes: new Map()
   };
+
+  function getPresencaPeriodo(v) {
+    if (state.periodo !== 'todos' && v.presenca.por_ano && v.presenca.por_ano[state.periodo]) {
+      const st = v.presenca.por_ano[state.periodo];
+      const ef = Math.max(st.presencas_sessao, st.presencas_ordem_dia);
+      const pct = st.sessoes_elegiveis > 0 ? Number(((ef / st.sessoes_elegiveis) * 100).toFixed(1)) : 0;
+      return {
+        sessoes_elegiveis: st.sessoes_elegiveis,
+        presencas_efetivas: ef,
+        faltas_justificadas: st.faltas_justificadas,
+        faltas_nao_justificadas: st.faltas_nao_justificadas,
+        taxa_presenca_pct: pct
+      };
+    }
+    const p = v.presenca;
+    return {
+      sessoes_elegiveis: p.sessoes_elegiveis,
+      presencas_efetivas: Math.max(p.presencas_sessao, p.presencas_ordem_dia),
+      faltas_justificadas: p.faltas_justificadas,
+      faltas_nao_justificadas: p.faltas_nao_justificadas,
+      taxa_presenca_pct: p.taxa_presenca_pct
+    };
+  }
+
+  function getPropsPeriodo(v) {
+    if (state.periodo !== 'todos' && v.proposicoes.por_ano_grupo && v.proposicoes.por_ano_grupo[state.periodo]) {
+      const pg = v.proposicoes.por_ano_grupo[state.periodo];
+      const total = v.proposicoes.por_ano?.[state.periodo] || 0;
+      return { total, por_grupo: pg };
+    }
+    return { total: v.proposicoes.total, por_grupo: v.proposicoes.por_grupo || {} };
+  }
+
+  function copiarTexto(texto, btnEl) {
+    const done = () => {
+      if (!btnEl) return;
+      const orig = btnEl.textContent;
+      btnEl.textContent = '✓ Link copiado!';
+      setTimeout(() => { btnEl.textContent = orig; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(done).catch(done);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = texto;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  function exportarCsvGeral() {
+    if (!state.resumo) return;
+    const linhas = [
+      ['Vereador', 'Partido', 'Status', 'Periodo', 'Sessoes', 'Presencas', 'Presenca_%', 'Faltas_Justificadas', 'Faltas_Sem_Justificativa', 'Propostas_Total', 'Melhorias_Bairros', 'Perguntas_Cobrancas', 'Homenagens', 'Propostas_Lei', 'Outros', 'Votos_Nominais_Total', 'Link_SAPL']
+    ];
+    for (const v of state.resumo.vereadores) {
+      const pr = getPresencaPeriodo(v);
+      const pp = getPropsPeriodo(v);
+      const pg = pp.por_grupo || {};
+      linhas.push([
+        v.nome_parlamentar,
+        v.partido_sigla,
+        v.ativo ? 'Em exercicio' : 'Afastado/Inativo',
+        state.periodo === 'todos' ? 'Mandato (2025-2026)' : state.periodo,
+        pr.sessoes_elegiveis,
+        pr.presencas_efetivas,
+        pr.taxa_presenca_pct,
+        pr.faltas_justificadas,
+        pr.faltas_nao_justificadas,
+        pp.total,
+        pg.melhorias_bairros || 0,
+        pg.perguntas_cobrancas || 0,
+        pg.homenagens || 0,
+        pg.propostas_lei || 0,
+        pg.outros || 0,
+        v.votacoes_nominais.total,
+        v.sapl_url
+      ]);
+    }
+    const csv = '\uFEFF' + linhas.map((row) => row.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `vereadores-santarem-${state.periodo}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
 
   function normBusca(str) {
     return String(str || '')
@@ -1090,6 +1313,29 @@
       if (!resumoRes.ok) throw new Error(`Falha ao carregar resumo.json (HTTP ${resumoRes.status})`);
       state.resumo = await resumoRes.json();
       state.votacoes = votacoesRes.ok ? await votacoesRes.json() : [];
+
+      // Inicializa comparador com os 2 vereadores com mais propostas
+      const sorted = [...state.resumo.vereadores].sort((a, b) => b.proposicoes.total - a.proposicoes.total);
+      state.compId1 = sorted[0]?.id || null;
+      state.compId2 = sorted[1]?.id || null;
+
+      // Suporte a link direto (deep link): #vereador=ID, #comparar=ID1,ID2, #bairro=NOME
+      const hash = decodeURIComponent(window.location.hash || '');
+      if (hash.startsWith('#vereador=')) {
+        const vid = Number(hash.replace('#vereador=', ''));
+        render();
+        if (vid) openVereador(vid);
+        return;
+      } else if (hash.startsWith('#comparar=')) {
+        const parts = hash.replace('#comparar=', '').split(',').map(Number).filter(Boolean);
+        if (parts[0]) state.compId1 = parts[0];
+        if (parts[1]) state.compId2 = parts[1];
+        state.tab = 'insights';
+      } else if (hash.startsWith('#bairro=')) {
+        state.bairroQuery = hash.replace('#bairro=', '');
+        state.tab = 'bairros';
+        ensureBairrosLoaded();
+      }
       render();
     } catch (err) {
       root.innerHTML = `
@@ -1119,19 +1365,19 @@
       list = list.filter((v) => v.partido_sigla === state.partido);
     }
     if (state.ordem === 'presenca_desc') {
-      list.sort((a, b) => b.presenca.taxa_presenca_pct - a.presenca.taxa_presenca_pct);
+      list.sort((a, b) => getPresencaPeriodo(b).taxa_presenca_pct - getPresencaPeriodo(a).taxa_presenca_pct);
     } else if (state.ordem === 'presenca_asc') {
-      list.sort((a, b) => a.presenca.taxa_presenca_pct - b.presenca.taxa_presenca_pct);
+      list.sort((a, b) => getPresencaPeriodo(a).taxa_presenca_pct - getPresencaPeriodo(b).taxa_presenca_pct);
     } else if (state.ordem === 'faltas_desc') {
-      list.sort((a, b) => b.presenca.faltas_nao_justificadas - a.presenca.faltas_nao_justificadas);
+      list.sort((a, b) => getPresencaPeriodo(b).faltas_nao_justificadas - getPresencaPeriodo(a).faltas_nao_justificadas);
     } else if (state.ordem === 'proposicoes_desc') {
-      list.sort((a, b) => b.proposicoes.total - a.proposicoes.total);
+      list.sort((a, b) => getPropsPeriodo(b).total - getPropsPeriodo(a).total);
     } else if (state.ordem === 'leis_desc') {
-      list.sort((a, b) => (b.proposicoes.por_grupo?.propostas_lei || 0) - (a.proposicoes.por_grupo?.propostas_lei || 0));
+      list.sort((a, b) => (getPropsPeriodo(b).por_grupo?.propostas_lei || 0) - (getPropsPeriodo(a).por_grupo?.propostas_lei || 0));
     } else if (state.ordem === 'bairros_desc') {
-      list.sort((a, b) => (b.proposicoes.por_grupo?.melhorias_bairros || 0) - (a.proposicoes.por_grupo?.melhorias_bairros || 0));
+      list.sort((a, b) => (getPropsPeriodo(b).por_grupo?.melhorias_bairros || 0) - (getPropsPeriodo(a).por_grupo?.melhorias_bairros || 0));
     } else if (state.ordem === 'homenagens_desc') {
-      list.sort((a, b) => (b.proposicoes.por_grupo?.homenagens || 0) - (a.proposicoes.por_grupo?.homenagens || 0));
+      list.sort((a, b) => (getPropsPeriodo(b).por_grupo?.homenagens || 0) - (getPropsPeriodo(a).por_grupo?.homenagens || 0));
     } else {
       list.sort((a, b) => {
         if (a.ativo !== b.ativo) return a.ativo ? -1 : 1;
@@ -1144,15 +1390,31 @@
   function renderHero() {
     const r = state.resumo;
     const t = r.totais;
-    const totalPropsVereadores = r.vereadores.reduce((acc, v) => acc + v.proposicoes.total, 0);
+    const totalPropsPeriodo = r.vereadores.reduce((acc, v) => acc + getPropsPeriodo(v).total, 0);
+    const sessoesPeriodo =
+      state.periodo === 'todos'
+        ? t.sessoes_com_presenca
+        : (t.sessoes_por_ano?.[state.periodo] || t.sessoes_com_presenca);
+    const votPeriodo =
+      state.periodo === 'todos'
+        ? t.votacoes_nominais_20a
+        : state.votacoes.filter((v) => String(v.ano) === state.periodo).length;
+
     return `
       <div class="vstm-hero">
         <div class="vstm-hero-top">
           <div>
             <h2>Vereadores em Dados • Santarém-PA</h2>
-            <p>${esc(r.legislatura.descricao)} • Presença, propostas, pedidos nos bairros e votações oficiais (${esc(r.anos_coletados.join(' e '))})</p>
+            <p>${esc(r.legislatura.descricao)} • Presença, propostas, pedidos nos bairros e votações oficiais (${state.periodo === 'todos' ? esc(r.anos_coletados.join(' e ')) : esc(state.periodo)})</p>
           </div>
-          <span class="vstm-badge-official">✓ Atualizado: ${esc(r.atualizado_em_br)}</span>
+          <div class="vstm-hero-actions">
+            <div class="vstm-period-group" role="group" aria-label="Filtrar período">
+              <button type="button" class="vstm-period-btn ${state.periodo === 'todos' ? 'active' : ''}" data-periodo="todos">Mandato todo</button>
+              ${r.anos_coletados.map((a) => `<button type="button" class="vstm-period-btn ${state.periodo === String(a) ? 'active' : ''}" data-periodo="${a}">${a}</button>`).join('')}
+            </div>
+            <button type="button" class="vstm-csv-btn" id="vstm-export-csv" title="Baixar tabela oficial em CSV para Excel/Google Sheets">⬇ Exportar CSV</button>
+            <span class="vstm-badge-official">✓ ${esc(r.atualizado_em_br)}</span>
+          </div>
         </div>
         <div class="vstm-kpis">
           <div class="vstm-kpi">
@@ -1160,15 +1422,15 @@
             <div class="vstm-kpi-lbl">Vereadores ativos (${t.total_mandatos} mandatos)</div>
           </div>
           <div class="vstm-kpi">
-            <div class="vstm-kpi-val">${t.sessoes_com_presenca}</div>
-            <div class="vstm-kpi-lbl">Sessões com presença (${t.sessoes_total} total)</div>
+            <div class="vstm-kpi-val">${sessoesPeriodo}</div>
+            <div class="vstm-kpi-lbl">${state.periodo === 'todos' ? `Sessões com presença (${t.sessoes_total} total)` : `Sessões em ${state.periodo}`}</div>
           </div>
           <div class="vstm-kpi">
-            <div class="vstm-kpi-val">${totalPropsVereadores.toLocaleString('pt-BR')}</div>
-            <div class="vstm-kpi-lbl">Proposições de vereadores</div>
+            <div class="vstm-kpi-val">${totalPropsPeriodo.toLocaleString('pt-BR')}</div>
+            <div class="vstm-kpi-lbl">Proposições (${state.periodo === 'todos' ? 'mandato' : state.periodo})</div>
           </div>
           <div class="vstm-kpi">
-            <div class="vstm-kpi-val">${t.votacoes_nominais_20a}</div>
+            <div class="vstm-kpi-val">${votPeriodo}</div>
             <div class="vstm-kpi-lbl">Votações nominais oficiais</div>
           </div>
         </div>
@@ -1211,14 +1473,18 @@
   }
 
   function renderResumoCamaraEBairros() {
-    const tGrupos = state.resumo.totais.proposicoes_por_grupo || {};
+    const tGrupos = { melhorias_bairros: 0, perguntas_cobrancas: 0, homenagens: 0, propostas_lei: 0, outros: 0 };
+    for (const v of state.resumo.vereadores) {
+      const pg = getPropsPeriodo(v).por_grupo || {};
+      for (const g of GRUPOS_PROPOSTAS) tGrupos[g.chave] += pg[g.chave] || 0;
+    }
     const totalGeral = GRUPOS_PROPOSTAS.reduce((acc, g) => acc + (tGrupos[g.chave] || 0), 0);
     const rb = state.resumo.resumo_bairros;
 
     const topVereadores = [...state.resumo.vereadores]
-      .sort((a, b) => (b.proposicoes.por_grupo?.melhorias_bairros || 0) - (a.proposicoes.por_grupo?.melhorias_bairros || 0))
+      .sort((a, b) => (getPropsPeriodo(b).por_grupo?.melhorias_bairros || 0) - (getPropsPeriodo(a).por_grupo?.melhorias_bairros || 0))
       .slice(0, 5);
-    const maxVer = Math.max(1, topVereadores[0]?.proposicoes?.por_grupo?.melhorias_bairros || 1);
+    const maxVer = Math.max(1, getPropsPeriodo(topVereadores[0] || { proposicoes: {} }).por_grupo?.melhorias_bairros || 1);
 
     const topServs = (rb?.top_servicos || []).slice(0, 5);
     const maxServ = Math.max(1, topServs[0]?.total || 1);
@@ -1227,7 +1493,7 @@
 
     return `
       <div class="vstm-panel">
-        <h3 class="vstm-panel-title">O trabalho da Câmara (2025–2026)</h3>
+        <h3 class="vstm-panel-title">O trabalho da Câmara (${state.periodo === 'todos' ? state.resumo.anos_coletados.join('–') : state.periodo})</h3>
         <p class="vstm-panel-sub">Distribuição oficial das ${totalGeral.toLocaleString('pt-BR')} propostas dos 24 vereadores em 5 grupos. Clique em um grupo para ordenar os vereadores.</p>
         ${renderStackedBar(tGrupos, totalGeral, false)}
         <div class="vstm-city-groups">
@@ -1253,7 +1519,7 @@
           <div class="vstm-strip-card">
             <h4>Quem mais pediu para os bairros</h4>
             ${topVereadores.map((v) => {
-              const cnt = v.proposicoes.por_grupo?.melhorias_bairros || 0;
+              const cnt = getPropsPeriodo(v).por_grupo?.melhorias_bairros || 0;
               return `
                 <div class="vstm-rank-row" style="cursor:pointer;" data-open-vereador="${v.id}" title="Abrir ficha de ${esc(v.nome_parlamentar)}">
                   <div class="vstm-rank-top">
@@ -1337,9 +1603,9 @@
       ${list.length === 0 ? `<p style="text-align:center;color:#64748b;padding:24px;">Nenhum vereador encontrado para esse filtro.</p>` : `
         <div class="vstm-grid">
           ${list.map((v) => {
-            const pres = v.presenca;
-            const presEfetiva = Math.max(pres.presencas_sessao, pres.presencas_ordem_dia);
-            const pg = v.proposicoes.por_grupo || {};
+            const pres = getPresencaPeriodo(v);
+            const pp = getPropsPeriodo(v);
+            const pg = pp.por_grupo || {};
             return `
               <div class="vstm-card">
                 <div class="vstm-card-head">
@@ -1357,9 +1623,9 @@
                 </div>
 
                 <div class="vstm-donut-row">
-                  ${renderDonutSvg(presEfetiva, pres.faltas_justificadas, pres.faltas_nao_justificadas, pres.sessoes_elegiveis, pres.taxa_presenca_pct)}
+                  ${renderDonutSvg(pres.presencas_efetivas, pres.faltas_justificadas, pres.faltas_nao_justificadas, pres.sessoes_elegiveis, pres.taxa_presenca_pct)}
                   <div class="vstm-donut-info">
-                    <div><strong>${presEfetiva} de ${pres.sessoes_elegiveis}</strong> sessões</div>
+                    <div><strong>${pres.presencas_efetivas} de ${pres.sessoes_elegiveis}</strong> sessões</div>
                     <div><span style="color:#d97706;">●</span> ${pres.faltas_justificadas} faltas justificadas</div>
                     <div><span style="color:#dc2626;">●</span> ${pres.faltas_nao_justificadas} sem justificativa</div>
                   </div>
@@ -1367,10 +1633,10 @@
 
                 <div class="vstm-card-mix">
                   <div class="vstm-card-mix-top">
-                    <span>Propostas (2025–2026)</span>
-                    <strong>${v.proposicoes.total.toLocaleString('pt-BR')}</strong>
+                    <span>Propostas (${state.periodo === 'todos' ? '2025–2026' : state.periodo})</span>
+                    <strong>${pp.total.toLocaleString('pt-BR')}</strong>
                   </div>
-                  ${renderStackedBar(pg, v.proposicoes.total, true)}
+                  ${renderStackedBar(pg, pp.total, true)}
                   <div class="vstm-card-mix-legend">
                     <span><b style="color:#2563eb;">●</b> Bairros: ${pg.melhorias_bairros || 0}</span>
                     <span><b style="color:#0d7a5f;">●</b> Leis: ${pg.propostas_lei || 0}</span>
@@ -1604,6 +1870,270 @@
     `;
   }
 
+  async function ensurePLsLoaded() {
+    if (state.projetosLeiLista) return;
+    if (state.loadingPLs) return;
+    state.loadingPLs = true;
+    render();
+    try {
+      const res = await fetch(`${DATA_BASE_URL}/projetos_lei.json`, { cache: 'no-cache' });
+      state.projetosLeiLista = res.ok ? await res.json() : [];
+    } catch {
+      state.projetosLeiLista = [];
+    } finally {
+      state.loadingPLs = false;
+      render();
+    }
+  }
+
+  function renderInsightsTab() {
+    const r = state.resumo;
+    const mensal = (r.evolucao_mensal || []).filter((m) => state.periodo === 'todos' || String(m.ano) === state.periodo);
+    const maxMes = Math.max(1, ...mensal.map((m) => m.total));
+
+    const v1 = r.vereadores.find((v) => v.id === Number(state.compId1)) || r.vereadores[0];
+    const v2 = r.vereadores.find((v) => v.id === Number(state.compId2)) || r.vereadores[1];
+    const p1 = getPresencaPeriodo(v1);
+    const p2 = getPresencaPeriodo(v2);
+    const pp1 = getPropsPeriodo(v1);
+    const pp2 = getPropsPeriodo(v2);
+
+    const metricasComp = [
+      { lbl: 'Pedidos de melhoria nos bairros', a: pp1.por_grupo?.melhorias_bairros || 0, b: pp2.por_grupo?.melhorias_bairros || 0, cor: '#2563eb' },
+      { lbl: 'Propostas de lei', a: pp1.por_grupo?.propostas_lei || 0, b: pp2.por_grupo?.propostas_lei || 0, cor: '#0d7a5f' },
+      { lbl: 'Homenagens', a: pp1.por_grupo?.homenagens || 0, b: pp2.por_grupo?.homenagens || 0, cor: '#db2777' },
+      { lbl: 'Perguntas e cobranças', a: pp1.por_grupo?.perguntas_cobrancas || 0, b: pp2.por_grupo?.perguntas_cobrancas || 0, cor: '#ea580c' }
+    ];
+
+    // Raio-X por partido/bancada
+    const bancadasMap = new Map();
+    for (const v of r.vereadores) {
+      const s = v.partido_sigla;
+      if (!bancadasMap.has(s)) {
+        bancadasMap.set(s, { sigla: s, vereadores: 0, somaPres: 0, totalProps: 0, por_grupo: { melhorias_bairros: 0, perguntas_cobrancas: 0, homenagens: 0, propostas_lei: 0, outros: 0 } });
+      }
+      const b = bancadasMap.get(s);
+      const pv = getPresencaPeriodo(v);
+      const ppv = getPropsPeriodo(v);
+      b.vereadores++;
+      b.somaPres += pv.taxa_presenca_pct;
+      b.totalProps += ppv.total;
+      for (const g of GRUPOS_PROPOSTAS) b.por_grupo[g.chave] += ppv.por_grupo?.[g.chave] || 0;
+    }
+    const bancadas = [...bancadasMap.values()].sort((a, b) => b.totalProps - a.totalProps);
+    const maxBanc = Math.max(1, bancadas[0]?.totalProps || 1);
+
+    const plRes = r.projetos_lei_resumo || { total_unicos: 0, em_tramitacao: 0, encerrados_ou_resultado: 0 };
+    const plTot = Math.max(1, plRes.total_unicos);
+    const pctTram = ((plRes.em_tramitacao / plTot) * 100).toFixed(1);
+    const pctEnc = ((plRes.encerrados_ou_resultado / plTot) * 100).toFixed(1);
+
+    return `
+      <div class="vstm-panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h3 class="vstm-panel-title">Evolução mês a mês da Câmara (${state.periodo === 'todos' ? r.anos_coletados.join('–') : state.periodo})</h3>
+            <p class="vstm-panel-sub">Total de matérias únicas apresentadas pelos vereadores em cada mês (passe o mouse ou toque para detalhes).</p>
+          </div>
+          <div style="display:flex;gap:12px;font-size:0.78rem;color:var(--vstm-muted);">
+            <span><b style="color:#2563eb;">■</b> 2025</span>
+            <span><b style="color:#0d7a5f;">■</b> 2026</span>
+          </div>
+        </div>
+        <div class="vstm-mchart">
+          ${mensal.map((m) => {
+            const hPct = Math.max(4, Math.round((m.total / maxMes) * 100));
+            const cor = m.ano === 2025 ? '#2563eb' : '#0d7a5f';
+            return `
+              <div class="vstm-mbar-col" title="${esc(m.label)}: ${m.total} propostas (Bairros: ${m.bairros} | Leis: ${m.leis} | Homenagens: ${m.homenagens})">
+                <span class="vstm-mbar-val">${m.total}</span>
+                <div class="vstm-mbar" style="height:${hPct}%;background:${cor};"></div>
+                <span class="vstm-mbar-lbl">${esc(m.label)}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="vstm-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h3 class="vstm-panel-title">Comparador lado a lado</h3>
+            <p class="vstm-panel-sub" style="margin-bottom:0;">Escolha quaisquer 2 vereadores para comparar presença e perfil de propostas no período selecionado.</p>
+          </div>
+          <button type="button" class="vstm-btn vstm-btn-outline" style="width:auto;padding:6px 12px;font-size:0.8rem;" id="vstm-copy-comp-link">
+            Copiar link da comparação
+          </button>
+        </div>
+
+        <div class="vstm-comp-selects">
+          <select id="vstm-comp-1" class="vstm-select" style="flex:1 1 220px;">
+            ${r.vereadores.map((v) => `<option value="${v.id}" ${v.id === v1.id ? 'selected' : ''}>${esc(v.nome_parlamentar)} (${esc(v.partido_sigla)})</option>`).join('')}
+          </select>
+          <span style="font-weight:700;color:var(--vstm-muted);">vs.</span>
+          <select id="vstm-comp-2" class="vstm-select" style="flex:1 1 220px;">
+            ${r.vereadores.map((v) => `<option value="${v.id}" ${v.id === v2.id ? 'selected' : ''}>${esc(v.nome_parlamentar)} (${esc(v.partido_sigla)})</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="vstm-comp-grid">
+          ${[[v1, p1, pp1], [v2, p2, pp2]].map(([vr, pr, pp], sideIdx) => `
+            <div class="vstm-comp-box">
+              <div class="vstm-card-head" style="margin-bottom:10px;">
+                ${vr.foto_url
+                  ? `<img class="vstm-avatar" src="${esc(vr.foto_url)}" alt="${esc(vr.nome_parlamentar)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="vstm-avatar-fallback" style="display:none;">${esc(iniciais(vr.nome_parlamentar))}</div>`
+                  : `<div class="vstm-avatar-fallback">${esc(iniciais(vr.nome_parlamentar))}</div>`
+                }
+                <div>
+                  <h4 style="margin:0;color:var(--vstm-navy);font-size:0.98rem;">${esc(vr.nome_parlamentar)}</h4>
+                  <div class="vstm-meta-row">
+                    <span class="vstm-pill">${esc(vr.partido_sigla)}</span>
+                    <span class="vstm-pill">${pp.total.toLocaleString('pt-BR')} propostas</span>
+                  </div>
+                </div>
+              </div>
+              <div class="vstm-donut-row" style="background:var(--vstm-card);border:1px solid var(--vstm-border);">
+                ${renderDonutSvg(pr.presencas_efetivas, pr.faltas_justificadas, pr.faltas_nao_justificadas, pr.sessoes_elegiveis, pr.taxa_presenca_pct)}
+                <div class="vstm-donut-info">
+                  <div><strong>${pr.presencas_efetivas}/${pr.sessoes_elegiveis}</strong> sessões</div>
+                  <div><span style="color:#d97706;">●</span> ${pr.faltas_justificadas} justificadas</div>
+                  <div><span style="color:#dc2626;">●</span> ${pr.faltas_nao_justificadas} sem justif.</div>
+                </div>
+              </div>
+              ${metricasComp.map((mc) => {
+                const val = sideIdx === 0 ? mc.a : mc.b;
+                const maxVal = Math.max(1, mc.a, mc.b);
+                return `
+                  <div class="vstm-comp-metric">
+                    <div class="vstm-comp-metric-top">
+                      <span>${esc(mc.lbl)}</span>
+                      <strong>${val.toLocaleString('pt-BR')}</strong>
+                    </div>
+                    <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((val / maxVal) * 100).toFixed(1)}%;background:${mc.cor};"></div></div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="vstm-grid2">
+        <div class="vstm-panel" style="margin-bottom:0;">
+          <h3 class="vstm-panel-title">Raio-X por Partido / Bancada</h3>
+          <p class="vstm-panel-sub">Total de propostas por partido (barras proporcionais ao maior volume) e presença média da bancada.</p>
+          ${bancadas.map((b) => {
+            const mediaPres = (b.somaPres / Math.max(1, b.vereadores)).toFixed(1).replace('.', ',');
+            const widthPct = ((b.totalProps / maxBanc) * 100).toFixed(1);
+            return `
+              <div class="vstm-rank-row" style="margin-bottom:9px;">
+                <div class="vstm-rank-top">
+                  <span><strong>${esc(b.sigla)}</strong> <small style="color:var(--vstm-muted);">(${b.vereadores} ver. • presença média ${mediaPres}%)</small></span>
+                  <strong>${b.totalProps.toLocaleString('pt-BR')}</strong>
+                </div>
+                <div style="width:${widthPct}%;min-width:12px;">
+                  ${renderStackedBar(b.por_grupo, b.totalProps, true)}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="vstm-panel" style="margin-bottom:0;display:flex;flex-direction:column;">
+          <h3 class="vstm-panel-title">Projetos de Lei em números (${plRes.total_unicos})</h3>
+          <p class="vstm-panel-sub">Situação oficial no SAPL de todas as propostas de lei apresentadas por vereadores em 2025–2026.</p>
+
+          <div class="vstm-rank-row" style="margin-bottom:12px;">
+            <div class="vstm-rank-top">
+              <span><strong>Em tramitação</strong></span>
+              <strong>${plRes.em_tramitacao} (${pctTram.replace('.', ',')}%)</strong>
+            </div>
+            <div class="vstm-rank-bar" style="height:10px;"><div class="vstm-rank-fill" style="width:${pctTram}%;background:#2563eb;"></div></div>
+          </div>
+
+          <div class="vstm-rank-row" style="margin-bottom:14px;">
+            <div class="vstm-rank-top">
+              <span><strong>Encerrados / Com resultado no SAPL</strong></span>
+              <strong>${plRes.encerrados_ou_resultado} (${pctEnc.replace('.', ',')}%)</strong>
+            </div>
+            <div class="vstm-rank-bar" style="height:10px;"><div class="vstm-rank-fill" style="width:${pctEnc}%;background:#0d7a5f;"></div></div>
+          </div>
+
+          <p style="font-size:0.8rem;color:var(--vstm-muted);margin:0 0 14px;">
+            * Inclui Projetos de Lei Ordinária, Lei Complementar, Emendas à Lei Orgânica e Resoluções que não são homenagens ou nomes de rua.
+          </p>
+
+          <button type="button" class="vstm-btn" style="margin-top:auto;" id="vstm-open-pls-modal">
+            Ver todos os ${plRes.total_unicos} Projetos de Lei →
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPLsModal() {
+    if (!state.modalPLsAberto) return '';
+    let bodyHtml = '';
+    if (state.loadingPLs || !state.projetosLeiLista) {
+      bodyHtml = `<div class="vstm-loading"><div class="vstm-spinner"></div><p>Carregando lista completa de Projetos de Lei...</p></div>`;
+    } else {
+      let lista = state.projetosLeiLista;
+      if (state.plStatus === 'tramitacao') lista = lista.filter((p) => p.em_tramitacao);
+      else if (state.plStatus === 'encerrado') lista = lista.filter((p) => !p.em_tramitacao);
+      if (state.plBusca.trim()) {
+        const q = normBusca(state.plBusca);
+        lista = lista.filter((p) => normBusca(`${p.tipo} ${p.numero}/${p.ano} ${p.ementa} ${p.vereadores.join(' ')}`).includes(q));
+      }
+      const visiveis = lista.slice(0, state.plLimit);
+      bodyHtml = `
+        <div class="vstm-controls">
+          <input id="vstm-pl-busca" class="vstm-input" type="search" placeholder="Buscar por assunto, número ou vereador..." value="${esc(state.plBusca)}" />
+          <select id="vstm-pl-status" class="vstm-select" style="flex:0 1 190px;">
+            <option value="">Todos os status (${state.projetosLeiLista.length})</option>
+            <option value="tramitacao" ${state.plStatus === 'tramitacao' ? 'selected' : ''}>Em tramitação</option>
+            <option value="encerrado" ${state.plStatus === 'encerrado' ? 'selected' : ''}>Encerrados / Com resultado</option>
+          </select>
+        </div>
+        <p style="font-size:0.82rem;color:var(--vstm-muted);margin:0 0 10px;">
+          Mostrando ${visiveis.length} de <strong>${lista.length}</strong> Projetos de Lei.
+        </p>
+        ${visiveis.map((p) => `
+          <div class="vstm-prop-item">
+            <div class="vstm-prop-top">
+              <span>
+                <span class="vstm-pill ${p.em_tramitacao ? '' : 'vstm-pill-green'}" style="margin-right:6px;">${p.em_tramitacao ? 'Em tramitação' : 'Encerrado / Com resultado'}</span>
+                <strong>${esc(p.tipo)} nº ${p.numero}/${p.ano}</strong>
+              </span>
+              <span style="color:var(--vstm-muted);">${formatDateBr(p.data)}</span>
+            </div>
+            <p style="margin:0 0 5px;font-size:0.8rem;color:var(--vstm-muted);">Autoria: <strong>${esc(p.vereadores.join(', '))}</strong></p>
+            <p class="vstm-prop-ementa">${esc(p.ementa || 'Sem ementa registrada no SAPL.')}</p>
+            <div class="vstm-prop-links">
+              <a href="${esc(p.sapl_url)}" target="_blank" rel="noopener">Ver no SAPL ↗</a>
+              ${p.pdf_url ? `<a href="${esc(p.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial ↗</a>` : ''}
+            </div>
+          </div>
+        `).join('')}
+        ${lista.length > visiveis.length ? `<button type="button" id="vstm-pl-more" class="vstm-btn vstm-btn-outline">Carregar mais Projetos de Lei</button>` : ''}
+      `;
+    }
+
+    return `
+      <div class="vstm-modal-backdrop" id="vstm-pl-backdrop">
+        <div class="vstm-modal" role="dialog" aria-modal="true">
+          <div class="vstm-modal-header">
+            <div>
+              <h3 style="margin:0;font-size:1.1rem;color:#fff;">Projetos de Lei dos Vereadores (2025–2026)</h3>
+              <div style="font-size:0.8rem;color:rgba(255,255,255,0.82);margin-top:2px;">Fonte oficial: SAPL — Câmara Municipal de Santarém</div>
+            </div>
+            <button class="vstm-modal-close" id="vstm-pl-close" aria-label="Fechar">×</button>
+          </div>
+          <div class="vstm-modal-body">${bodyHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderVotacoesTab() {
     return `
       <div class="vstm-notice">
@@ -1816,6 +2346,7 @@
               <h3 style="margin:0;font-size:1.12rem;color:#fff;">${esc(v.nome_parlamentar)} (${esc(v.partido_sigla)})</h3>
               <div style="font-size:0.8rem;color:rgba(255,255,255,0.82);margin-top:2px;">
                 ${esc(v.nome_completo)} • <a href="${esc(v.sapl_url)}" target="_blank" rel="noopener" style="color:#93c5fd;">Perfil oficial no SAPL ↗</a>
+                • <button type="button" id="vstm-copy-ver-link" style="background:none;border:none;color:#93c5fd;cursor:pointer;padding:0;font-size:0.8rem;text-decoration:underline;">Copiar link desta ficha</button>
               </div>
             </div>
             <button class="vstm-modal-close" id="vstm-modal-close" aria-label="Fechar">×</button>
@@ -1870,23 +2401,94 @@
       <div class="vstm-tabs">
         <button class="vstm-tab ${state.tab === 'vereadores' ? 'active' : ''}" data-tab="vereadores">Vereadores (${state.resumo.vereadores.length})</button>
         <button class="vstm-tab ${state.tab === 'bairros' ? 'active' : ''}" data-tab="bairros">Buscar Bairro ou Rua</button>
+        <button class="vstm-tab ${state.tab === 'insights' ? 'active' : ''}" data-tab="insights">Insights e Comparador</button>
         <button class="vstm-tab ${state.tab === 'votacoes' ? 'active' : ''}" data-tab="votacoes">Votações Nominais (${state.votacoes.length})</button>
         <button class="vstm-tab ${state.tab === 'sobre' ? 'active' : ''}" data-tab="sobre">Fonte e Metodologia</button>
       </div>
       ${state.tab === 'vereadores' ? renderVereadoresTab() : ''}
       ${state.tab === 'bairros' ? renderBairrosTab() : ''}
+      ${state.tab === 'insights' ? renderInsightsTab() : ''}
       ${state.tab === 'votacoes' ? renderVotacoesTab() : ''}
       ${state.tab === 'sobre' ? renderSobreTab() : ''}
       <div class="vstm-footer">
         <span><strong>Vereadores em Dados</strong> • Fonte oficial: <a href="${esc(state.resumo.fonte.url)}" target="_blank" rel="noopener">${esc(state.resumo.fonte.nome)}</a></span>
       </div>
     `;
-    modalRoot.innerHTML = renderModal();
-    document.body.style.overflow = state.modalVereador ? 'hidden' : '';
+    modalRoot.innerHTML = state.modalPLsAberto ? renderPLsModal() : renderModal();
+    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto) ? 'hidden' : '';
     bindEvents();
   }
 
   function bindEvents() {
+    // Seletor de período e Exportar CSV
+    root.querySelectorAll('[data-periodo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.periodo = btn.getAttribute('data-periodo');
+        render();
+      });
+    });
+    const csvBtn = root.querySelector('#vstm-export-csv');
+    if (csvBtn) {
+      csvBtn.addEventListener('click', exportarCsvGeral);
+    }
+
+    // Eventos da aba Insights e Comparador
+    const comp1 = root.querySelector('#vstm-comp-1');
+    if (comp1) {
+      comp1.addEventListener('change', (e) => { state.compId1 = Number(e.target.value); render(); });
+    }
+    const comp2 = root.querySelector('#vstm-comp-2');
+    if (comp2) {
+      comp2.addEventListener('change', (e) => { state.compId2 = Number(e.target.value); render(); });
+    }
+    const copyCompBtn = root.querySelector('#vstm-copy-comp-link');
+    if (copyCompBtn) {
+      copyCompBtn.addEventListener('click', () => {
+        const base = window.location.href.split('#')[0];
+        copiarTexto(`${base}#comparar=${state.compId1},${state.compId2}`, copyCompBtn);
+      });
+    }
+    const openPlsBtn = root.querySelector('#vstm-open-pls-modal');
+    if (openPlsBtn) {
+      openPlsBtn.addEventListener('click', () => {
+        state.modalPLsAberto = true;
+        state.plBusca = '';
+        state.plStatus = '';
+        state.plLimit = 30;
+        ensurePLsLoaded();
+        render();
+      });
+    }
+
+    // Eventos do modal de Projetos de Lei (dentro de modalRoot)
+    const plClose = modalRoot.querySelector('#vstm-pl-close');
+    if (plClose) plClose.addEventListener('click', () => { state.modalPLsAberto = false; render(); });
+    const plBack = modalRoot.querySelector('#vstm-pl-backdrop');
+    if (plBack) plBack.addEventListener('click', (e) => { if (e.target === plBack) { state.modalPLsAberto = false; render(); } });
+    const plBusca = modalRoot.querySelector('#vstm-pl-busca');
+    if (plBusca) {
+      plBusca.addEventListener('input', (e) => {
+        const pos = e.target.selectionStart;
+        state.plBusca = e.target.value;
+        state.plLimit = 30;
+        render();
+        const next = modalRoot.querySelector('#vstm-pl-busca');
+        if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+      });
+    }
+    const plStatus = modalRoot.querySelector('#vstm-pl-status');
+    if (plStatus) plStatus.addEventListener('change', (e) => { state.plStatus = e.target.value; state.plLimit = 30; render(); });
+    const plMore = modalRoot.querySelector('#vstm-pl-more');
+    if (plMore) plMore.addEventListener('click', () => { state.plLimit += 40; render(); });
+
+    const copyVerBtn = modalRoot.querySelector('#vstm-copy-ver-link');
+    if (copyVerBtn && state.modalVereador) {
+      copyVerBtn.addEventListener('click', () => {
+        const base = window.location.href.split('#')[0];
+        copiarTexto(`${base}#vereador=${state.modalVereador.id}`, copyVerBtn);
+      });
+    }
+
     root.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.tab = btn.getAttribute('data-tab');
