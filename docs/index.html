@@ -2539,12 +2539,12 @@
     const totDiarVal = diarias.reduce((a, x) => a + x.valor, 0);
     const maxDuo = Math.max(1, ...repasses.map((x) => x.valor_realizado));
 
-    // Ranking dinâmico de diárias para o período selecionado (com filtro opcional só vereadores)
+    // Ranking dinâmico de diárias para o período selecionado (Top 9 para alinhar com Mesa Diretora)
     const diariasFiltradas = state.gestaoDiariasSoVer ? diarias.filter((d) => d.eh_vereador) : diarias;
     const totDiarValRank = diariasFiltradas.reduce((a, x) => a + x.valor, 0);
     const pMap = new Map();
     const dMap = new Map();
-    for (const d of diariasFiltradas) {
+    for (const d of diarias) {
       if (!pMap.has(d.nome)) pMap.set(d.nome, { nome: d.nome, cargo: d.cargo, viagens: 0, valor: 0 });
       const p = pMap.get(d.nome);
       p.viagens++;
@@ -2555,8 +2555,8 @@
       dst.viagens++;
       dst.valor += d.valor;
     }
-    const rankPessoas = [...pMap.values()].sort((a, b) => b.valor - a.valor).slice(0, 6);
-    const rankDestinos = [...dMap.values()].sort((a, b) => b.valor - a.valor).slice(0, 6);
+    const rankPessoas = [...pMap.values()].sort((a, b) => b.valor - a.valor).slice(0, 9);
+    const rankDestinos = [...dMap.values()].sort((a, b) => b.valor - a.valor).slice(0, 9);
     const maxP = Math.max(1, rankPessoas[0]?.valor || 1);
     const maxD = Math.max(1, rankDestinos[0]?.valor || 1);
 
@@ -2605,9 +2605,10 @@
         ? licitacoes.filter((l) => normBusca(`${l.numero} ${l.modalidade} ${l.objeto} ${l.situacao || ''}`).includes(qNorm))
         : licitacoes;
     } else {
+      const baseDiarias = state.gestaoDiariasSoVer ? diarias.filter((d) => d.eh_vereador) : diarias;
       listaItens = qNorm
-        ? diarias.filter((d) => normBusca(`${d.nome} ${d.cargo} ${d.destino} ${d.motivo} ${d.portaria}`).includes(qNorm))
-        : diarias;
+        ? baseDiarias.filter((d) => normBusca(`${d.nome} ${d.cargo} ${d.destino} ${d.motivo} ${d.portaria}`).includes(qNorm))
+        : baseDiarias;
     }
     const visiveis = listaItens.slice(0, state.gestaoLimit);
 
@@ -2706,47 +2707,25 @@
         </details>
       </div>
 
-      <div class="vstm-grid2" style="margin-bottom:16px;">
+      <div class="vstm-grid2" style="margin-bottom:16px;align-items:stretch;">
         <div class="vstm-panel" style="margin-bottom:0;display:flex;flex-direction:column;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <h3 class="vstm-panel-title" style="margin:0;">Diárias de Viagem ${helpIcon('diarias')}</h3>
-            <div class="vstm-subtabs" style="margin:0;">
-              <button type="button" class="vstm-subtab ${state.gestaoDiariasModo === 'pessoas' ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" data-gdmodo="pessoas">Quem recebeu</button>
-              <button type="button" class="vstm-subtab ${state.gestaoDiariasModo === 'destinos' ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" data-gdmodo="destinos">Por destino</button>
+          <h3 class="vstm-panel-title">Diárias de Viagem ${helpIcon('diarias')}</h3>
+          <p class="vstm-panel-sub"><strong>${esc(formatBRL(totDiarVal))}</strong> em ${diarias.length} viagens (${pMap.size} pessoas) • Maiores valores no período.</p>
+          ${rankPessoas.map((p) => `
+            <div class="vstm-rank-row" style="margin-bottom:8px;">
+              <div class="vstm-rank-top">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${esc(p.nome)}</strong> <small style="color:var(--vstm-muted);">(${p.viagens}×)</small></span>
+                <strong style="flex-shrink:0;">${esc(formatBRL(p.valor))}</strong>
+              </div>
+              <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((p.valor / maxP) * 100).toFixed(1)}%;background:#0d7a5f;"></div></div>
             </div>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-            <p class="vstm-panel-sub" style="margin:0;"><strong>${esc(formatBRL(totDiarValRank))}</strong> em ${diariasFiltradas.length} viagens (${pMap.size} pessoas).</p>
-            <button type="button" class="vstm-chip" id="vstm-toggle-so-ver" style="${state.gestaoDiariasSoVer ? 'background:var(--vstm-navy);color:#fff;border-color:var(--vstm-navy);' : ''}">
-              ${state.gestaoDiariasSoVer ? '✓ Só vereadores' : 'Filtrar: só vereadores'}
-            </button>
-          </div>
-          ${state.gestaoDiariasModo === 'pessoas'
-            ? rankPessoas.map((p) => `
-                <div class="vstm-rank-row" style="margin-bottom:8px;">
-                  <div class="vstm-rank-top">
-                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${esc(p.nome)}</strong> <small style="color:var(--vstm-muted);">(${p.viagens}×)</small></span>
-                    <strong style="flex-shrink:0;">${esc(formatBRL(p.valor))}</strong>
-                  </div>
-                  <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((p.valor / maxP) * 100).toFixed(1)}%;background:#0d7a5f;"></div></div>
-                </div>
-              `).join('')
-            : rankDestinos.map((d) => `
-                <div class="vstm-rank-row" style="margin-bottom:8px;">
-                  <div class="vstm-rank-top">
-                    <span><strong>${esc(d.destino)}</strong> <small style="color:var(--vstm-muted);">(${d.viagens} viagens)</small></span>
-                    <strong>${esc(formatBRL(d.valor))}</strong>
-                  </div>
-                  <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((d.valor / maxD) * 100).toFixed(1)}%;background:#2563eb;"></div></div>
-                </div>
-              `).join('')
-          }
-          <button type="button" class="vstm-btn vstm-btn-outline" style="margin-top:auto;padding:7px 10px;font-size:0.8rem;" id="vstm-go-lista-diarias">
+          `).join('')}
+          <button type="button" class="vstm-btn vstm-btn-outline" style="margin-top:auto;padding:8px 10px;font-size:0.82rem;" id="vstm-go-lista-diarias">
             Ver todas as ${diarias.length} viagens registradas →
           </button>
         </div>
 
-        <div class="vstm-panel" style="margin-bottom:0;">
+        <div class="vstm-panel" style="margin-bottom:0;display:flex;flex-direction:column;">
           <h3 class="vstm-panel-title">Mesa Diretora e Estrutura</h3>
           <p class="vstm-panel-sub">Biênio 2025–2026 • 20ª Legislatura • <a href="${esc(g.fontes.mesa_sapl)}" target="_blank" rel="noopener">SAPL ↗</a></p>
 
@@ -2763,7 +2742,7 @@
             <div class="vstm-mini-stat"><strong>${g.resumo.audiencias_publicas_total}</strong><span>Audiências</span></div>
           </div>
 
-          <div class="vstm-zero-strip">
+          <div class="vstm-zero-strip" style="margin-top:auto;">
             <strong style="display:block;color:var(--vstm-navy);margin-bottom:4px;">Declarações oficiais de gasto R$ 0 (2025–2026):</strong>
             ${g.declaracoes_zero_gasto.map((z) => `<a href="${esc(z.url)}" target="_blank" rel="noopener" style="display:inline-block;margin-right:10px;margin-top:3px;">${esc(z.item)} ↗</a>`).join('')}
           </div>
@@ -2776,6 +2755,29 @@
           <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'licitacoes' ? 'active' : ''}" data-glmodo="licitacoes">Licitações (${licitacoes.length})</button>
           <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'diarias' ? 'active' : ''}" data-glmodo="diarias">Diárias (${diarias.length})</button>
         </div>
+        ${state.gestaoListaModo === 'diarias' ? `
+          <div class="vstm-chips" style="margin-bottom:10px;">
+            <button type="button" class="vstm-chip" data-gdmodo="pessoas" style="${state.gestaoDiariasModo === 'pessoas' ? 'background:var(--vstm-navy);color:#fff;border-color:var(--vstm-navy);' : ''}">Lista de viagens</button>
+            <button type="button" class="vstm-chip" data-gdmodo="destinos" style="${state.gestaoDiariasModo === 'destinos' ? 'background:var(--vstm-navy);color:#fff;border-color:var(--vstm-navy);' : ''}">Resumo por destino</button>
+            <button type="button" class="vstm-chip" id="vstm-toggle-so-ver" style="${state.gestaoDiariasSoVer ? 'background:#0d7a5f;color:#fff;border-color:#0d7a5f;' : ''}">
+              ${state.gestaoDiariasSoVer ? '✓ Só vereadores' : 'Filtrar: só vereadores'}
+            </button>
+          </div>
+          ${state.gestaoDiariasModo === 'destinos' ? `
+            <div style="margin-bottom:14px;padding:12px;background:var(--vstm-bg);border-radius:10px;">
+              <strong style="display:block;font-size:0.84rem;color:var(--vstm-navy);margin-bottom:8px;">Destinos mais frequentes (${esc(formatBRL(totDiarValRank))})</strong>
+              ${rankDestinos.map((d) => `
+                <div class="vstm-rank-row" style="margin-bottom:7px;">
+                  <div class="vstm-rank-top">
+                    <span><strong>${esc(d.destino)}</strong> <small style="color:var(--vstm-muted);">(${d.viagens} viagens)</small></span>
+                    <strong>${esc(formatBRL(d.valor))}</strong>
+                  </div>
+                  <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((d.valor / maxD) * 100).toFixed(1)}%;background:#2563eb;"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        ` : ''}
         <div class="vstm-controls" style="margin-bottom:10px;">
           <input id="vstm-g-busca" class="vstm-input" type="search" placeholder="Filtrar por assunto, número ou nome..." value="${esc(state.gestaoBusca)}" />
         </div>
@@ -3224,8 +3226,10 @@
         state.gestaoListaModo = 'diarias';
         state.gestaoLimit = 20;
         render();
-        const box = root.querySelector('#vstm-gestao-lista-box');
-        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        requestAnimationFrame(() => {
+          const box = root.querySelector('#vstm-gestao-lista-box');
+          if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       });
     }
     root.querySelectorAll('[data-glmodo]').forEach((btn) => {
