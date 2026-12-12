@@ -598,7 +598,7 @@ async function main() {
       votacoes_nominais_20a: votacoesNominais.length
     },
     nota_transparencia:
-      'Todos os dados são coletados automaticamente da API oficial do SAPL da Câmara Municipal de Santarém. Na Câmara de Santarém, a maioria das votações em plenário é simbólica (registra apenas o placar agregado, sem voto nominal por vereador). Por isso, a aba de votações exibe exclusivamente as votações nominais oficiais com voto individual registrado no sistema.',
+      'Todos os dados são coletados automaticamente do site oficial do SAPL da Câmara Municipal de Santarém. Na Câmara de Santarém, a maioria das votações em plenário é simbólica (registra apenas o placar agregado, sem voto nominal por vereador). Por isso, a aba de votações exibe exclusivamente as votações nominais oficiais com voto individual registrado no sistema.',
     vereadores: vereadoresResumo
   };
 
