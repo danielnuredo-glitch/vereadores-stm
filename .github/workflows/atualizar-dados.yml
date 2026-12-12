@@ -33,5 +33,6 @@ jobs:
             echo "Nenhuma alteração nos dados."
           else
             git commit -m "chore: atualização automática dos dados oficiais do SAPL"
+            git pull --rebase origin main
             git push
           fi
