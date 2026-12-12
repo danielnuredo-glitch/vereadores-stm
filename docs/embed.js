@@ -26,7 +26,7 @@
     if (!e.data || e.data.type !== 'vstm-widget-height') return;
     iframes.forEach((frame) => {
       if (frame.contentWindow === e.source && Number(e.data.height) > 100) {
-        frame.style.height = `${Math.ceil(Number(e.data.height)) + 4}px`;
+        frame.style.height = `${Math.ceil(Number(e.data.height))}px`;
       }
     });
   });
