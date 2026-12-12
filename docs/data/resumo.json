@@ -1,6 +1,6 @@
 {
-  "atualizado_em_iso": "2026-12-12T14:37:19.009Z",
-  "atualizado_em_br": "12/12/2026, 11:37",
+  "atualizado_em_iso": "2026-12-11T08:34:10.418Z",
+  "atualizado_em_br": "11/12/2026, 05:34",
   "fonte": {
     "nome": "SAPL - Câmara Municipal de Santarém-PA",
     "url": "https://sapl.santarem.pa.leg.br",
@@ -36,7 +36,7 @@
       "outros": 32
     }
   },
-  "nota_transparencia": "Todos os dados são coletados automaticamente da API oficial do SAPL da Câmara Municipal de Santarém. Na Câmara de Santarém, a maioria das votações em plenário é simbólica (registra apenas o placar agregado, sem voto nominal por vereador). Por isso, a aba de votações exibe exclusivamente as votações nominais oficiais com voto individual registrado no sistema.",
+  "nota_transparencia": "Todos os dados são coletados automaticamente do site oficial do SAPL da Câmara Municipal de Santarém. Na Câmara de Santarém, a maioria das votações em plenário é simbólica (registra apenas o placar agregado, sem voto nominal por vereador). Por isso, a aba de votações exibe exclusivamente as votações nominais oficiais com voto individual registrado no sistema.",
   "vereadores": [
     {
       "id": 91,
@@ -51,8 +51,8 @@
         "sessoes_elegiveis": 146,
         "presencas_sessao": 140,
         "presencas_ordem_dia": 140,
-        "faltas_justificadas": 5,
-        "faltas_nao_justificadas": 1,
+        "faltas_justificadas": 3,
+        "faltas_nao_justificadas": 3,
         "taxa_presenca_pct": 95.9,
         "por_ano": {
           "2025": {
@@ -66,8 +66,8 @@
             "sessoes_elegiveis": 67,
             "presencas_sessao": 63,
             "presencas_ordem_dia": 63,
-            "faltas_justificadas": 4,
-            "faltas_nao_justificadas": 0
+            "faltas_justificadas": 2,
+            "faltas_nao_justificadas": 2
           }
         }
       },
@@ -76,29 +76,6 @@
         "por_ano": {
           "2025": 228,
           "2026": 227
-        },
-        "por_grupo": {
-          "melhorias_bairros": 359,
-          "perguntas_cobrancas": 15,
-          "homenagens": 44,
-          "propostas_lei": 32,
-          "outros": 5
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 172,
-            "perguntas_cobrancas": 11,
-            "homenagens": 28,
-            "propostas_lei": 17,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 187,
-            "perguntas_cobrancas": 4,
-            "homenagens": 16,
-            "propostas_lei": 15,
-            "outros": 5
-          }
         },
         "por_tipo": [
           {
@@ -151,7 +128,30 @@
             "descricao": "Portarias RH",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 359,
+          "perguntas_cobrancas": 15,
+          "homenagens": 44,
+          "propostas_lei": 32,
+          "outros": 5
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 172,
+            "perguntas_cobrancas": 11,
+            "homenagens": 28,
+            "propostas_lei": 17,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 187,
+            "perguntas_cobrancas": 4,
+            "homenagens": 16,
+            "propostas_lei": 15,
+            "outros": 5
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 9,
@@ -173,7 +173,7 @@
       "presenca": {
         "sessoes_elegiveis": 146,
         "presencas_sessao": 130,
-        "presencas_ordem_dia": 130,
+        "presencas_ordem_dia": 129,
         "faltas_justificadas": 15,
         "faltas_nao_justificadas": 1,
         "taxa_presenca_pct": 89,
@@ -188,7 +188,7 @@
           "2026": {
             "sessoes_elegiveis": 67,
             "presencas_sessao": 61,
-            "presencas_ordem_dia": 61,
+            "presencas_ordem_dia": 60,
             "faltas_justificadas": 6,
             "faltas_nao_justificadas": 0
           }
@@ -199,29 +199,6 @@
         "por_ano": {
           "2025": 235,
           "2026": 277
-        },
-        "por_grupo": {
-          "melhorias_bairros": 393,
-          "perguntas_cobrancas": 16,
-          "homenagens": 67,
-          "propostas_lei": 33,
-          "outros": 3
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 163,
-            "perguntas_cobrancas": 11,
-            "homenagens": 44,
-            "propostas_lei": 17,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 230,
-            "perguntas_cobrancas": 5,
-            "homenagens": 23,
-            "propostas_lei": 16,
-            "outros": 3
-          }
         },
         "por_tipo": [
           {
@@ -259,7 +236,30 @@
             "descricao": "Ata de Sessão Especial",
             "total": 3
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 393,
+          "perguntas_cobrancas": 16,
+          "homenagens": 67,
+          "propostas_lei": 33,
+          "outros": 3
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 163,
+            "perguntas_cobrancas": 11,
+            "homenagens": 44,
+            "propostas_lei": 17,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 230,
+            "perguntas_cobrancas": 5,
+            "homenagens": 23,
+            "propostas_lei": 16,
+            "outros": 3
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 5,
@@ -280,11 +280,11 @@
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/110",
       "presenca": {
         "sessoes_elegiveis": 146,
-        "presencas_sessao": 134,
-        "presencas_ordem_dia": 134,
+        "presencas_sessao": 133,
+        "presencas_ordem_dia": 133,
         "faltas_justificadas": 11,
-        "faltas_nao_justificadas": 1,
-        "taxa_presenca_pct": 91.8,
+        "faltas_nao_justificadas": 2,
+        "taxa_presenca_pct": 91.1,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -295,10 +295,10 @@
           },
           "2026": {
             "sessoes_elegiveis": 67,
-            "presencas_sessao": 61,
-            "presencas_ordem_dia": 61,
+            "presencas_sessao": 60,
+            "presencas_ordem_dia": 60,
             "faltas_justificadas": 6,
-            "faltas_nao_justificadas": 0
+            "faltas_nao_justificadas": 1
           }
         }
       },
@@ -307,29 +307,6 @@
         "por_ano": {
           "2025": 264,
           "2026": 52
-        },
-        "por_grupo": {
-          "melhorias_bairros": 280,
-          "perguntas_cobrancas": 4,
-          "homenagens": 26,
-          "propostas_lei": 6,
-          "outros": 0
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 239,
-            "perguntas_cobrancas": 4,
-            "homenagens": 17,
-            "propostas_lei": 4,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 41,
-            "perguntas_cobrancas": 0,
-            "homenagens": 9,
-            "propostas_lei": 2,
-            "outros": 0
-          }
         },
         "por_tipo": [
           {
@@ -362,7 +339,30 @@
             "descricao": "Pedido de Informações",
             "total": 3
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 280,
+          "perguntas_cobrancas": 4,
+          "homenagens": 26,
+          "propostas_lei": 6,
+          "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 239,
+            "perguntas_cobrancas": 4,
+            "homenagens": 17,
+            "propostas_lei": 4,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 41,
+            "perguntas_cobrancas": 0,
+            "homenagens": 9,
+            "propostas_lei": 2,
+            "outros": 0
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 9,
@@ -410,29 +410,6 @@
         "por_ano": {
           "2025": 229,
           "2026": 175
-        },
-        "por_grupo": {
-          "melhorias_bairros": 280,
-          "perguntas_cobrancas": 48,
-          "homenagens": 46,
-          "propostas_lei": 29,
-          "outros": 1
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 157,
-            "perguntas_cobrancas": 27,
-            "homenagens": 28,
-            "propostas_lei": 17,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 123,
-            "perguntas_cobrancas": 21,
-            "homenagens": 18,
-            "propostas_lei": 12,
-            "outros": 1
-          }
         },
         "por_tipo": [
           {
@@ -485,7 +462,30 @@
             "descricao": "Projeto de Emenda a Lei Orgânica",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 280,
+          "perguntas_cobrancas": 48,
+          "homenagens": 46,
+          "propostas_lei": 29,
+          "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 157,
+            "perguntas_cobrancas": 27,
+            "homenagens": 28,
+            "propostas_lei": 17,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 123,
+            "perguntas_cobrancas": 21,
+            "homenagens": 18,
+            "propostas_lei": 12,
+            "outros": 1
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 8,
@@ -534,29 +534,6 @@
           "2025": 141,
           "2026": 92
         },
-        "por_grupo": {
-          "melhorias_bairros": 183,
-          "perguntas_cobrancas": 8,
-          "homenagens": 32,
-          "propostas_lei": 8,
-          "outros": 2
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 109,
-            "perguntas_cobrancas": 8,
-            "homenagens": 22,
-            "propostas_lei": 2,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 74,
-            "perguntas_cobrancas": 0,
-            "homenagens": 10,
-            "propostas_lei": 6,
-            "outros": 2
-          }
-        },
         "por_tipo": [
           {
             "sigla": "REQ",
@@ -593,7 +570,30 @@
             "descricao": "Pedido de Informações",
             "total": 2
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 183,
+          "perguntas_cobrancas": 8,
+          "homenagens": 32,
+          "propostas_lei": 8,
+          "outros": 2
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 109,
+            "perguntas_cobrancas": 8,
+            "homenagens": 22,
+            "propostas_lei": 2,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 74,
+            "perguntas_cobrancas": 0,
+            "homenagens": 10,
+            "propostas_lei": 6,
+            "outros": 2
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 6,
@@ -616,8 +616,8 @@
         "sessoes_elegiveis": 146,
         "presencas_sessao": 121,
         "presencas_ordem_dia": 121,
-        "faltas_justificadas": 22,
-        "faltas_nao_justificadas": 3,
+        "faltas_justificadas": 20,
+        "faltas_nao_justificadas": 5,
         "taxa_presenca_pct": 82.9,
         "por_ano": {
           "2025": {
@@ -631,8 +631,8 @@
             "sessoes_elegiveis": 67,
             "presencas_sessao": 52,
             "presencas_ordem_dia": 52,
-            "faltas_justificadas": 15,
-            "faltas_nao_justificadas": 0
+            "faltas_justificadas": 13,
+            "faltas_nao_justificadas": 2
           }
         }
       },
@@ -641,29 +641,6 @@
         "por_ano": {
           "2025": 167,
           "2026": 121
-        },
-        "por_grupo": {
-          "melhorias_bairros": 166,
-          "perguntas_cobrancas": 26,
-          "homenagens": 33,
-          "propostas_lei": 61,
-          "outros": 2
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 92,
-            "perguntas_cobrancas": 22,
-            "homenagens": 20,
-            "propostas_lei": 33,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 74,
-            "perguntas_cobrancas": 4,
-            "homenagens": 13,
-            "propostas_lei": 28,
-            "outros": 2
-          }
         },
         "por_tipo": [
           {
@@ -716,7 +693,30 @@
             "descricao": "Projeto de Resolução",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 166,
+          "perguntas_cobrancas": 26,
+          "homenagens": 33,
+          "propostas_lei": 61,
+          "outros": 2
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 92,
+            "perguntas_cobrancas": 22,
+            "homenagens": 20,
+            "propostas_lei": 33,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 74,
+            "perguntas_cobrancas": 4,
+            "homenagens": 13,
+            "propostas_lei": 28,
+            "outros": 2
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 6,
@@ -737,11 +737,11 @@
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/182",
       "presenca": {
         "sessoes_elegiveis": 146,
-        "presencas_sessao": 83,
-        "presencas_ordem_dia": 83,
-        "faltas_justificadas": 54,
-        "faltas_nao_justificadas": 9,
-        "taxa_presenca_pct": 56.8,
+        "presencas_sessao": 82,
+        "presencas_ordem_dia": 82,
+        "faltas_justificadas": 52,
+        "faltas_nao_justificadas": 12,
+        "taxa_presenca_pct": 56.2,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -752,10 +752,10 @@
           },
           "2026": {
             "sessoes_elegiveis": 67,
-            "presencas_sessao": 35,
-            "presencas_ordem_dia": 35,
-            "faltas_justificadas": 29,
-            "faltas_nao_justificadas": 3
+            "presencas_sessao": 34,
+            "presencas_ordem_dia": 34,
+            "faltas_justificadas": 27,
+            "faltas_nao_justificadas": 6
           }
         }
       },
@@ -764,29 +764,6 @@
         "por_ano": {
           "2025": 137,
           "2026": 78
-        },
-        "por_grupo": {
-          "melhorias_bairros": 122,
-          "perguntas_cobrancas": 44,
-          "homenagens": 20,
-          "propostas_lei": 29,
-          "outros": 0
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 73,
-            "perguntas_cobrancas": 27,
-            "homenagens": 17,
-            "propostas_lei": 20,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 49,
-            "perguntas_cobrancas": 17,
-            "homenagens": 3,
-            "propostas_lei": 9,
-            "outros": 0
-          }
         },
         "por_tipo": [
           {
@@ -824,7 +801,30 @@
             "descricao": "Projeto de Lei Complementar",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 122,
+          "perguntas_cobrancas": 44,
+          "homenagens": 20,
+          "propostas_lei": 29,
+          "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 73,
+            "perguntas_cobrancas": 27,
+            "homenagens": 17,
+            "propostas_lei": 20,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 49,
+            "perguntas_cobrancas": 17,
+            "homenagens": 3,
+            "propostas_lei": 9,
+            "outros": 0
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 1,
@@ -845,11 +845,11 @@
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/112",
       "presenca": {
         "sessoes_elegiveis": 146,
-        "presencas_sessao": 118,
-        "presencas_ordem_dia": 118,
-        "faltas_justificadas": 25,
-        "faltas_nao_justificadas": 3,
-        "taxa_presenca_pct": 80.8,
+        "presencas_sessao": 115,
+        "presencas_ordem_dia": 116,
+        "faltas_justificadas": 24,
+        "faltas_nao_justificadas": 6,
+        "taxa_presenca_pct": 79.5,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -860,10 +860,10 @@
           },
           "2026": {
             "sessoes_elegiveis": 67,
-            "presencas_sessao": 57,
-            "presencas_ordem_dia": 57,
-            "faltas_justificadas": 10,
-            "faltas_nao_justificadas": 0
+            "presencas_sessao": 54,
+            "presencas_ordem_dia": 55,
+            "faltas_justificadas": 9,
+            "faltas_nao_justificadas": 3
           }
         }
       },
@@ -872,29 +872,6 @@
         "por_ano": {
           "2025": 384,
           "2026": 135
-        },
-        "por_grupo": {
-          "melhorias_bairros": 453,
-          "perguntas_cobrancas": 34,
-          "homenagens": 16,
-          "propostas_lei": 15,
-          "outros": 1
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 346,
-            "perguntas_cobrancas": 20,
-            "homenagens": 8,
-            "propostas_lei": 10,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 107,
-            "perguntas_cobrancas": 14,
-            "homenagens": 8,
-            "propostas_lei": 5,
-            "outros": 1
-          }
         },
         "por_tipo": [
           {
@@ -932,7 +909,30 @@
             "descricao": "Ata de Audiência Pública",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 453,
+          "perguntas_cobrancas": 34,
+          "homenagens": 16,
+          "propostas_lei": 15,
+          "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 346,
+            "perguntas_cobrancas": 20,
+            "homenagens": 8,
+            "propostas_lei": 10,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 107,
+            "perguntas_cobrancas": 14,
+            "homenagens": 8,
+            "propostas_lei": 5,
+            "outros": 1
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -981,29 +981,6 @@
           "2025": 207,
           "2026": 181
         },
-        "por_grupo": {
-          "melhorias_bairros": 292,
-          "perguntas_cobrancas": 47,
-          "homenagens": 14,
-          "propostas_lei": 34,
-          "outros": 1
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 165,
-            "perguntas_cobrancas": 19,
-            "homenagens": 7,
-            "propostas_lei": 16,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 127,
-            "perguntas_cobrancas": 28,
-            "homenagens": 7,
-            "propostas_lei": 18,
-            "outros": 1
-          }
-        },
         "por_tipo": [
           {
             "sigla": "REQ",
@@ -1045,7 +1022,30 @@
             "descricao": "Ata de Audiência Pública",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 292,
+          "perguntas_cobrancas": 47,
+          "homenagens": 14,
+          "propostas_lei": 34,
+          "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 165,
+            "perguntas_cobrancas": 19,
+            "homenagens": 7,
+            "propostas_lei": 16,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 127,
+            "perguntas_cobrancas": 28,
+            "homenagens": 7,
+            "propostas_lei": 18,
+            "outros": 1
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -1066,7 +1066,7 @@
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/116",
       "presenca": {
         "sessoes_elegiveis": 146,
-        "presencas_sessao": 133,
+        "presencas_sessao": 132,
         "presencas_ordem_dia": 133,
         "faltas_justificadas": 12,
         "faltas_nao_justificadas": 1,
@@ -1081,7 +1081,7 @@
           },
           "2026": {
             "sessoes_elegiveis": 67,
-            "presencas_sessao": 64,
+            "presencas_sessao": 63,
             "presencas_ordem_dia": 64,
             "faltas_justificadas": 3,
             "faltas_nao_justificadas": 0
@@ -1093,29 +1093,6 @@
         "por_ano": {
           "2025": 222,
           "2026": 177
-        },
-        "por_grupo": {
-          "melhorias_bairros": 323,
-          "perguntas_cobrancas": 15,
-          "homenagens": 40,
-          "propostas_lei": 18,
-          "outros": 3
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 175,
-            "perguntas_cobrancas": 7,
-            "homenagens": 31,
-            "propostas_lei": 9,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 148,
-            "perguntas_cobrancas": 8,
-            "homenagens": 9,
-            "propostas_lei": 9,
-            "outros": 3
-          }
         },
         "por_tipo": [
           {
@@ -1158,7 +1135,30 @@
             "descricao": "Ata de Audiência Pública",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 323,
+          "perguntas_cobrancas": 15,
+          "homenagens": 40,
+          "propostas_lei": 18,
+          "outros": 3
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 175,
+            "perguntas_cobrancas": 7,
+            "homenagens": 31,
+            "propostas_lei": 9,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 148,
+            "perguntas_cobrancas": 8,
+            "homenagens": 9,
+            "propostas_lei": 9,
+            "outros": 3
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -1207,29 +1207,6 @@
           "2025": 537,
           "2026": 592
         },
-        "por_grupo": {
-          "melhorias_bairros": 1076,
-          "perguntas_cobrancas": 23,
-          "homenagens": 20,
-          "propostas_lei": 8,
-          "outros": 2
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 504,
-            "perguntas_cobrancas": 16,
-            "homenagens": 14,
-            "propostas_lei": 3,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 572,
-            "perguntas_cobrancas": 7,
-            "homenagens": 6,
-            "propostas_lei": 5,
-            "outros": 2
-          }
-        },
         "por_tipo": [
           {
             "sigla": "REQ",
@@ -1271,7 +1248,30 @@
             "descricao": "Ata de Sessão Especial",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 1076,
+          "perguntas_cobrancas": 23,
+          "homenagens": 20,
+          "propostas_lei": 8,
+          "outros": 2
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 504,
+            "perguntas_cobrancas": 16,
+            "homenagens": 14,
+            "propostas_lei": 3,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 572,
+            "perguntas_cobrancas": 7,
+            "homenagens": 6,
+            "propostas_lei": 5,
+            "outros": 2
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 6,
@@ -1292,11 +1292,11 @@
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/184",
       "presenca": {
         "sessoes_elegiveis": 146,
-        "presencas_sessao": 135,
-        "presencas_ordem_dia": 135,
-        "faltas_justificadas": 11,
-        "faltas_nao_justificadas": 0,
-        "taxa_presenca_pct": 92.5,
+        "presencas_sessao": 133,
+        "presencas_ordem_dia": 133,
+        "faltas_justificadas": 10,
+        "faltas_nao_justificadas": 3,
+        "taxa_presenca_pct": 91.1,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -1307,10 +1307,10 @@
           },
           "2026": {
             "sessoes_elegiveis": 67,
-            "presencas_sessao": 60,
-            "presencas_ordem_dia": 60,
-            "faltas_justificadas": 7,
-            "faltas_nao_justificadas": 0
+            "presencas_sessao": 58,
+            "presencas_ordem_dia": 58,
+            "faltas_justificadas": 6,
+            "faltas_nao_justificadas": 3
           }
         }
       },
@@ -1319,29 +1319,6 @@
         "por_ano": {
           "2025": 190,
           "2026": 100
-        },
-        "por_grupo": {
-          "melhorias_bairros": 193,
-          "perguntas_cobrancas": 26,
-          "homenagens": 44,
-          "propostas_lei": 23,
-          "outros": 4
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 138,
-            "perguntas_cobrancas": 19,
-            "homenagens": 22,
-            "propostas_lei": 11,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 55,
-            "perguntas_cobrancas": 7,
-            "homenagens": 22,
-            "propostas_lei": 12,
-            "outros": 4
-          }
         },
         "por_tipo": [
           {
@@ -1384,7 +1361,30 @@
             "descricao": "Ata de Audiência Pública",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 193,
+          "perguntas_cobrancas": 26,
+          "homenagens": 44,
+          "propostas_lei": 23,
+          "outros": 4
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 138,
+            "perguntas_cobrancas": 19,
+            "homenagens": 22,
+            "propostas_lei": 11,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 55,
+            "perguntas_cobrancas": 7,
+            "homenagens": 22,
+            "propostas_lei": 12,
+            "outros": 4
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 9,
@@ -1406,9 +1406,9 @@
       "presenca": {
         "sessoes_elegiveis": 146,
         "presencas_sessao": 136,
-        "presencas_ordem_dia": 136,
-        "faltas_justificadas": 10,
-        "faltas_nao_justificadas": 0,
+        "presencas_ordem_dia": 135,
+        "faltas_justificadas": 8,
+        "faltas_nao_justificadas": 2,
         "taxa_presenca_pct": 93.2,
         "por_ano": {
           "2025": {
@@ -1421,9 +1421,9 @@
           "2026": {
             "sessoes_elegiveis": 67,
             "presencas_sessao": 58,
-            "presencas_ordem_dia": 58,
-            "faltas_justificadas": 9,
-            "faltas_nao_justificadas": 0
+            "presencas_ordem_dia": 57,
+            "faltas_justificadas": 7,
+            "faltas_nao_justificadas": 2
           }
         }
       },
@@ -1432,29 +1432,6 @@
         "por_ano": {
           "2025": 80,
           "2026": 76
-        },
-        "por_grupo": {
-          "melhorias_bairros": 136,
-          "perguntas_cobrancas": 0,
-          "homenagens": 10,
-          "propostas_lei": 8,
-          "outros": 2
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 69,
-            "perguntas_cobrancas": 0,
-            "homenagens": 7,
-            "propostas_lei": 4,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 67,
-            "perguntas_cobrancas": 0,
-            "homenagens": 3,
-            "propostas_lei": 4,
-            "outros": 2
-          }
         },
         "por_tipo": [
           {
@@ -1487,7 +1464,30 @@
             "descricao": "Ata de Sessão Especial",
             "total": 2
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 136,
+          "perguntas_cobrancas": 0,
+          "homenagens": 10,
+          "propostas_lei": 8,
+          "outros": 2
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 69,
+            "perguntas_cobrancas": 0,
+            "homenagens": 7,
+            "propostas_lei": 4,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 67,
+            "perguntas_cobrancas": 0,
+            "homenagens": 3,
+            "propostas_lei": 4,
+            "outros": 2
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 9,
@@ -1536,29 +1536,6 @@
           "2025": 377,
           "2026": 506
         },
-        "por_grupo": {
-          "melhorias_bairros": 855,
-          "perguntas_cobrancas": 1,
-          "homenagens": 15,
-          "propostas_lei": 12,
-          "outros": 0
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 362,
-            "perguntas_cobrancas": 0,
-            "homenagens": 10,
-            "propostas_lei": 5,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 493,
-            "perguntas_cobrancas": 1,
-            "homenagens": 5,
-            "propostas_lei": 7,
-            "outros": 0
-          }
-        },
         "por_tipo": [
           {
             "sigla": "REQ",
@@ -1585,7 +1562,30 @@
             "descricao": "Moção",
             "total": 4
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 855,
+          "perguntas_cobrancas": 1,
+          "homenagens": 15,
+          "propostas_lei": 12,
+          "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 362,
+            "perguntas_cobrancas": 0,
+            "homenagens": 10,
+            "propostas_lei": 5,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 493,
+            "perguntas_cobrancas": 1,
+            "homenagens": 5,
+            "propostas_lei": 7,
+            "outros": 0
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 5,
@@ -1634,29 +1634,6 @@
           "2025": 49,
           "2026": 14
         },
-        "por_grupo": {
-          "melhorias_bairros": 45,
-          "perguntas_cobrancas": 0,
-          "homenagens": 16,
-          "propostas_lei": 2,
-          "outros": 0
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 34,
-            "perguntas_cobrancas": 0,
-            "homenagens": 13,
-            "propostas_lei": 2,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 11,
-            "perguntas_cobrancas": 0,
-            "homenagens": 3,
-            "propostas_lei": 0,
-            "outros": 0
-          }
-        },
         "por_tipo": [
           {
             "sigla": "REQ",
@@ -1688,7 +1665,30 @@
             "descricao": "Indicação",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 45,
+          "perguntas_cobrancas": 0,
+          "homenagens": 16,
+          "propostas_lei": 2,
+          "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 34,
+            "perguntas_cobrancas": 0,
+            "homenagens": 13,
+            "propostas_lei": 2,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 11,
+            "perguntas_cobrancas": 0,
+            "homenagens": 3,
+            "propostas_lei": 0,
+            "outros": 0
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 8,
@@ -1737,29 +1737,6 @@
           "2025": 248,
           "2026": 197
         },
-        "por_grupo": {
-          "melhorias_bairros": 400,
-          "perguntas_cobrancas": 10,
-          "homenagens": 28,
-          "propostas_lei": 6,
-          "outros": 1
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 224,
-            "perguntas_cobrancas": 7,
-            "homenagens": 15,
-            "propostas_lei": 2,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 176,
-            "perguntas_cobrancas": 3,
-            "homenagens": 13,
-            "propostas_lei": 4,
-            "outros": 1
-          }
-        },
         "por_tipo": [
           {
             "sigla": "IND",
@@ -1796,7 +1773,30 @@
             "descricao": "Ata de Sessão Especial",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 400,
+          "perguntas_cobrancas": 10,
+          "homenagens": 28,
+          "propostas_lei": 6,
+          "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 224,
+            "perguntas_cobrancas": 7,
+            "homenagens": 15,
+            "propostas_lei": 2,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 176,
+            "perguntas_cobrancas": 3,
+            "homenagens": 13,
+            "propostas_lei": 4,
+            "outros": 1
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -1819,8 +1819,8 @@
         "sessoes_elegiveis": 146,
         "presencas_sessao": 101,
         "presencas_ordem_dia": 101,
-        "faltas_justificadas": 39,
-        "faltas_nao_justificadas": 6,
+        "faltas_justificadas": 38,
+        "faltas_nao_justificadas": 7,
         "taxa_presenca_pct": 69.2,
         "por_ano": {
           "2025": {
@@ -1834,8 +1834,8 @@
             "sessoes_elegiveis": 67,
             "presencas_sessao": 47,
             "presencas_ordem_dia": 47,
-            "faltas_justificadas": 18,
-            "faltas_nao_justificadas": 2
+            "faltas_justificadas": 17,
+            "faltas_nao_justificadas": 3
           }
         }
       },
@@ -1844,29 +1844,6 @@
         "por_ano": {
           "2025": 237,
           "2026": 198
-        },
-        "por_grupo": {
-          "melhorias_bairros": 409,
-          "perguntas_cobrancas": 1,
-          "homenagens": 20,
-          "propostas_lei": 2,
-          "outros": 3
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 219,
-            "perguntas_cobrancas": 1,
-            "homenagens": 14,
-            "propostas_lei": 2,
-            "outros": 1
-          },
-          "2026": {
-            "melhorias_bairros": 190,
-            "perguntas_cobrancas": 0,
-            "homenagens": 6,
-            "propostas_lei": 0,
-            "outros": 2
-          }
         },
         "por_tipo": [
           {
@@ -1904,7 +1881,30 @@
             "descricao": "Ata de Sessão",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 409,
+          "perguntas_cobrancas": 1,
+          "homenagens": 20,
+          "propostas_lei": 2,
+          "outros": 3
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 219,
+            "perguntas_cobrancas": 1,
+            "homenagens": 14,
+            "propostas_lei": 2,
+            "outros": 1
+          },
+          "2026": {
+            "melhorias_bairros": 190,
+            "perguntas_cobrancas": 0,
+            "homenagens": 6,
+            "propostas_lei": 0,
+            "outros": 2
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -1926,7 +1926,7 @@
       "presenca": {
         "sessoes_elegiveis": 146,
         "presencas_sessao": 122,
-        "presencas_ordem_dia": 122,
+        "presencas_ordem_dia": 121,
         "faltas_justificadas": 20,
         "faltas_nao_justificadas": 4,
         "taxa_presenca_pct": 83.6,
@@ -1941,7 +1941,7 @@
           "2026": {
             "sessoes_elegiveis": 67,
             "presencas_sessao": 53,
-            "presencas_ordem_dia": 53,
+            "presencas_ordem_dia": 52,
             "faltas_justificadas": 14,
             "faltas_nao_justificadas": 0
           }
@@ -1952,29 +1952,6 @@
         "por_ano": {
           "2025": 95,
           "2026": 94
-        },
-        "por_grupo": {
-          "melhorias_bairros": 150,
-          "perguntas_cobrancas": 18,
-          "homenagens": 9,
-          "propostas_lei": 12,
-          "outros": 0
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 71,
-            "perguntas_cobrancas": 8,
-            "homenagens": 7,
-            "propostas_lei": 9,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 79,
-            "perguntas_cobrancas": 10,
-            "homenagens": 2,
-            "propostas_lei": 3,
-            "outros": 0
-          }
         },
         "por_tipo": [
           {
@@ -2007,7 +1984,30 @@
             "descricao": "Projeto de Decreto Legislativo",
             "total": 4
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 150,
+          "perguntas_cobrancas": 18,
+          "homenagens": 9,
+          "propostas_lei": 12,
+          "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 71,
+            "perguntas_cobrancas": 8,
+            "homenagens": 7,
+            "propostas_lei": 9,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 79,
+            "perguntas_cobrancas": 10,
+            "homenagens": 2,
+            "propostas_lei": 3,
+            "outros": 0
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -2028,11 +2028,11 @@
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/103",
       "presenca": {
         "sessoes_elegiveis": 146,
-        "presencas_sessao": 118,
-        "presencas_ordem_dia": 118,
-        "faltas_justificadas": 26,
-        "faltas_nao_justificadas": 2,
-        "taxa_presenca_pct": 80.8,
+        "presencas_sessao": 116,
+        "presencas_ordem_dia": 116,
+        "faltas_justificadas": 25,
+        "faltas_nao_justificadas": 5,
+        "taxa_presenca_pct": 79.5,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -2043,10 +2043,10 @@
           },
           "2026": {
             "sessoes_elegiveis": 67,
-            "presencas_sessao": 52,
-            "presencas_ordem_dia": 52,
-            "faltas_justificadas": 15,
-            "faltas_nao_justificadas": 0
+            "presencas_sessao": 50,
+            "presencas_ordem_dia": 50,
+            "faltas_justificadas": 14,
+            "faltas_nao_justificadas": 3
           }
         }
       },
@@ -2055,29 +2055,6 @@
         "por_ano": {
           "2025": 159,
           "2026": 91
-        },
-        "por_grupo": {
-          "melhorias_bairros": 207,
-          "perguntas_cobrancas": 0,
-          "homenagens": 31,
-          "propostas_lei": 12,
-          "outros": 0
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 135,
-            "perguntas_cobrancas": 0,
-            "homenagens": 16,
-            "propostas_lei": 8,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 72,
-            "perguntas_cobrancas": 0,
-            "homenagens": 15,
-            "propostas_lei": 4,
-            "outros": 0
-          }
         },
         "por_tipo": [
           {
@@ -2110,7 +2087,30 @@
             "descricao": "Relatórios",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 207,
+          "perguntas_cobrancas": 0,
+          "homenagens": 31,
+          "propostas_lei": 12,
+          "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 135,
+            "perguntas_cobrancas": 0,
+            "homenagens": 16,
+            "propostas_lei": 8,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 72,
+            "perguntas_cobrancas": 0,
+            "homenagens": 15,
+            "propostas_lei": 4,
+            "outros": 0
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 6,
@@ -2159,29 +2159,6 @@
           "2025": 98,
           "2026": 74
         },
-        "por_grupo": {
-          "melhorias_bairros": 107,
-          "perguntas_cobrancas": 52,
-          "homenagens": 6,
-          "propostas_lei": 6,
-          "outros": 1
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 67,
-            "perguntas_cobrancas": 20,
-            "homenagens": 6,
-            "propostas_lei": 5,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 40,
-            "perguntas_cobrancas": 32,
-            "homenagens": 0,
-            "propostas_lei": 1,
-            "outros": 1
-          }
-        },
         "por_tipo": [
           {
             "sigla": "IND",
@@ -2218,7 +2195,30 @@
             "descricao": "Ata de Sessão Especial",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 107,
+          "perguntas_cobrancas": 52,
+          "homenagens": 6,
+          "propostas_lei": 6,
+          "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 67,
+            "perguntas_cobrancas": 20,
+            "homenagens": 6,
+            "propostas_lei": 5,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 40,
+            "perguntas_cobrancas": 32,
+            "homenagens": 0,
+            "propostas_lei": 1,
+            "outros": 1
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 5,
@@ -2239,11 +2239,11 @@
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/18",
       "presenca": {
         "sessoes_elegiveis": 50,
-        "presencas_sessao": 48,
-        "presencas_ordem_dia": 48,
+        "presencas_sessao": 46,
+        "presencas_ordem_dia": 46,
         "faltas_justificadas": 1,
-        "faltas_nao_justificadas": 1,
-        "taxa_presenca_pct": 96,
+        "faltas_nao_justificadas": 3,
+        "taxa_presenca_pct": 92,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 0,
@@ -2254,10 +2254,10 @@
           },
           "2026": {
             "sessoes_elegiveis": 50,
-            "presencas_sessao": 48,
-            "presencas_ordem_dia": 48,
+            "presencas_sessao": 46,
+            "presencas_ordem_dia": 46,
             "faltas_justificadas": 1,
-            "faltas_nao_justificadas": 1
+            "faltas_nao_justificadas": 3
           }
         }
       },
@@ -2266,29 +2266,6 @@
         "por_ano": {
           "2025": 0,
           "2026": 206
-        },
-        "por_grupo": {
-          "melhorias_bairros": 188,
-          "perguntas_cobrancas": 0,
-          "homenagens": 12,
-          "propostas_lei": 6,
-          "outros": 0
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 0,
-            "perguntas_cobrancas": 0,
-            "homenagens": 0,
-            "propostas_lei": 0,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 188,
-            "perguntas_cobrancas": 0,
-            "homenagens": 12,
-            "propostas_lei": 6,
-            "outros": 0
-          }
         },
         "por_tipo": [
           {
@@ -2316,7 +2293,30 @@
             "descricao": "Projeto de Decreto Legislativo",
             "total": 2
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 188,
+          "perguntas_cobrancas": 0,
+          "homenagens": 12,
+          "propostas_lei": 6,
+          "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 188,
+            "perguntas_cobrancas": 0,
+            "homenagens": 12,
+            "propostas_lei": 6,
+            "outros": 0
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 2,
@@ -2339,8 +2339,8 @@
         "sessoes_elegiveis": 146,
         "presencas_sessao": 127,
         "presencas_ordem_dia": 127,
-        "faltas_justificadas": 16,
-        "faltas_nao_justificadas": 3,
+        "faltas_justificadas": 15,
+        "faltas_nao_justificadas": 4,
         "taxa_presenca_pct": 87,
         "por_ano": {
           "2025": {
@@ -2354,8 +2354,8 @@
             "sessoes_elegiveis": 67,
             "presencas_sessao": 56,
             "presencas_ordem_dia": 56,
-            "faltas_justificadas": 11,
-            "faltas_nao_justificadas": 0
+            "faltas_justificadas": 10,
+            "faltas_nao_justificadas": 1
           }
         }
       },
@@ -2364,29 +2364,6 @@
         "por_ano": {
           "2025": 481,
           "2026": 160
-        },
-        "por_grupo": {
-          "melhorias_bairros": 614,
-          "perguntas_cobrancas": 3,
-          "homenagens": 21,
-          "propostas_lei": 3,
-          "outros": 0
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 461,
-            "perguntas_cobrancas": 3,
-            "homenagens": 15,
-            "propostas_lei": 2,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 153,
-            "perguntas_cobrancas": 0,
-            "homenagens": 6,
-            "propostas_lei": 1,
-            "outros": 0
-          }
         },
         "por_tipo": [
           {
@@ -2419,7 +2396,30 @@
             "descricao": "Pedido de Informações",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 614,
+          "perguntas_cobrancas": 3,
+          "homenagens": 21,
+          "propostas_lei": 3,
+          "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 461,
+            "perguntas_cobrancas": 3,
+            "homenagens": 15,
+            "propostas_lei": 2,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 153,
+            "perguntas_cobrancas": 0,
+            "homenagens": 6,
+            "propostas_lei": 1,
+            "outros": 0
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 9,
@@ -2440,7 +2440,7 @@
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/181",
       "presenca": {
         "sessoes_elegiveis": 146,
-        "presencas_sessao": 115,
+        "presencas_sessao": 114,
         "presencas_ordem_dia": 115,
         "faltas_justificadas": 26,
         "faltas_nao_justificadas": 5,
@@ -2455,7 +2455,7 @@
           },
           "2026": {
             "sessoes_elegiveis": 67,
-            "presencas_sessao": 54,
+            "presencas_sessao": 53,
             "presencas_ordem_dia": 54,
             "faltas_justificadas": 13,
             "faltas_nao_justificadas": 0
@@ -2467,29 +2467,6 @@
         "por_ano": {
           "2025": 269,
           "2026": 136
-        },
-        "por_grupo": {
-          "melhorias_bairros": 351,
-          "perguntas_cobrancas": 17,
-          "homenagens": 28,
-          "propostas_lei": 8,
-          "outros": 1
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 237,
-            "perguntas_cobrancas": 11,
-            "homenagens": 16,
-            "propostas_lei": 5,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 114,
-            "perguntas_cobrancas": 6,
-            "homenagens": 12,
-            "propostas_lei": 3,
-            "outros": 1
-          }
         },
         "por_tipo": [
           {
@@ -2532,7 +2509,30 @@
             "descricao": "Projeto de Resolução",
             "total": 1
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 351,
+          "perguntas_cobrancas": 17,
+          "homenagens": 28,
+          "propostas_lei": 8,
+          "outros": 1
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 237,
+            "perguntas_cobrancas": 11,
+            "homenagens": 16,
+            "propostas_lei": 5,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 114,
+            "perguntas_cobrancas": 6,
+            "homenagens": 12,
+            "propostas_lei": 3,
+            "outros": 1
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 7,
@@ -2581,29 +2581,6 @@
           "2025": 159,
           "2026": 19
         },
-        "por_grupo": {
-          "melhorias_bairros": 147,
-          "perguntas_cobrancas": 0,
-          "homenagens": 26,
-          "propostas_lei": 5,
-          "outros": 0
-        },
-        "por_ano_grupo": {
-          "2025": {
-            "melhorias_bairros": 132,
-            "perguntas_cobrancas": 0,
-            "homenagens": 23,
-            "propostas_lei": 4,
-            "outros": 0
-          },
-          "2026": {
-            "melhorias_bairros": 15,
-            "perguntas_cobrancas": 0,
-            "homenagens": 3,
-            "propostas_lei": 1,
-            "outros": 0
-          }
-        },
         "por_tipo": [
           {
             "sigla": "REQ",
@@ -2630,7 +2607,30 @@
             "descricao": "Projeto de Decreto Legislativo",
             "total": 2
           }
-        ]
+        ],
+        "por_grupo": {
+          "melhorias_bairros": 147,
+          "perguntas_cobrancas": 0,
+          "homenagens": 26,
+          "propostas_lei": 5,
+          "outros": 0
+        },
+        "por_ano_grupo": {
+          "2025": {
+            "melhorias_bairros": 132,
+            "perguntas_cobrancas": 0,
+            "homenagens": 23,
+            "propostas_lei": 4,
+            "outros": 0
+          },
+          "2026": {
+            "melhorias_bairros": 15,
+            "perguntas_cobrancas": 0,
+            "homenagens": 3,
+            "propostas_lei": 1,
+            "outros": 0
+          }
+        }
       },
       "votacoes_nominais": {
         "total": 6,
@@ -2934,8 +2934,8 @@
       "ym": "2026-11",
       "label": "Nov/26",
       "ano": 2026,
-      "total": 213,
-      "bairros": 112,
+      "total": 215,
+      "bairros": 114,
       "leis": 35,
       "homenagens": 48,
       "cobrancas": 15
@@ -2944,8 +2944,8 @@
       "ym": "2026-12",
       "label": "Dez/26",
       "ano": 2026,
-      "total": 374,
-      "bairros": 349,
+      "total": 372,
+      "bairros": 347,
       "leis": 8,
       "homenagens": 14,
       "cobrancas": 3
