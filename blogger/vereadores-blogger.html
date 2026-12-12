@@ -1401,7 +1401,6 @@
               <button type="button" class="vstm-period-btn ${state.periodo === 'todos' ? 'active' : ''}" data-periodo="todos">Mandato todo</button>
               ${r.anos_coletados.map((a) => `<button type="button" class="vstm-period-btn ${state.periodo === String(a) ? 'active' : ''}" data-periodo="${a}">${a}</button>`).join('')}
             </div>
-            <button type="button" class="vstm-csv-btn" id="vstm-export-csv" title="Baixar tabela oficial em CSV para Excel/Google Sheets">⬇ Exportar CSV</button>
             <span class="vstm-badge-official">✓ ${esc(r.atualizado_em_br)}</span>
           </div>
         </div>
