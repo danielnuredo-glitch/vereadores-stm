@@ -1171,6 +1171,72 @@
     color: #f1f5f9;
   }
 
+  /* Barras pareadas 2025 vs 2026 + cards comparativos do Duodécimo */
+  :is(#vstm-app, #vstm-modal-root) .vstm-mchart-grouped {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 180px;
+    padding: 18px 6px 4px;
+    border-bottom: 1px solid var(--vstm-border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mgrp-col {
+    flex: 1 0 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 5px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mgrp-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mgrp-barwrap {
+    flex: 1;
+    max-width: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-duo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-duo-card {
+    background: var(--vstm-bg);
+    border: 1px solid var(--vstm-border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-duo-details {
+    margin-top: 8px;
+    font-size: 0.82rem;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-duo-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--vstm-navy-2);
+    padding: 4px 0;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-duo-card {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
   /* Footer */
   :is(#vstm-app, #vstm-modal-root) .vstm-footer {
     margin-top: 22px;
@@ -1194,7 +1260,8 @@
     }
     :is(#vstm-app, #vstm-modal-root) .vstm-strip3,
     :is(#vstm-app, #vstm-modal-root) .vstm-comp-grid,
-    :is(#vstm-app, #vstm-modal-root) .vstm-grid2 {
+    :is(#vstm-app, #vstm-modal-root) .vstm-grid2,
+    :is(#vstm-app, #vstm-modal-root) .vstm-duo-grid {
       grid-template-columns: 1fr;
     }
     :is(#vstm-app, #vstm-modal-root) .vstm-hero {
@@ -1303,6 +1370,7 @@
     periodo: 'todos',
     tab: 'vereadores',
     gestaoDiariasModo: 'pessoas',
+    gestaoDiariasSoVer: false,
     gestaoListaModo: 'contratos',
     gestaoBusca: '',
     gestaoLimit: 12,
@@ -1355,12 +1423,11 @@
       <div class="vstm-modal-backdrop" id="vstm-help-backdrop">
         <div class="vstm-help-popup" role="dialog" aria-modal="true">
           <div class="vstm-help-popup-head">
-            <strong style="font-size:0.98rem;">${esc(h.titulo)}</strong>
-            <button type="button" class="vstm-modal-close" id="vstm-help-close" aria-label="Fechar">×</button>
+            <strong style="font-size:0.95rem;">${esc(h.titulo)}</strong>
+            <button type="button" class="vstm-modal-close" id="vstm-help-close" aria-label="Fechar" style="width:30px;height:30px;font-size:1.1rem;">×</button>
           </div>
           <div class="vstm-help-popup-body">
-            <p style="margin:0 0 14px;">${esc(h.texto)}</p>
-            <button type="button" class="vstm-btn" id="vstm-help-ok">Entendi</button>
+            <p style="margin:0;">${esc(h.texto)}</p>
           </div>
         </div>
       </div>
@@ -2125,11 +2192,25 @@
     const pctTram = ((plRes.em_tramitacao / plTot) * 100).toFixed(1);
     const pctEnc = ((plRes.encerrados_ou_resultado / plTot) * 100).toFixed(1);
 
+    // Monta comparação mês a mês pareada (2025 vs 2026 lado a lado) quando em "Mandato todo"
+    const MESES_NOMES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    const mesesPareados = [];
+    if (state.periodo === 'todos') {
+      const byMes = new Map();
+      for (const m of mensal) {
+        const mesNum = Number(m.ym.split('-')[1]);
+        if (!byMes.has(mesNum)) byMes.set(mesNum, { mesNum, label: MESES_NOMES[mesNum - 1], m25: null, m26: null });
+        if (m.ano === 2025) byMes.get(mesNum).m25 = m;
+        else if (m.ano === 2026) byMes.get(mesNum).m26 = m;
+      }
+      mesesPareados.push(...[...byMes.values()].sort((a, b) => a.mesNum - b.mesNum));
+    }
+
     return `
       <div class="vstm-panel">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
           <div>
-            <h3 class="vstm-panel-title">Evolução mês a mês da Câmara (${state.periodo === 'todos' ? r.anos_coletados.join('–') : state.periodo})</h3>
+            <h3 class="vstm-panel-title">Evolução mês a mês da Câmara (${state.periodo === 'todos' ? '2025 × 2026 lado a lado' : state.periodo})</h3>
             <p class="vstm-panel-sub">Total de matérias únicas apresentadas pelos vereadores em cada mês (passe o mouse ou toque para detalhes).</p>
           </div>
           <div style="display:flex;gap:12px;font-size:0.78rem;color:var(--vstm-muted);">
@@ -2137,26 +2218,52 @@
             <span><b style="color:#0d7a5f;">■</b> 2026</span>
           </div>
         </div>
-        <div class="vstm-mchart">
-          ${mensal.map((m) => {
-            const hPct = Math.max(4, Math.round((m.total / maxMes) * 100));
-            const cor = m.ano === 2025 ? '#2563eb' : '#0d7a5f';
-            return `
-              <div class="vstm-mbar-col" title="${esc(m.label)}: ${m.total} propostas (Bairros: ${m.bairros} | Leis: ${m.leis} | Homenagens: ${m.homenagens})">
-                <span class="vstm-mbar-val">${m.total}</span>
-                <div class="vstm-mbar" style="height:${hPct}%;background:${cor};"></div>
-                <span class="vstm-mbar-lbl">${esc(m.label)}</span>
-              </div>
-            `;
-          }).join('')}
-        </div>
+        ${state.periodo === 'todos' ? `
+          <div class="vstm-mchart-grouped">
+            ${mesesPareados.map((grp) => {
+              const v25 = grp.m25?.total || 0;
+              const v26 = grp.m26?.total || 0;
+              const h25 = v25 ? Math.max(5, Math.round((v25 / maxMes) * 100)) : 0;
+              const h26 = v26 ? Math.max(5, Math.round((v26 / maxMes) * 100)) : 0;
+              return `
+                <div class="vstm-mgrp-col">
+                  <div class="vstm-mgrp-bars">
+                    <div class="vstm-mgrp-barwrap" title="${grp.m25 ? `${grp.label}/25: ${v25} propostas (Bairros: ${grp.m25.bairros} | Leis: ${grp.m25.leis})` : `${grp.label}/25: sem registro`}">
+                      <span class="vstm-mbar-val">${v25 || ''}</span>
+                      ${v25 ? `<div class="vstm-mbar" style="height:${h25}%;background:#2563eb;"></div>` : `<div style="height:2px;width:100%;background:var(--vstm-border);"></div>`}
+                    </div>
+                    <div class="vstm-mgrp-barwrap" title="${grp.m26 ? `${grp.label}/26: ${v26} propostas (Bairros: ${grp.m26.bairros} | Leis: ${grp.m26.leis})` : `${grp.label}/26: sem registro`}">
+                      <span class="vstm-mbar-val">${v26 || ''}</span>
+                      ${v26 ? `<div class="vstm-mbar" style="height:${h26}%;background:#0d7a5f;"></div>` : `<div style="height:2px;width:100%;background:var(--vstm-border);"></div>`}
+                    </div>
+                  </div>
+                  <span class="vstm-mbar-lbl" style="font-weight:600;">${esc(grp.label)}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : `
+          <div class="vstm-mchart">
+            ${mensal.map((m) => {
+              const hPct = Math.max(4, Math.round((m.total / maxMes) * 100));
+              const cor = m.ano === 2025 ? '#2563eb' : '#0d7a5f';
+              return `
+                <div class="vstm-mbar-col" title="${esc(m.label)}: ${m.total} propostas (Bairros: ${m.bairros} | Leis: ${m.leis} | Homenagens: ${m.homenagens})">
+                  <span class="vstm-mbar-val">${m.total}</span>
+                  <div class="vstm-mbar" style="height:${hPct}%;background:${cor};"></div>
+                  <span class="vstm-mbar-lbl">${esc(m.label)}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
       </div>
 
       <div class="vstm-panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
             <h3 class="vstm-panel-title">Comparador lado a lado</h3>
-            <p class="vstm-panel-sub" style="margin-bottom:0;">Escolha quaisquer 2 vereadores para comparar presença e perfil de propostas no período selecionado.</p>
+            <p class="vstm-panel-sub" style="margin-bottom:0;">Escolha 2 vereadores para comparar presença e perfil de propostas no período selecionado.</p>
           </div>
           <button type="button" class="vstm-btn vstm-btn-outline" style="width:auto;padding:6px 12px;font-size:0.8rem;" id="vstm-copy-comp-link">
             Copiar link da comparação
@@ -2369,10 +2476,12 @@
     const totDiarVal = diarias.reduce((a, x) => a + x.valor, 0);
     const maxDuo = Math.max(1, ...repasses.map((x) => x.valor_realizado));
 
-    // Ranking dinâmico de diárias para o período selecionado
+    // Ranking dinâmico de diárias para o período selecionado (com filtro opcional só vereadores)
+    const diariasFiltradas = state.gestaoDiariasSoVer ? diarias.filter((d) => d.eh_vereador) : diarias;
+    const totDiarValRank = diariasFiltradas.reduce((a, x) => a + x.valor, 0);
     const pMap = new Map();
     const dMap = new Map();
-    for (const d of diarias) {
+    for (const d of diariasFiltradas) {
       if (!pMap.has(d.nome)) pMap.set(d.nome, { nome: d.nome, cargo: d.cargo, viagens: 0, valor: 0 });
       const p = pMap.get(d.nome);
       p.viagens++;
@@ -2387,6 +2496,39 @@
     const rankDestinos = [...dMap.values()].sort((a, b) => b.valor - a.valor).slice(0, 6);
     const maxP = Math.max(1, rankPessoas[0]?.valor || 1);
     const maxD = Math.max(1, rankDestinos[0]?.valor || 1);
+
+    // Agrupamento anual do Duodécimo (2025 vs 2026 lado a lado)
+    const duoPorAnoMap = new Map();
+    for (const r of repasses) {
+      if (!duoPorAnoMap.has(r.ano)) duoPorAnoMap.set(r.ano, { ano: r.ano, meses: 0, total: 0, media: 0 });
+      const a = duoPorAnoMap.get(r.ano);
+      a.meses++;
+      a.total += r.valor_realizado;
+    }
+    const duoAnos = [...duoPorAnoMap.values()]
+      .sort((a, b) => a.ano - b.ano)
+      .map((a) => ({ ...a, media: a.meses > 0 ? a.total / a.meses : 0 }));
+    const maxDuoAnual = Math.max(1, ...duoAnos.map((a) => a.total));
+    const variacaoMensalPct =
+      duoAnos.length >= 2 && duoAnos[0].media > 0
+        ? (((duoAnos[duoAnos.length - 1].media - duoAnos[0].media) / duoAnos[0].media) * 100).toFixed(1).replace('.', ',')
+        : null;
+
+    // Hierarquia oficial da Mesa Diretora
+    const ordemCargoMesa = (cargo) => {
+      const c = normBusca(cargo);
+      if (c === 'presidente') return 1;
+      if (c.includes('1') && c.includes('vice')) return 2;
+      if (c.includes('2') && c.includes('vice')) return 3;
+      if (c.includes('1') && c.includes('secret')) return 4;
+      if (c.includes('2') && c.includes('secret')) return 5;
+      if (c.includes('3') && c.includes('secret')) return 6;
+      if (c.includes('4') && c.includes('secret')) return 7;
+      return 99;
+    };
+    const mesaOrdenada = [...(g.mesa_diretora.membros || [])].sort(
+      (a, b) => ordemCargoMesa(a.cargo) - ordemCargoMesa(b.cargo)
+    );
 
     // Filtro da lista de Contratos / Licitações / Diárias
     const qNorm = normBusca(state.gestaoBusca);
@@ -2450,34 +2592,59 @@
       </div>
 
       <div class="vstm-panel">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
-            <h3 class="vstm-panel-title">Repasses do Duodécimo mês a mês ${helpIcon('duodecimo')}</h3>
-            <p class="vstm-panel-sub">Valores reais repassados pela Prefeitura à Câmara (${state.periodo === 'todos' ? g.periodo : state.periodo}). Total exato: <strong>${esc(formatBRL(totDuo))}</strong>.</p>
+            <h3 class="vstm-panel-title">Repasses do Duodécimo (${state.periodo === 'todos' ? '2025 × 2026' : state.periodo}) ${helpIcon('duodecimo')}</h3>
+            <p class="vstm-panel-sub" style="margin-bottom:0;">
+              Total acumulado no período: <strong>${esc(formatBRL(totDuo))}</strong> em ${repasses.length} parcelas mensais.
+              ${variacaoMensalPct ? `Parcela mensal variou <strong>+${variacaoMensalPct}%</strong> de ${duoAnos[0].ano} para ${duoAnos[duoAnos.length - 1].ano}.` : ''}
+            </p>
           </div>
-          <div style="display:flex;gap:12px;font-size:0.78rem;color:var(--vstm-muted);">
-            <span><b style="color:#2563eb;">■</b> 2025</span>
-            <span><b style="color:#0d7a5f;">■</b> 2026</span>
-          </div>
+          <a href="${esc(g.fontes.repasses)}" target="_blank" rel="noopener" style="font-size:0.8rem;font-weight:600;white-space:nowrap;">Fonte: Portal CR2 ↗</a>
         </div>
-        <div class="vstm-mchart" style="height:170px;">
-          ${repasses.map((r) => {
-            const hPct = Math.max(6, Math.round((r.valor_realizado / maxDuo) * 100));
-            const mi = (r.valor_realizado / 1_000_000).toFixed(1).replace('.', ',');
-            const cor = r.ano === 2025 ? '#2563eb' : '#0d7a5f';
+
+        <div class="vstm-duo-grid">
+          ${duoAnos.map((a) => {
+            const cor = a.ano === 2025 ? '#2563eb' : '#0d7a5f';
+            const wPct = ((a.total / maxDuoAnual) * 100).toFixed(1);
             return `
-              <div class="vstm-mbar-col" title="${esc(r.label)}: ${esc(formatBRL(r.valor_realizado))} (Previsto: ${esc(formatBRL(r.valor_previsto))})">
-                <span class="vstm-mbar-val">${mi}M</span>
-                <div class="vstm-mbar" style="height:${hPct}%;background:${cor};"></div>
-                <span class="vstm-mbar-lbl">${esc(r.label)}</span>
+              <div class="vstm-duo-card" style="border-left:4px solid ${cor};">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;">
+                  <strong style="font-size:1.05rem;color:var(--vstm-navy);">${a.ano}</strong>
+                  <span class="vstm-pill">${a.meses} ${a.meses === 1 ? 'mês' : 'meses'} pagos</span>
+                </div>
+                <div style="font-size:1.25rem;font-weight:800;color:var(--vstm-navy);margin-bottom:4px;">${esc(formatBRL(a.total))}</div>
+                <div style="font-size:0.8rem;color:var(--vstm-muted);margin-bottom:8px;">
+                  Parcela mensal média: <strong>${esc(formatBRL(a.media))}/mês</strong>
+                </div>
+                <div class="vstm-rank-bar" style="height:8px;"><div class="vstm-rank-fill" style="width:${wPct}%;background:${cor};"></div></div>
               </div>
             `;
           }).join('')}
         </div>
+
+        <details class="vstm-duo-details">
+          <summary>Ver todas as ${repasses.length} parcelas mês a mês (datas e valores exatos)</summary>
+          <div style="overflow-x:auto;margin-top:8px;">
+            <table class="vstm-table">
+              <thead><tr><th>Mês/Ano</th><th>Data do repasse</th><th>Valor Previsto</th><th>Valor Realizado</th></tr></thead>
+              <tbody>
+                ${[...repasses].reverse().map((r) => `
+                  <tr>
+                    <td><strong>${esc(r.label)}</strong></td>
+                    <td>${formatDateBr(r.data)}</td>
+                    <td>${esc(formatBRL(r.valor_previsto))}</td>
+                    <td><strong>${esc(formatBRL(r.valor_realizado))}</strong></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
 
       <div class="vstm-grid2" style="margin-bottom:16px;">
-        <div class="vstm-panel" style="margin-bottom:0;">
+        <div class="vstm-panel" style="margin-bottom:0;display:flex;flex-direction:column;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <h3 class="vstm-panel-title" style="margin:0;">Diárias de Viagem ${helpIcon('diarias')}</h3>
             <div class="vstm-subtabs" style="margin:0;">
@@ -2485,7 +2652,12 @@
               <button type="button" class="vstm-subtab ${state.gestaoDiariasModo === 'destinos' ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" data-gdmodo="destinos">Por destino</button>
             </div>
           </div>
-          <p class="vstm-panel-sub">Total no período: <strong>${esc(formatBRL(totDiarVal))}</strong> em ${diarias.length} viagens oficiais.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+            <p class="vstm-panel-sub" style="margin:0;"><strong>${esc(formatBRL(totDiarValRank))}</strong> em ${diariasFiltradas.length} viagens (${pMap.size} pessoas).</p>
+            <button type="button" class="vstm-chip" id="vstm-toggle-so-ver" style="${state.gestaoDiariasSoVer ? 'background:var(--vstm-navy);color:#fff;border-color:var(--vstm-navy);' : ''}">
+              ${state.gestaoDiariasSoVer ? '✓ Só vereadores' : 'Filtrar: só vereadores'}
+            </button>
+          </div>
           ${state.gestaoDiariasModo === 'pessoas'
             ? rankPessoas.map((p) => `
                 <div class="vstm-rank-row" style="margin-bottom:8px;">
@@ -2506,13 +2678,16 @@
                 </div>
               `).join('')
           }
+          <button type="button" class="vstm-btn vstm-btn-outline" style="margin-top:auto;padding:7px 10px;font-size:0.8rem;" id="vstm-go-lista-diarias">
+            Ver todas as ${diarias.length} viagens registradas →
+          </button>
         </div>
 
         <div class="vstm-panel" style="margin-bottom:0;">
           <h3 class="vstm-panel-title">Mesa Diretora e Estrutura</h3>
-          <p class="vstm-panel-sub">${esc(g.mesa_diretora.descricao)} • <a href="${esc(g.fontes.mesa_sapl)}" target="_blank" rel="noopener">SAPL ↗</a></p>
+          <p class="vstm-panel-sub">Biênio 2025–2026 • 20ª Legislatura • <a href="${esc(g.fontes.mesa_sapl)}" target="_blank" rel="noopener">SAPL ↗</a></p>
 
-          ${g.mesa_diretora.membros.map((m) => `
+          ${mesaOrdenada.map((m) => `
             <div class="vstm-mesa-row">
               <strong>${esc(m.nome)}</strong>
               <span class="vstm-pill">${esc(m.cargo)}</span>
@@ -2532,7 +2707,7 @@
         </div>
       </div>
 
-      <div class="vstm-panel" style="margin-bottom:0;">
+      <div class="vstm-panel" id="vstm-gestao-lista-box" style="margin-bottom:0;">
         <div class="vstm-subtabs" style="margin-bottom:10px;">
           <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'contratos' ? 'active' : ''}" data-glmodo="contratos">Contratos (${contratos.length})</button>
           <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'licitacoes' ? 'active' : ''}" data-glmodo="licitacoes">Licitações (${licitacoes.length})</button>
@@ -2976,6 +3151,20 @@
     root.querySelectorAll('[data-gdmodo]').forEach((btn) => {
       btn.addEventListener('click', () => { state.gestaoDiariasModo = btn.getAttribute('data-gdmodo'); render(); });
     });
+    const toggleSoVer = root.querySelector('#vstm-toggle-so-ver');
+    if (toggleSoVer) {
+      toggleSoVer.addEventListener('click', () => { state.gestaoDiariasSoVer = !state.gestaoDiariasSoVer; render(); });
+    }
+    const goListaDiarias = root.querySelector('#vstm-go-lista-diarias');
+    if (goListaDiarias) {
+      goListaDiarias.addEventListener('click', () => {
+        state.gestaoListaModo = 'diarias';
+        state.gestaoLimit = 20;
+        render();
+        const box = root.querySelector('#vstm-gestao-lista-box');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
     root.querySelectorAll('[data-glmodo]').forEach((btn) => {
       btn.addEventListener('click', () => { state.gestaoListaModo = btn.getAttribute('data-glmodo'); state.gestaoLimit = 12; render(); });
     });
