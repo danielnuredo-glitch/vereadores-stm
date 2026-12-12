@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -202,24 +202,30 @@
     margin-top: 2px;
   }
 
-  /* Main Tabs */
+  /* Main Tabs (1 linha limpa no desktop 940px; rolagem horizontal suave no celular) */
   :is(#vstm-app, #vstm-modal-root) .vstm-tabs {
     display: flex;
-    gap: 8px;
+    gap: 4px;
     border-bottom: 2px solid var(--vstm-border);
     margin-bottom: 18px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
+  :is(#vstm-app, #vstm-modal-root) .vstm-tabs::-webkit-scrollbar { display: none; }
   :is(#vstm-app, #vstm-modal-root) .vstm-tab {
     background: transparent;
     border: none;
-    padding: 10px 16px;
-    font-size: 0.92rem;
+    padding: 10px 12px;
+    font-size: 0.87rem;
     font-weight: 600;
     color: var(--vstm-muted);
     cursor: pointer;
     border-bottom: 2px solid transparent;
     margin-bottom: -2px;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: color 0.15s, border-color 0.15s;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-tab:hover {
@@ -694,6 +700,8 @@
     border-radius: var(--vstm-radius);
     padding: 16px 18px;
     margin-bottom: 16px;
+    min-width: 0;
+    max-width: 100%;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-panel-title {
     margin: 0 0 4px;
@@ -976,6 +984,8 @@
     padding: 16px 6px 4px;
     border-bottom: 1px solid var(--vstm-border);
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-mbar-col {
     flex: 1 0 28px;
@@ -1033,15 +1043,19 @@
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-grid2 {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 14px;
+    align-items: start;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-grid2 > * {
+    min-width: 0;
   }
   body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-comp-box {
     background: #1e293b;
     border-color: #334155;
   }
 
-  /* Ícone ? clicável para explicações em linguagem simples (celular + desktop) */
+  /* Popup centralizado para explicação do ícone ? */
   :is(#vstm-app, #vstm-modal-root) .vstm-help-btn {
     display: inline-flex;
     align-items: center;
@@ -1055,11 +1069,12 @@
     font-size: 0.7rem;
     font-weight: 800;
     cursor: pointer;
-    margin-left: 5px;
+    margin-left: 4px;
     padding: 0;
     vertical-align: middle;
     line-height: 1;
-    opacity: 0.8;
+    flex-shrink: 0;
+    opacity: 0.85;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-help-btn:hover {
     opacity: 1;
@@ -1068,39 +1083,42 @@
     color: #fff;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-hero .vstm-help-btn {
-    color: rgba(255,255,255,0.85);
-    border-color: rgba(255,255,255,0.55);
+    color: rgba(255,255,255,0.88);
+    border-color: rgba(255,255,255,0.6);
   }
-  :is(#vstm-app, #vstm-modal-root) .vstm-help-popover {
+  :is(#vstm-app, #vstm-modal-root) .vstm-help-popup {
+    background: #fff;
+    color: var(--vstm-text);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-help-popup-head {
     background: var(--vstm-navy);
     color: #fff;
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    font-size: 0.84rem;
+    padding: 14px 16px;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    box-shadow: 0 8px 24px rgba(15, 41, 66, 0.18);
+    align-items: center;
+    gap: 10px;
   }
-  :is(#vstm-app, #vstm-modal-root) .vstm-help-close {
-    background: rgba(255,255,255,0.18);
-    border: none;
-    color: #fff;
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
-    cursor: pointer;
-    flex-shrink: 0;
-    font-size: 1rem;
-    line-height: 1;
+  :is(#vstm-app, #vstm-modal-root) .vstm-help-popup-body {
+    padding: 16px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-help-popup {
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #334155;
   }
 
   /* Gestão da Câmara: 4 KPIs brancos + cards */
   :is(#vstm-app, #vstm-modal-root) .vstm-gkpis {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
     margin-bottom: 16px;
   }
@@ -1110,18 +1128,20 @@
     border-top: 3px solid var(--vstm-navy);
     border-radius: var(--vstm-radius);
     padding: 13px 14px;
+    min-width: 0;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-gkpi-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 4px;
     font-size: 0.78rem;
     font-weight: 700;
     color: var(--vstm-muted);
     margin-bottom: 5px;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-gkpi-val {
-    font-size: 1.22rem;
+    font-size: 1.18rem;
     font-weight: 800;
     color: var(--vstm-navy);
     line-height: 1.2;
@@ -1130,6 +1150,9 @@
     font-size: 0.74rem;
     color: var(--vstm-muted);
     margin-top: 4px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-gkpi-sub a {
+    white-space: nowrap;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-mesa-row {
     display: flex;
@@ -1336,16 +1359,21 @@
     return `<button type="button" class="vstm-help-btn" data-help="${esc(key)}" aria-label="Explicação" title="Clique para entender">?</button>`;
   }
 
-  function renderHelpBanner() {
+  function renderHelpPopup() {
     if (!state.ajudaAtiva || !AJUDA_TERMOS[state.ajudaAtiva]) return '';
     const h = AJUDA_TERMOS[state.ajudaAtiva];
     return `
-      <div class="vstm-help-popover" role="status">
-        <div>
-          <strong style="display:block;margin-bottom:3px;">${esc(h.titulo)}</strong>
-          <span style="opacity:0.92;">${esc(h.texto)}</span>
+      <div class="vstm-modal-backdrop" id="vstm-help-backdrop">
+        <div class="vstm-help-popup" role="dialog" aria-modal="true">
+          <div class="vstm-help-popup-head">
+            <strong style="font-size:0.98rem;">${esc(h.titulo)}</strong>
+            <button type="button" class="vstm-modal-close" id="vstm-help-close" aria-label="Fechar">×</button>
+          </div>
+          <div class="vstm-help-popup-body">
+            <p style="margin:0 0 14px;">${esc(h.texto)}</p>
+            <button type="button" class="vstm-btn" id="vstm-help-ok">Entendi</button>
+          </div>
         </div>
-        <button type="button" class="vstm-help-close" id="vstm-help-close" aria-label="Fechar explicação">×</button>
       </div>
     `;
   }
@@ -2393,7 +2421,7 @@
       <div class="vstm-gkpis">
         <div class="vstm-gkpi" style="border-top-color:#2563eb;">
           <div class="vstm-gkpi-head">
-            <span>Repasse mensal (Duodécimo) ${helpIcon('duodecimo')}</span>
+            <span>Repasse (Duodécimo)</span>${helpIcon('duodecimo')}
           </div>
           <div class="vstm-gkpi-val" title="${esc(formatBRL(totDuo))}">${esc(formatBRLCurto(totDuo))}</div>
           <div class="vstm-gkpi-sub">
@@ -2403,27 +2431,27 @@
 
         <div class="vstm-gkpi" style="border-top-color:#0f2942;">
           <div class="vstm-gkpi-head">
-            <span>Contratos e Aditivos ${helpIcon('contratos')}</span>
+            <span>Contratos e Aditivos</span>${helpIcon('contratos')}
           </div>
-          <div class="vstm-gkpi-val" title="${esc(formatBRL(totContVal))}">${contratos.length} <small style="font-size:0.78rem;font-weight:600;color:var(--vstm-muted);">(${esc(formatBRLCurto(totContVal))})</small></div>
+          <div class="vstm-gkpi-val" title="${esc(formatBRL(totContVal))}">${contratos.length} <small style="font-size:0.74rem;font-weight:600;color:var(--vstm-muted);">(${esc(formatBRLCurto(totContVal))})</small></div>
           <div class="vstm-gkpi-sub">
-            Registros oficiais • <a href="${esc(g.fontes.contratos)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
+            Registros • <a href="${esc(g.fontes.contratos)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
           </div>
         </div>
 
         <div class="vstm-gkpi" style="border-top-color:#d97706;">
           <div class="vstm-gkpi-head">
-            <span>Licitações e Dispensas ${helpIcon('licitacoes')}</span>
+            <span>Licitações e Dispensas</span>${helpIcon('licitacoes')}
           </div>
           <div class="vstm-gkpi-val">${licitacoes.length}</div>
           <div class="vstm-gkpi-sub">
-            Processos publicados • <a href="${esc(g.fontes.licitacoes)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
+            Processos • <a href="${esc(g.fontes.licitacoes)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
           </div>
         </div>
 
         <div class="vstm-gkpi" style="border-top-color:#0d7a5f;">
           <div class="vstm-gkpi-head">
-            <span>Diárias de Viagem ${helpIcon('diarias')}</span>
+            <span>Diárias de Viagem</span>${helpIcon('diarias')}
           </div>
           <div class="vstm-gkpi-val" title="${esc(formatBRL(totDiarVal))}">${esc(formatBRLCurto(totDiarVal))}</div>
           <div class="vstm-gkpi-sub">
@@ -2432,26 +2460,34 @@
         </div>
       </div>
 
-      <div class="vstm-grid2" style="margin-bottom:16px;">
-        <div class="vstm-panel" style="margin-bottom:0;">
-          <h3 class="vstm-panel-title">Repasses do Duodécimo (mês a mês) ${helpIcon('duodecimo')}</h3>
-          <p class="vstm-panel-sub">Valores reais repassados pela Prefeitura à Câmara (${state.periodo === 'todos' ? g.periodo : state.periodo}). Total exato: <strong>${esc(formatBRL(totDuo))}</strong>.</p>
-          <div class="vstm-mchart" style="height:165px;">
-            ${repasses.map((r) => {
-              const hPct = Math.max(6, Math.round((r.valor_realizado / maxDuo) * 100));
-              const mi = (r.valor_realizado / 1_000_000).toFixed(1).replace('.', ',');
-              const cor = r.ano === 2025 ? '#2563eb' : '#0d7a5f';
-              return `
-                <div class="vstm-mbar-col" title="${esc(r.label)}: ${esc(formatBRL(r.valor_realizado))} (Previsto: ${esc(formatBRL(r.valor_previsto))})">
-                  <span class="vstm-mbar-val">${mi}M</span>
-                  <div class="vstm-mbar" style="height:${hPct}%;background:${cor};"></div>
-                  <span class="vstm-mbar-lbl">${esc(r.label)}</span>
-                </div>
-              `;
-            }).join('')}
+      <div class="vstm-panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h3 class="vstm-panel-title">Repasses do Duodécimo mês a mês ${helpIcon('duodecimo')}</h3>
+            <p class="vstm-panel-sub">Valores reais repassados pela Prefeitura à Câmara (${state.periodo === 'todos' ? g.periodo : state.periodo}). Total exato: <strong>${esc(formatBRL(totDuo))}</strong>.</p>
+          </div>
+          <div style="display:flex;gap:12px;font-size:0.78rem;color:var(--vstm-muted);">
+            <span><b style="color:#2563eb;">■</b> 2025</span>
+            <span><b style="color:#0d7a5f;">■</b> 2026</span>
           </div>
         </div>
+        <div class="vstm-mchart" style="height:170px;">
+          ${repasses.map((r) => {
+            const hPct = Math.max(6, Math.round((r.valor_realizado / maxDuo) * 100));
+            const mi = (r.valor_realizado / 1_000_000).toFixed(1).replace('.', ',');
+            const cor = r.ano === 2025 ? '#2563eb' : '#0d7a5f';
+            return `
+              <div class="vstm-mbar-col" title="${esc(r.label)}: ${esc(formatBRL(r.valor_realizado))} (Previsto: ${esc(formatBRL(r.valor_previsto))})">
+                <span class="vstm-mbar-val">${mi}M</span>
+                <div class="vstm-mbar" style="height:${hPct}%;background:${cor};"></div>
+                <span class="vstm-mbar-lbl">${esc(r.label)}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
 
+      <div class="vstm-grid2" style="margin-bottom:16px;">
         <div class="vstm-panel" style="margin-bottom:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <h3 class="vstm-panel-title" style="margin:0;">Diárias de Viagem ${helpIcon('diarias')}</h3>
@@ -2482,71 +2518,6 @@
               `).join('')
           }
         </div>
-      </div>
-
-      <div class="vstm-grid2">
-        <div class="vstm-panel" style="margin-bottom:0;">
-          <div class="vstm-subtabs" style="margin-bottom:10px;">
-            <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'contratos' ? 'active' : ''}" data-glmodo="contratos">Contratos (${contratos.length})</button>
-            <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'licitacoes' ? 'active' : ''}" data-glmodo="licitacoes">Licitações (${licitacoes.length})</button>
-            <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'diarias' ? 'active' : ''}" data-glmodo="diarias">Diárias (${diarias.length})</button>
-          </div>
-          <div class="vstm-controls" style="margin-bottom:10px;">
-            <input id="vstm-g-busca" class="vstm-input" type="search" placeholder="Filtrar por assunto, número, nome ou destino..." value="${esc(state.gestaoBusca)}" />
-          </div>
-          <p style="font-size:0.8rem;color:var(--vstm-muted);margin:0 0 10px;">
-            Mostrando ${visiveis.length} de <strong>${listaItens.length}</strong> registros oficiais do Portal CR2.
-          </p>
-
-          ${visiveis.length === 0 ? `<p style="color:var(--vstm-muted);">Nenhum registro encontrado para esse filtro.</p>` : visiveis.map((item) => {
-            if (state.gestaoListaModo === 'contratos') {
-              return `
-                <div class="vstm-prop-item">
-                  <div class="vstm-prop-top">
-                    <span><span class="vstm-pill" style="margin-right:6px;">${esc(item.tipo)}</span><strong>Nº ${esc(item.numero)}</strong></span>
-                    <strong style="color:var(--vstm-navy);">${esc(formatBRL(item.valor))}</strong>
-                  </div>
-                  <p class="vstm-prop-ementa">${esc(item.objeto || 'Sem objeto detalhado.')}</p>
-                  <div class="vstm-prop-links">
-                    <span style="font-weight:400;color:var(--vstm-muted);">Vigência: ${formatDateBr(item.inicio)} a ${formatDateBr(item.fim)}</span>
-                    ${item.pdf_url ? `<a href="${esc(item.pdf_url)}" target="_blank" rel="noopener">Abrir PDF oficial ↗</a>` : ''}
-                    <a href="${esc(g.fontes.contratos)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
-                  </div>
-                </div>
-              `;
-            }
-            if (state.gestaoListaModo === 'licitacoes') {
-              return `
-                <div class="vstm-prop-item">
-                  <div class="vstm-prop-top">
-                    <span><span class="vstm-pill vstm-pill-amber" style="margin-right:6px;">${esc(item.modalidade)}</span><strong>Nº ${esc(item.numero)}</strong></span>
-                    <strong style="color:var(--vstm-navy);">${item.valor_estimado > 0 ? esc(formatBRL(item.valor_estimado)) : 'Sem valor'}</strong>
-                  </div>
-                  <p class="vstm-prop-ementa">${esc(item.objeto || 'Sem objeto detalhado.')}</p>
-                  <div class="vstm-prop-links">
-                    <span style="font-weight:400;color:var(--vstm-muted);">${formatDateBr(item.data)} ${item.situacao ? `• ${esc(item.situacao)}` : ''}</span>
-                    <a href="${esc(g.fontes.licitacoes)}" target="_blank" rel="noopener">Ver no Portal CR2 ↗</a>
-                  </div>
-                </div>
-              `;
-            }
-            return `
-              <div class="vstm-prop-item">
-                <div class="vstm-prop-top">
-                  <span><strong>${esc(item.nome)}</strong> <small style="color:var(--vstm-muted);">(${esc(item.cargo)})</small></span>
-                  <strong style="color:var(--vstm-green);">${esc(formatBRL(item.valor))}</strong>
-                </div>
-                <p class="vstm-prop-ementa"><strong>${esc(item.destino)}</strong> (${formatDateBr(item.inicio)} a ${formatDateBr(item.fim)}) — ${esc(item.motivo)}</p>
-                <div class="vstm-prop-links">
-                  <span style="font-weight:400;color:var(--vstm-muted);">Portaria ${esc(item.portaria)}</span>
-                  <a href="${esc(g.fontes.diarias)}" target="_blank" rel="noopener">Portal CR2 ↗</a>
-                </div>
-              </div>
-            `;
-          }).join('')}
-
-          ${listaItens.length > visiveis.length ? `<button type="button" id="vstm-g-more" class="vstm-btn vstm-btn-outline">Carregar mais registros</button>` : ''}
-        </div>
 
         <div class="vstm-panel" style="margin-bottom:0;">
           <h3 class="vstm-panel-title">Mesa Diretora e Estrutura</h3>
@@ -2559,7 +2530,7 @@
             </div>
           `).join('')}
 
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center;">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;">
             <div class="vstm-mini-stat"><strong>${g.resumo.comissoes_total}</strong><span>Comissões</span></div>
             <div class="vstm-mini-stat"><strong>${g.resumo.reunioes_comissoes_total}</strong><span>Reuniões</span></div>
             <div class="vstm-mini-stat"><strong>${g.resumo.audiencias_publicas_total}</strong><span>Audiências</span></div>
@@ -2570,6 +2541,69 @@
             ${g.declaracoes_zero_gasto.map((z) => `<a href="${esc(z.url)}" target="_blank" rel="noopener" style="display:inline-block;margin-right:10px;margin-top:3px;">${esc(z.item)} ↗</a>`).join('')}
           </div>
         </div>
+      </div>
+
+      <div class="vstm-panel" style="margin-bottom:0;">
+        <div class="vstm-subtabs" style="margin-bottom:10px;">
+          <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'contratos' ? 'active' : ''}" data-glmodo="contratos">Contratos (${contratos.length})</button>
+          <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'licitacoes' ? 'active' : ''}" data-glmodo="licitacoes">Licitações (${licitacoes.length})</button>
+          <button type="button" class="vstm-subtab ${state.gestaoListaModo === 'diarias' ? 'active' : ''}" data-glmodo="diarias">Diárias (${diarias.length})</button>
+        </div>
+        <div class="vstm-controls" style="margin-bottom:10px;">
+          <input id="vstm-g-busca" class="vstm-input" type="search" placeholder="Filtrar por assunto, número ou nome..." value="${esc(state.gestaoBusca)}" />
+        </div>
+        <p style="font-size:0.8rem;color:var(--vstm-muted);margin:0 0 10px;">
+          Mostrando ${visiveis.length} de <strong>${listaItens.length}</strong> registros oficiais do Portal CR2.
+        </p>
+
+        ${visiveis.length === 0 ? `<p style="color:var(--vstm-muted);">Nenhum registro encontrado para esse filtro.</p>` : visiveis.map((item) => {
+          if (state.gestaoListaModo === 'contratos') {
+            return `
+              <div class="vstm-prop-item">
+                <div class="vstm-prop-top">
+                  <span><span class="vstm-pill" style="margin-right:6px;">${esc(item.tipo)}</span><strong>Nº ${esc(item.numero)}</strong></span>
+                  <strong style="color:var(--vstm-navy);">${esc(formatBRL(item.valor))}</strong>
+                </div>
+                <p class="vstm-prop-ementa">${esc(item.objeto || 'Sem objeto detalhado.')}</p>
+                <div class="vstm-prop-links" style="flex-wrap:wrap;">
+                  <span style="font-weight:400;color:var(--vstm-muted);white-space:nowrap;">Vigência: ${formatDateBr(item.inicio)} a ${formatDateBr(item.fim)}</span>
+                  ${item.pdf_url ? `<a href="${esc(item.pdf_url)}" target="_blank" rel="noopener" style="white-space:nowrap;">Abrir PDF oficial ↗</a>` : ''}
+                  <a href="${esc(g.fontes.contratos)}" target="_blank" rel="noopener" style="white-space:nowrap;">Portal CR2 ↗</a>
+                </div>
+              </div>
+            `;
+          }
+          if (state.gestaoListaModo === 'licitacoes') {
+            return `
+              <div class="vstm-prop-item">
+                <div class="vstm-prop-top">
+                  <span><span class="vstm-pill vstm-pill-amber" style="margin-right:6px;">${esc(item.modalidade)}</span><strong>Nº ${esc(item.numero)}</strong></span>
+                  <strong style="color:var(--vstm-navy);">${item.valor_estimado > 0 ? esc(formatBRL(item.valor_estimado)) : 'Sem valor'}</strong>
+                </div>
+                <p class="vstm-prop-ementa">${esc(item.objeto || 'Sem objeto detalhado.')}</p>
+                <div class="vstm-prop-links" style="flex-wrap:wrap;">
+                  <span style="font-weight:400;color:var(--vstm-muted);white-space:nowrap;">${formatDateBr(item.data)} ${item.situacao ? `• ${esc(item.situacao)}` : ''}</span>
+                  <a href="${esc(g.fontes.licitacoes)}" target="_blank" rel="noopener" style="white-space:nowrap;">Ver no Portal CR2 ↗</a>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="vstm-prop-item">
+              <div class="vstm-prop-top">
+                <span><strong>${esc(item.nome)}</strong> <small style="color:var(--vstm-muted);">(${esc(item.cargo)})</small></span>
+                <strong style="color:var(--vstm-green);">${esc(formatBRL(item.valor))}</strong>
+              </div>
+              <p class="vstm-prop-ementa"><strong>${esc(item.destino)}</strong> (${formatDateBr(item.inicio)} a ${formatDateBr(item.fim)}) — ${esc(item.motivo)}</p>
+              <div class="vstm-prop-links" style="flex-wrap:wrap;">
+                <span style="font-weight:400;color:var(--vstm-muted);white-space:nowrap;">Portaria ${esc(item.portaria)}</span>
+                <a href="${esc(g.fontes.diarias)}" target="_blank" rel="noopener" style="white-space:nowrap;">Portal CR2 ↗</a>
+              </div>
+            </div>
+          `;
+        }).join('')}
+
+        ${listaItens.length > visiveis.length ? `<button type="button" id="vstm-g-more" class="vstm-btn vstm-btn-outline">Carregar mais registros</button>` : ''}
       </div>
     `;
   }
@@ -2838,14 +2872,13 @@
   function render() {
     root.innerHTML = `
       ${renderHero()}
-      ${renderHelpBanner()}
       <div class="vstm-tabs">
         <button class="vstm-tab ${state.tab === 'vereadores' ? 'active' : ''}" data-tab="vereadores">Vereadores (${state.resumo.vereadores.length})</button>
         <button class="vstm-tab ${state.tab === 'gestao' ? 'active' : ''}" data-tab="gestao">Gestão da Câmara</button>
-        <button class="vstm-tab ${state.tab === 'bairros' ? 'active' : ''}" data-tab="bairros">Buscar Bairro ou Rua</button>
+        <button class="vstm-tab ${state.tab === 'bairros' ? 'active' : ''}" data-tab="bairros">Bairros e Ruas</button>
         <button class="vstm-tab ${state.tab === 'insights' ? 'active' : ''}" data-tab="insights">Insights e Comparador</button>
-        <button class="vstm-tab ${state.tab === 'votacoes' ? 'active' : ''}" data-tab="votacoes">Votações Nominais (${state.votacoes.length})</button>
-        <button class="vstm-tab ${state.tab === 'sobre' ? 'active' : ''}" data-tab="sobre">Fonte e Metodologia</button>
+        <button class="vstm-tab ${state.tab === 'votacoes' ? 'active' : ''}" data-tab="votacoes">Votações (${state.votacoes.length})</button>
+        <button class="vstm-tab ${state.tab === 'sobre' ? 'active' : ''}" data-tab="sobre">Metodologia</button>
       </div>
       ${state.tab === 'vereadores' ? renderVereadoresTab() : ''}
       ${state.tab === 'gestao' ? renderGestaoTab() : ''}
@@ -2857,8 +2890,10 @@
         <span><strong>Vereadores em Dados</strong> • Fonte oficial: <a href="${esc(state.resumo.fonte.url)}" target="_blank" rel="noopener">${esc(state.resumo.fonte.nome)}</a></span>
       </div>
     `;
-    modalRoot.innerHTML = state.modalPLsAberto ? renderPLsModal() : renderModal();
-    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto) ? 'hidden' : '';
+    modalRoot.innerHTML = state.ajudaAtiva
+      ? renderHelpPopup()
+      : (state.modalPLsAberto ? renderPLsModal() : renderModal());
+    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto || state.ajudaAtiva) ? 'hidden' : '';
     bindEvents();
   }
 
@@ -2932,19 +2967,21 @@
       });
     }
 
-    // Botões ? de explicação em linguagem simples
+    // Botões ? de explicação em popup centralizado (no portal modalRoot)
     root.querySelectorAll('[data-help]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const k = btn.getAttribute('data-help');
-        state.ajudaAtiva = state.ajudaAtiva === k ? null : k;
+        state.ajudaAtiva = k;
         render();
       });
     });
-    const helpClose = root.querySelector('#vstm-help-close');
-    if (helpClose) {
-      helpClose.addEventListener('click', () => { state.ajudaAtiva = null; render(); });
-    }
+    const helpClose = modalRoot.querySelector('#vstm-help-close');
+    if (helpClose) helpClose.addEventListener('click', () => { state.ajudaAtiva = null; render(); });
+    const helpOk = modalRoot.querySelector('#vstm-help-ok');
+    if (helpOk) helpOk.addEventListener('click', () => { state.ajudaAtiva = null; render(); });
+    const helpBack = modalRoot.querySelector('#vstm-help-backdrop');
+    if (helpBack) helpBack.addEventListener('click', (e) => { if (e.target === helpBack) { state.ajudaAtiva = null; render(); } });
 
     // Eventos da aba Gestão da Câmara
     root.querySelectorAll('[data-gdmodo]').forEach((btn) => {
