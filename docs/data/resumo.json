@@ -1,6 +1,6 @@
 {
-  "atualizado_em_iso": "2026-12-13T03:16:15.602Z",
-  "atualizado_em_br": "13/12/2026, 00:16",
+  "atualizado_em_iso": "2026-12-13T03:34:15.048Z",
+  "atualizado_em_br": "13/12/2026, 00:34",
   "fonte": {
     "nome": "SAPL - Câmara Municipal de Santarém-PA",
     "url": "https://sapl.santarem.pa.leg.br",
@@ -79,7 +79,7 @@
       },
       "proposicoes": {
         "total": 455,
-        "viraram_lei": 14,
+        "viraram_lei": 9,
         "por_ano": {
           "2025": 228,
           "2026": 227
@@ -209,7 +209,7 @@
       },
       "proposicoes": {
         "total": 512,
-        "viraram_lei": 5,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 235,
           "2026": 277
@@ -324,7 +324,7 @@
       },
       "proposicoes": {
         "total": 316,
-        "viraram_lei": 5,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 264,
           "2026": 52
@@ -434,7 +434,7 @@
       },
       "proposicoes": {
         "total": 404,
-        "viraram_lei": 3,
+        "viraram_lei": 1,
         "por_ano": {
           "2025": 229,
           "2026": 175
@@ -564,7 +564,7 @@
       },
       "proposicoes": {
         "total": 233,
-        "viraram_lei": 5,
+        "viraram_lei": 1,
         "por_ano": {
           "2025": 141,
           "2026": 92
@@ -679,7 +679,7 @@
       },
       "proposicoes": {
         "total": 288,
-        "viraram_lei": 3,
+        "viraram_lei": 0,
         "por_ano": {
           "2025": 167,
           "2026": 121
@@ -809,7 +809,7 @@
       },
       "proposicoes": {
         "total": 215,
-        "viraram_lei": 4,
+        "viraram_lei": 1,
         "por_ano": {
           "2025": 137,
           "2026": 78
@@ -924,7 +924,7 @@
       },
       "proposicoes": {
         "total": 519,
-        "viraram_lei": 4,
+        "viraram_lei": 2,
         "por_ano": {
           "2025": 384,
           "2026": 135
@@ -1039,7 +1039,7 @@
       },
       "proposicoes": {
         "total": 388,
-        "viraram_lei": 4,
+        "viraram_lei": 1,
         "por_ano": {
           "2025": 207,
           "2026": 181
@@ -1159,7 +1159,7 @@
       },
       "proposicoes": {
         "total": 399,
-        "viraram_lei": 3,
+        "viraram_lei": 1,
         "por_ano": {
           "2025": 222,
           "2026": 177
@@ -1279,7 +1279,7 @@
       },
       "proposicoes": {
         "total": 1129,
-        "viraram_lei": 4,
+        "viraram_lei": 2,
         "por_ano": {
           "2025": 537,
           "2026": 592
@@ -1399,7 +1399,7 @@
       },
       "proposicoes": {
         "total": 290,
-        "viraram_lei": 3,
+        "viraram_lei": 0,
         "por_ano": {
           "2025": 190,
           "2026": 100
@@ -1519,7 +1519,7 @@
       },
       "proposicoes": {
         "total": 156,
-        "viraram_lei": 2,
+        "viraram_lei": 1,
         "por_ano": {
           "2025": 80,
           "2026": 76
@@ -1629,7 +1629,7 @@
       },
       "proposicoes": {
         "total": 883,
-        "viraram_lei": 8,
+        "viraram_lei": 2,
         "por_ano": {
           "2025": 377,
           "2026": 506
@@ -1734,7 +1734,7 @@
       },
       "proposicoes": {
         "total": 63,
-        "viraram_lei": 4,
+        "viraram_lei": 1,
         "por_ano": {
           "2025": 49,
           "2026": 14
@@ -1844,7 +1844,7 @@
       },
       "proposicoes": {
         "total": 445,
-        "viraram_lei": 3,
+        "viraram_lei": 0,
         "por_ano": {
           "2025": 248,
           "2026": 197
@@ -1959,7 +1959,7 @@
       },
       "proposicoes": {
         "total": 435,
-        "viraram_lei": 3,
+        "viraram_lei": 2,
         "por_ano": {
           "2025": 237,
           "2026": 198
@@ -2074,7 +2074,7 @@
       },
       "proposicoes": {
         "total": 189,
-        "viraram_lei": 3,
+        "viraram_lei": 1,
         "por_ano": {
           "2025": 95,
           "2026": 94
@@ -2184,7 +2184,7 @@
       },
       "proposicoes": {
         "total": 250,
-        "viraram_lei": 5,
+        "viraram_lei": 2,
         "por_ano": {
           "2025": 159,
           "2026": 91
@@ -2294,7 +2294,7 @@
       },
       "proposicoes": {
         "total": 172,
-        "viraram_lei": 2,
+        "viraram_lei": 0,
         "por_ano": {
           "2025": 98,
           "2026": 74
@@ -2514,7 +2514,7 @@
       },
       "proposicoes": {
         "total": 641,
-        "viraram_lei": 3,
+        "viraram_lei": 0,
         "por_ano": {
           "2025": 481,
           "2026": 160
@@ -2624,7 +2624,7 @@
       },
       "proposicoes": {
         "total": 405,
-        "viraram_lei": 4,
+        "viraram_lei": 1,
         "por_ano": {
           "2025": 269,
           "2026": 136
@@ -2744,7 +2744,7 @@
       },
       "proposicoes": {
         "total": 178,
-        "viraram_lei": 4,
+        "viraram_lei": 2,
         "por_ano": {
           "2025": 159,
           "2026": 19
