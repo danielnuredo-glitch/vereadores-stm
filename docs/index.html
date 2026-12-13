@@ -1944,7 +1944,7 @@
                     <h3 class="vstm-name">${esc(v.nome_parlamentar)}</h3>
                     <div class="vstm-meta-row">
                       <span class="vstm-pill">${esc(v.partido_sigla)}</span>
-                      <span class="vstm-pill ${v.ativo ? 'vstm-pill-green' : 'vstm-pill-amber'}">${v.ativo ? 'Em exercício' : 'Afastado / Inativo'}</span>
+                      <span class="vstm-pill ${v.ativo ? 'vstm-pill-green' : 'vstm-pill-amber'}">${esc(v.status_situacao || (v.ativo ? 'Em exercício' : 'Licenciado'))}</span>
                     </div>
                   </div>
                 </div>
@@ -3055,6 +3055,14 @@
             <button class="vstm-modal-close" id="vstm-modal-close" aria-label="Fechar">×</button>
           </div>
           <div class="vstm-modal-body">
+            ${(v.motivo_afastamento || v.observacao_mandato) ? `
+              <div class="vstm-notice" style="margin-bottom:12px;">
+                <strong>Situação oficial no SAPL: ${esc(v.status_situacao || (v.ativo ? 'Em exercício' : 'Licenciado'))}</strong>
+                ${v.data_inicio_mandato && v.data_inicio_mandato > '2025-01-01' ? ` • Posse em ${formatDateBr(v.data_inicio_mandato)}` : ''}
+                ${v.data_fim_efetivo ? ` • Presença calculada até ${formatDateBr(v.data_fim_efetivo)}` : ''}
+                ${v.observacao_mandato ? `<div style="margin-top:5px;font-size:0.8rem;opacity:0.92;white-space:pre-line;">${esc(v.observacao_mandato)}</div>` : ''}
+              </div>
+            ` : ''}
             <div class="vstm-tabs" style="margin-bottom:14px;">
               <button class="vstm-tab ${state.modalTab === 'proposicoes' ? 'active' : ''}" data-mtab="proposicoes">Proposições (${v.proposicoes.total})</button>
               <button class="vstm-tab ${state.modalTab === 'presenca' ? 'active' : ''}" data-mtab="presenca">Presença (${v.presenca.taxa_presenca_pct}%)</button>
