@@ -3472,10 +3472,11 @@
         const file = new File([blob], filename, { type: 'image/png' });
         if (navigator.canShare({ files: [file] })) {
           try {
+            const fichaUrl = `https://danielnufi.com.br/p/vereadores-em-dados.html#vereador=${v.id}`;
             await navigator.share({
               files: [file],
               title: `${v.nome_parlamentar} \u2014 Vereadores em Dados (Santarém-PA)`,
-              text: `Dados oficiais de ${v.nome_parlamentar} (${v.partido_sigla}) no Vereadores em Dados.`
+              text: `Dados oficiais de ${v.nome_parlamentar} (${v.partido_sigla}) no Vereadores em Dados.\nVeja a ficha completa: ${fichaUrl}`
             });
             if (btnEl) btnEl.textContent = origTxt;
             return;
