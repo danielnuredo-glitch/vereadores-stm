@@ -39,17 +39,19 @@
   }
 
   #vstm-app, #vstm-modal-root {
-    --vstm-navy: #0f2942;
-    --vstm-navy-2: #1a3d5e;
+    --vstm-navy: #0d4e7f;
+    --vstm-navy-2: #1565c0;
+    --vstm-gold: #ffd11c;
+    --vstm-gold-text: #0b2946;
     --vstm-green: #0d7a5f;
     --vstm-green-bg: #e6f4f0;
     --vstm-red: #b91c1c;
     --vstm-red-bg: #fee2e2;
     --vstm-amber: #b45309;
     --vstm-amber-bg: #fef3c7;
-    --vstm-bg: #eef2f6;
+    --vstm-bg: #edf3f9;
     --vstm-card: #ffffff;
-    --vstm-border: #d8e1ec;
+    --vstm-border: #d3e1ee;
     --vstm-text: #1e293b;
     --vstm-muted: #64748b;
     --vstm-radius: 12px;
@@ -130,11 +132,13 @@
 
   /* Header */
   :is(#vstm-app, #vstm-modal-root) .vstm-hero {
-    background: linear-gradient(135deg, var(--vstm-navy) 0%, var(--vstm-navy-2) 100%);
+    background: linear-gradient(135deg, #0d4e7f 0%, #0b72be 58%, #1565c0 100%);
+    border-bottom: 4px solid var(--vstm-gold);
     color: #fff;
     padding: 24px 24px 20px;
     border-radius: var(--vstm-radius);
     margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(13, 78, 127, 0.16);
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-hero-top {
     display: flex;
@@ -222,7 +226,10 @@
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-tab.active {
     color: var(--vstm-navy);
-    border-bottom-color: var(--vstm-green);
+    border-bottom-color: var(--vstm-navy);
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-tab.active {
+    border-bottom-color: var(--vstm-gold);
   }
 
   /* Controls */
@@ -331,7 +338,7 @@
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 999px;
-    background: #e2e8f0;
+    background: #e1f0fd;
     color: var(--vstm-navy);
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-pill-green { background: var(--vstm-green-bg); color: var(--vstm-green); }
@@ -496,7 +503,8 @@
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-modal-header {
     padding: 16px 20px;
-    background: var(--vstm-navy);
+    background: linear-gradient(135deg, #0d4e7f 0%, #1565c0 100%);
+    border-bottom: 3px solid var(--vstm-gold);
     color: #fff;
     display: flex;
     justify-content: space-between;
@@ -988,8 +996,9 @@
     white-space: nowrap;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-period-btn.active {
-    background: #fff;
-    color: var(--vstm-navy);
+    background: var(--vstm-gold);
+    color: var(--vstm-gold-text);
+    font-weight: 700;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-csv-btn {
     border: 1px solid rgba(255,255,255,0.35);
@@ -3307,14 +3316,17 @@
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(0, 0, W, H);
 
-      // Topo azul-marinho
+      // Topo azul oficial de Santarém + faixa dourada
       const grad = ctx.createLinearGradient(0, 0, W, 220);
-      grad.addColorStop(0, '#0f2942');
-      grad.addColorStop(1, '#1a3d5e');
+      grad.addColorStop(0, '#0d4e7f');
+      grad.addColorStop(0.6, '#0b72be');
+      grad.addColorStop(1, '#1565c0');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, 220);
+      ctx.fillStyle = '#ffd11c';
+      ctx.fillRect(0, 214, W, 6);
 
-      ctx.fillStyle = '#93c5fd';
+      ctx.fillStyle = '#ffe343';
       ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText('VEREADORES EM DADOS \u2022 SANTARÉM-PA', 64, 72);
 
