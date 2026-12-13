@@ -184,7 +184,8 @@ async function main() {
     filiacoes,
     tiposMateria,
     autores,
-    tiposJustificativa
+    tiposJustificativa,
+    tiposAfastamento
   ] = await Promise.all([
     fetchJson(`${API_BASE}/parlamentares/legislatura/${LEGISLATURA_ID}/`),
     fetchAllPages('parlamentares/mandato', `legislatura=${LEGISLATURA_ID}`),
@@ -192,12 +193,14 @@ async function main() {
     fetchAllPages('parlamentares/filiacao'),
     fetchAllPages('materia/tipomaterialegislativa'),
     fetchAllPages('base/autor'),
-    fetchAllPages('sessao/tipojustificativa')
+    fetchAllPages('sessao/tipojustificativa'),
+    fetchAllPages('parlamentares/tipoafastamento')
   ]);
 
   const partidoById = new Map(partidos.map((p) => [p.id, p]));
   const tipoMateriaById = new Map(tiposMateria.map((t) => [t.id, t]));
   const tipoJustById = new Map(tiposJustificativa.map((t) => [t.id, t]));
+  const tipoAfastById = new Map(tiposAfastamento.map((t) => [t.id, t]));
 
   // Mapeia autor.id -> parlamentar.id (tipo 1 = Parlamentar)
   const autorIdToParlamentarId = new Map();
@@ -232,12 +235,44 @@ async function main() {
       : { sigla: 'S/P', nome: 'Sem partido registrado' };
   }
 
-  // Mandatos por parlamentar
+  // Mandatos por parlamentar + detecção automática da data efetiva de licença (quando suplente assumiu)
   const mandatoByParl = new Map();
   for (const m of mandatos) {
     if (!mandatoByParl.has(m.parlamentar)) {
       mandatoByParl.set(m.parlamentar, m);
     }
+  }
+
+  function prevIsoDay(iso) {
+    if (!iso || iso.length < 10) return iso;
+    const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - 1);
+    return d.toISOString().slice(0, 10);
+  }
+
+  // Se um parlamentar está inativo/licenciado mas data_fim_mandato ficou no fim da legislatura,
+  // tenta localizar a data de entrada do suplente pela mesma portaria na observação do mandato.
+  const fimEfetivoByParl = new Map();
+  for (const p of parlamentaresRaw) {
+    const m = mandatoByParl.get(p.id);
+    let fimEf = m?.data_fim_mandato || '2028-12-31';
+    if (!p.ativo && fimEf >= (legislatura.data_fim || '2028-12-31')) {
+      const portMatch = (m?.observacao || '').match(/PORTARIA\s+N[º°]?\s*\d+\/\d{4}/i);
+      if (portMatch) {
+        const portTag = portMatch[0].toUpperCase().replace(/\s+/g, ' ');
+        const suplente = mandatos.find(
+          (other) =>
+            other.parlamentar !== p.id &&
+            other.data_inicio_mandato &&
+            other.data_inicio_mandato > (legislatura.data_inicio || '2025-01-01') &&
+            (other.observacao || '').toUpperCase().replace(/\s+/g, ' ').includes(portTag)
+        );
+        if (suplente?.data_inicio_mandato) {
+          fimEf = prevIsoDay(suplente.data_inicio_mandato);
+        }
+      }
+    }
+    fimEfetivoByParl.set(p.id, fimEf);
   }
 
   // 3. Sessões plenárias (2025 e 2026) + Presenças e Justificativas por sessão
@@ -301,7 +336,7 @@ async function main() {
     for (const p of parlamentaresRaw) {
       const m = mandatoByParl.get(p.id);
       const inicio = m?.data_inicio_mandato || '2025-01-01';
-      const fim = m?.data_fim_mandato || '2028-12-31';
+      const fim = fimEfetivoByParl.get(p.id) || m?.data_fim_mandato || '2028-12-31';
       if (dataSessao && (dataSessao < inicio || dataSessao > fim)) continue;
 
       const st = presencaStats.get(p.id);
@@ -504,11 +539,39 @@ async function main() {
         ? Number(((presencasEfetivas / st.sessoes_elegiveis) * 100).toFixed(1))
         : 0;
 
+    const mObj = mandatoByParl.get(p.id);
+    const tipoAfast = mObj?.tipo_afastamento ? tipoAfastById.get(mObj.tipo_afastamento) : null;
+    const inicioMandato = mObj?.data_inicio_mandato || null;
+    const fimEfetivo = fimEfetivoByParl.get(p.id) || null;
+    const ehSuplenteEmExercicio = Boolean(
+      p.ativo && inicioMandato && inicioMandato > (legislatura.data_inicio || '2025-01-01')
+    );
+
+    let statusSituacao = 'Em exercício';
+    if (!p.ativo) {
+      if (tipoAfast?.descricao) {
+        const desc = tipoAfast.descricao.trim();
+        if (/secret[aá]rio\s+estadual/i.test(desc)) statusSituacao = 'Licenciado (Secretário Estadual)';
+        else if (/secret[aá]rio\s+municipal/i.test(desc)) statusSituacao = 'Licenciado (Secretário Municipal)';
+        else if (tipoAfast.indicador === 'A') statusSituacao = `Licenciado (${desc})`;
+        else statusSituacao = desc;
+      } else {
+        statusSituacao = 'Licenciado / Inativo';
+      }
+    } else if (ehSuplenteEmExercicio) {
+      statusSituacao = 'Em exercício (Suplente)';
+    }
+
     const resumoObj = {
       id: p.id,
       nome_parlamentar: p.nome_parlamentar,
       nome_completo: p.nome_completo,
       ativo: Boolean(p.ativo),
+      status_situacao: statusSituacao,
+      motivo_afastamento: tipoAfast?.descricao || null,
+      data_inicio_mandato: inicioMandato,
+      data_fim_efetivo: !p.ativo ? fimEfetivo : null,
+      observacao_mandato: (mObj?.observacao || '').trim() || null,
       partido_sigla: part.sigla,
       partido_nome: part.nome,
       foto_url: toHttps(p.fotografia),
