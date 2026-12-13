@@ -627,7 +627,7 @@ async function main() {
       },
       proposicoes: {
         total: mats.length,
-        viraram_lei: mats.filter((m) => m.virou_lei).length,
+        viraram_lei: mats.filter((m) => m.grupo === 'propostas_lei' && m.virou_lei).length,
         por_ano: anoMatCount,
         por_grupo: grupoCount,
         por_ano_grupo: porAnoGrupo,
