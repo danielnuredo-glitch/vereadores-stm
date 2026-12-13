@@ -378,12 +378,29 @@ async function main() {
     }
   }
 
-  // 4. Proposições (Matérias Legislativas de 2025 e 2026)
-  console.log(`5/6 Baixando matérias legislativas de ${ANOS.join(', ')}...`);
-  const materiasPorAno = await Promise.all(
-    ANOS.map((ano) => fetchAllPages('materia/materialegislativa', `ano=${ano}`))
-  );
+  // 4. Proposições (Matérias Legislativas de 2025 até ANO_ATUAL) + Normas Jurídicas (o que virou lei!)
+  console.log(`5/6 Baixando matérias legislativas e normas jurídicas de ${ANOS.join(', ')}...`);
+  const [materiasPorAno, normasPorAno] = await Promise.all([
+    Promise.all(ANOS.map((ano) => fetchAllPages('materia/materialegislativa', `ano=${ano}`))),
+    Promise.all(ANOS.map((ano) => fetchAllPages('norma/normajuridica', `ano=${ano}`)))
+  ]);
   const materiasAll = materiasPorAno.flat();
+  const normasAll = normasPorAno.flat();
+
+  // Mapeia materia.id -> norma jurídica sancionada (o que efetivamente virou lei!)
+  const normaByMateriaId = new Map();
+  for (const n of normasAll) {
+    if (n.materia && !normaByMateriaId.has(n.materia)) {
+      normaByMateriaId.set(n.materia, {
+        id: n.id,
+        str: (n.__str__ || `Norma nº ${n.numero}/${n.ano}`).trim(),
+        numero: n.numero,
+        ano: n.ano,
+        data: n.data || null,
+        url: `${SAPL_WEB}/norma/${n.id}`
+      });
+    }
+  }
 
   const materiasByParl = new Map(parlamentaresRaw.map((p) => [p.id, []]));
   const parlIdSet = new Set(parlamentaresRaw.map((p) => p.id));
@@ -398,6 +415,7 @@ async function main() {
     }
     if (!parlAutoresUnicos.size) continue;
 
+    const normaObj = normaByMateriaId.get(mat.id) || null;
     const resumoMat = {
       id: mat.id,
       tipo_sigla: tipoObj?.sigla || 'MAT',
@@ -409,6 +427,9 @@ async function main() {
       ementa: (mat.ementa || '').trim(),
       em_tramitacao: Boolean(mat.em_tramitacao),
       resultado: (mat.resultado || '').trim() || null,
+      virou_lei: Boolean(normaObj),
+      norma_str: normaObj?.str || null,
+      norma_url: normaObj?.url || null,
       sapl_url: `${SAPL_WEB}/materia/${mat.id}`,
       pdf_url: toHttps(mat.texto_original)
     };
@@ -587,6 +608,7 @@ async function main() {
       },
       proposicoes: {
         total: mats.length,
+        viraram_lei: mats.filter((m) => m.virou_lei).length,
         por_ano: anoMatCount,
         por_grupo: grupoCount,
         por_ano_grupo: porAnoGrupo,
@@ -775,7 +797,7 @@ async function main() {
     total_pedidos: pedidosBairros.length,
     total_repetidos: pedidosRepetidos.length,
     top_servicos: [...servMap.entries()].map(([nome, total]) => ({ nome, total })).sort((a, b) => b.total - a.total).slice(0, 6),
-    top_bairros: [...bairroMap.entries()].map(([nome, total]) => ({ nome, total })).sort((a, b) => b.total - a.total).slice(0, 6),
+    top_bairros: [...bairroMap.entries()].map(([nome, total]) => ({ nome, total })).sort((a, b) => b.total - a.total).slice(0, 12),
     top_repetidos: pedidosRepetidos.slice(0, 5).map((r) => ({
       rua: r.rua,
       bairro: r.bairro,
@@ -823,6 +845,9 @@ async function main() {
             ementa: mat.ementa,
             em_tramitacao: Boolean(mat.em_tramitacao),
             resultado: mat.resultado || null,
+            virou_lei: Boolean(mat.virou_lei),
+            norma_str: mat.norma_str || null,
+            norma_url: mat.norma_url || null,
             vereadores: [lbl],
             sapl_url: mat.sapl_url,
             pdf_url: mat.pdf_url
@@ -841,12 +866,60 @@ async function main() {
       return { ym: m.ym, label: `${MESES_PT[Number(mes) - 1]}/${ano.slice(2)}`, ano: Number(ano), total: m.total, bairros: m.bairros, leis: m.leis, homenagens: m.homenagens, cobrancas: m.cobrancas };
     });
   const projetosLeiLista = [...plsById.values()].sort((a, b) => (b.data || '').localeCompare(a.data || '') || b.id - a.id);
-  const emTramitacao = projetosLeiLista.filter((x) => x.em_tramitacao).length;
+  const viraramLei = projetosLeiLista.filter((x) => x.virou_lei).length;
+  const emTramitacao = projetosLeiLista.filter((x) => !x.virou_lei && x.em_tramitacao).length;
   resumoFinal.projetos_lei_resumo = {
     total_unicos: projetosLeiLista.length,
+    viraram_lei: viraramLei,
     em_tramitacao: emTramitacao,
-    encerrados_ou_resultado: projetosLeiLista.length - emTramitacao
+    encerrados_ou_resultado: projetosLeiLista.length - viraramLei - emTramitacao
   };
+
+  // Novidades recentes (últimos 7 dias a partir da data mais recente registrada no SAPL)
+  const todasMatsUnicas = new Map();
+  for (const p of parlamentaresRaw) {
+    const part = getPartidoAtual(p.id);
+    const lbl = `${p.nome_parlamentar} (${part.sigla})`;
+    for (const mat of materiasByParl.get(p.id) || []) {
+      if (!mat.data_apresentacao) continue;
+      if (!todasMatsUnicas.has(mat.id)) {
+        todasMatsUnicas.set(mat.id, {
+          id: mat.id,
+          data: mat.data_apresentacao,
+          grupo: mat.grupo,
+          tipo: mat.tipo_descricao,
+          numero: mat.numero,
+          ano: mat.ano,
+          ementa: mat.ementa,
+          virou_lei: Boolean(mat.virou_lei),
+          norma_str: mat.norma_str || null,
+          vereadores: [lbl],
+          sapl_url: mat.sapl_url,
+          pdf_url: mat.pdf_url
+        });
+      } else {
+        const ex = todasMatsUnicas.get(mat.id);
+        if (!ex.vereadores.includes(lbl)) ex.vereadores.push(lbl);
+      }
+    }
+  }
+  const ordenadasRecentes = [...todasMatsUnicas.values()].sort(
+    (a, b) => (b.data || '').localeCompare(a.data || '') || b.id - a.id
+  );
+  const ultimaData = ordenadasRecentes[0]?.data || null;
+  let recentes7d = [];
+  if (ultimaData) {
+    const dtFim = new Date(`${ultimaData}T12:00:00Z`);
+    dtFim.setUTCDate(dtFim.getUTCDate() - 7);
+    const corte = dtFim.toISOString().slice(0, 10);
+    recentes7d = ordenadasRecentes.filter((m) => m.data >= corte);
+    resumoFinal.novidades_recentes = {
+      data_inicio: corte,
+      data_fim: ultimaData,
+      total: recentes7d.length,
+      itens: recentes7d.slice(0, 12)
+    };
+  }
 
   await fs.writeFile(path.join(OUT_DIR, 'resumo.json'), JSON.stringify(resumoFinal, null, 2), 'utf8');
   await fs.writeFile(path.join(OUT_DIR, 'projetos_lei.json'), JSON.stringify(projetosLeiLista), 'utf8');
