@@ -1952,13 +1952,8 @@
       ${renderResumoCamaraEBairros()}
 
       <div class="vstm-controls" id="vstm-controls-vereadores">
-        <input id="vstm-busca" class="vstm-input" type="search" placeholder="Buscar vereador por nome ou partido..." value="${esc(state.busca)}" />
-        <select id="vstm-partido" class="vstm-select">
-          <option value="">Todos os partidos (${partidos.length})</option>
-          ${partidos.map(([p, qtd]) => `<option value="${esc(p)}" ${state.partido === p ? 'selected' : ''}>${esc(p)} (${qtd})</option>`).join('')}
-        </select>
         <select id="vstm-ordem" class="vstm-select">
-          <option value="nome" ${state.ordem === 'nome' ? 'selected' : ''}>Ordenar: Nome (A–Z)</option>
+          <option value="nome" ${state.ordem === 'nome' ? 'selected' : ''}>Ordenar: Nome (A\u2013Z)</option>
           <option value="presenca_desc" ${state.ordem === 'presenca_desc' ? 'selected' : ''}>Maior presença (%)</option>
           <option value="presenca_asc" ${state.ordem === 'presenca_asc' ? 'selected' : ''}>Menor presença (%)</option>
           <option value="faltas_desc" ${state.ordem === 'faltas_desc' ? 'selected' : ''}>Mais faltas sem justificativa</option>
@@ -1968,6 +1963,11 @@
           <option value="homenagens_desc" ${state.ordem === 'homenagens_desc' ? 'selected' : ''}>Mais homenagens</option>
           <option value="votos2024_desc" ${state.ordem === 'votos2024_desc' ? 'selected' : ''}>Mais votados em 2024 (TSE)</option>
         </select>
+        <select id="vstm-partido" class="vstm-select">
+          <option value="">Todos os partidos (${partidos.length})</option>
+          ${partidos.map(([p, qtd]) => `<option value="${esc(p)}" ${state.partido === p ? 'selected' : ''}>${esc(p)} (${qtd})</option>`).join('')}
+        </select>
+        <input id="vstm-busca" class="vstm-input" type="search" placeholder="Buscar vereador por nome ou partido..." value="${esc(state.busca)}" />
       </div>
 
       ${list.length === 0 ? `<p style="text-align:center;color:#64748b;padding:24px;">Nenhum vereador encontrado para esse filtro.</p>` : `
