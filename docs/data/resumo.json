@@ -1,6 +1,6 @@
 {
-  "atualizado_em_iso": "2026-12-13T02:42:38.031Z",
-  "atualizado_em_br": "12/12/2026, 23:42",
+  "atualizado_em_iso": "2026-12-13T02:58:17.397Z",
+  "atualizado_em_br": "12/12/2026, 23:58",
   "fonte": {
     "nome": "SAPL - Câmara Municipal de Santarém-PA",
     "url": "https://sapl.santarem.pa.leg.br",
@@ -78,6 +78,7 @@
       },
       "proposicoes": {
         "total": 455,
+        "viraram_lei": 14,
         "por_ano": {
           "2025": 228,
           "2026": 227
@@ -206,6 +207,7 @@
       },
       "proposicoes": {
         "total": 512,
+        "viraram_lei": 5,
         "por_ano": {
           "2025": 235,
           "2026": 277
@@ -319,6 +321,7 @@
       },
       "proposicoes": {
         "total": 316,
+        "viraram_lei": 5,
         "por_ano": {
           "2025": 264,
           "2026": 52
@@ -427,6 +430,7 @@
       },
       "proposicoes": {
         "total": 404,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 229,
           "2026": 175
@@ -555,6 +559,7 @@
       },
       "proposicoes": {
         "total": 233,
+        "viraram_lei": 5,
         "por_ano": {
           "2025": 141,
           "2026": 92
@@ -668,6 +673,7 @@
       },
       "proposicoes": {
         "total": 288,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 167,
           "2026": 121
@@ -796,6 +802,7 @@
       },
       "proposicoes": {
         "total": 215,
+        "viraram_lei": 4,
         "por_ano": {
           "2025": 137,
           "2026": 78
@@ -909,6 +916,7 @@
       },
       "proposicoes": {
         "total": 519,
+        "viraram_lei": 4,
         "por_ano": {
           "2025": 384,
           "2026": 135
@@ -1022,6 +1030,7 @@
       },
       "proposicoes": {
         "total": 388,
+        "viraram_lei": 4,
         "por_ano": {
           "2025": 207,
           "2026": 181
@@ -1140,6 +1149,7 @@
       },
       "proposicoes": {
         "total": 399,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 222,
           "2026": 177
@@ -1258,6 +1268,7 @@
       },
       "proposicoes": {
         "total": 1129,
+        "viraram_lei": 4,
         "por_ano": {
           "2025": 537,
           "2026": 592
@@ -1376,6 +1387,7 @@
       },
       "proposicoes": {
         "total": 290,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 190,
           "2026": 100
@@ -1494,6 +1506,7 @@
       },
       "proposicoes": {
         "total": 156,
+        "viraram_lei": 2,
         "por_ano": {
           "2025": 80,
           "2026": 76
@@ -1602,6 +1615,7 @@
       },
       "proposicoes": {
         "total": 883,
+        "viraram_lei": 8,
         "por_ano": {
           "2025": 377,
           "2026": 506
@@ -1705,6 +1719,7 @@
       },
       "proposicoes": {
         "total": 63,
+        "viraram_lei": 4,
         "por_ano": {
           "2025": 49,
           "2026": 14
@@ -1813,6 +1828,7 @@
       },
       "proposicoes": {
         "total": 445,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 248,
           "2026": 197
@@ -1926,6 +1942,7 @@
       },
       "proposicoes": {
         "total": 435,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 237,
           "2026": 198
@@ -2039,6 +2056,7 @@
       },
       "proposicoes": {
         "total": 189,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 95,
           "2026": 94
@@ -2147,6 +2165,7 @@
       },
       "proposicoes": {
         "total": 250,
+        "viraram_lei": 5,
         "por_ano": {
           "2025": 159,
           "2026": 91
@@ -2255,6 +2274,7 @@
       },
       "proposicoes": {
         "total": 172,
+        "viraram_lei": 2,
         "por_ano": {
           "2025": 98,
           "2026": 74
@@ -2368,6 +2388,7 @@
       },
       "proposicoes": {
         "total": 206,
+        "viraram_lei": 0,
         "por_ano": {
           "2025": 0,
           "2026": 206
@@ -2471,6 +2492,7 @@
       },
       "proposicoes": {
         "total": 641,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 481,
           "2026": 160
@@ -2579,6 +2601,7 @@
       },
       "proposicoes": {
         "total": 405,
+        "viraram_lei": 4,
         "por_ano": {
           "2025": 269,
           "2026": 136
@@ -2697,6 +2720,7 @@
       },
       "proposicoes": {
         "total": 178,
+        "viraram_lei": 4,
         "por_ano": {
           "2025": 159,
           "2026": 19
@@ -2814,6 +2838,30 @@
       {
         "nome": "NOVA REPUBLICA",
         "total": 141
+      },
+      {
+        "nome": "SANTO ANDRE",
+        "total": 140
+      },
+      {
+        "nome": "PRAINHA",
+        "total": 136
+      },
+      {
+        "nome": "CARANAZAL",
+        "total": 134
+      },
+      {
+        "nome": "SANTISSIMO",
+        "total": 130
+      },
+      {
+        "nome": "SANTANA",
+        "total": 126
+      },
+      {
+        "nome": "URUARA",
+        "total": 124
       }
     ],
     "top_repetidos": [
@@ -3073,7 +3121,207 @@
   ],
   "projetos_lei_resumo": {
     "total_unicos": 378,
-    "em_tramitacao": 297,
-    "encerrados_ou_resultado": 81
+    "viraram_lei": 36,
+    "em_tramitacao": 281,
+    "encerrados_ou_resultado": 61
+  },
+  "novidades_recentes": {
+    "data_inicio": "2026-11-30",
+    "data_fim": "2026-12-07",
+    "total": 402,
+    "itens": [
+      {
+        "id": 41324,
+        "data": "2026-12-07",
+        "grupo": "perguntas_cobrancas",
+        "tipo": "Pedido de Informações",
+        "numero": 146,
+        "ano": 2026,
+        "ementa": "REQUER INFORMAÇÕES AO PODER EXECUTIVO MUNICIPAL ACERCA DO RECEBIMENTO E DA APLICAÇÃO DOS RECURSOS EXTRAORDINÁRIOS E EMERGENCIAIS DESTINADOS AO COMBATE ÀS QUEIMADAS E À ASSISTÊNCIA À SAÚDE DA POPULAÇÃO AFETADA PELOS INCÊNDIOS FLORESTAIS NO MUNICÍPIO DE SANTARÉM.\n(AUTORIA: VEREADORA ELITA BELTRÃO).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ELITA BELTRÃO (REP)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41324",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41324/ped._info_no_146_2026_3783_elita_-_pms.pdf"
+      },
+      {
+        "id": 41323,
+        "data": "2026-12-07",
+        "grupo": "homenagens",
+        "tipo": "Moção",
+        "numero": 166,
+        "ano": 2026,
+        "ementa": "MANIFESTAÇÃO DE APLAUSOS E CONGRATULAÇÕESÁ PASTORA REBECA HRUBIK PELA PASSAGEM DE SEU ANIVERSÁRIO, CELEBRADO EM 03 DE DEZEMBRO, E POR SUA TRAJETÓRIA MINISTERIAL E SOCIAL EM SANTARÉM.\n(AUTORIA: VEREADOR ELIELTON LIRA).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ELIELTON LIRA (PDT)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41323",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41323/moc_166_3469_pastora_elielton.pdf"
+      },
+      {
+        "id": 41322,
+        "data": "2026-12-07",
+        "grupo": "homenagens",
+        "tipo": "Moção",
+        "numero": 165,
+        "ano": 2026,
+        "ementa": "MANIFESTAÇÃO DE APLAUSOS À UNIVERSIDADE FEDERAL DO OESTE DO PARÁ - UFOPA, PELOS RELEVANTES SERVIÇOS PRESTADOS À SOCIEDADE, ESPECIALMENTE NAS AÇÕES DE PESQUISA, MONITORAMENTO E ENFRENTAMENTO DOS DESAFIOS CLIMÁTICOS E\nAMBIENTAIS NO MUNICÍPIO DE SANTARÉM E NA REGIÃO OESTE DO PARÁ.\n(AUTORIA: VEREADOR ALBERTO PORTELA).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ALBERTO PORTELA (UNIÃO)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41322",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41322/moc_165_3468_ufopa_alberto.pdf"
+      },
+      {
+        "id": 41321,
+        "data": "2026-12-07",
+        "grupo": "homenagens",
+        "tipo": "Moção",
+        "numero": 164,
+        "ano": 2026,
+        "ementa": "MOÇÃO DE APLAUSOS AO DELEGADO DE POLÍCIA CIVIL WELINGTON KENNEDY SANTOS\nBENTO EM RAZÃO DOS RELEVANTES  SERVIÇOS PRESTADOS À SEGURANÇA PÚBLICA, À SOCIEDADE SANTARENA E À POPULAÇÃO DA REGIÃO DO BAIXO E MÉDIO\nAMAZONAS, DESTACANDO SUA DEDICAÇÃO À ATIVIDADE POLICIAL, QUALIFICAÇÃO\nPROFISSIONAL E CONTRIBUIÇÃO PARA O FORTALECIMENTO DAS INSTITUIÇÕES DE\nSEGURANÇA PÚBLICA DO ESTADO DO PARÁ.\n(AUTORIA: VEREADOR JOZIEL COLARES).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ENFERMEIRO JOZIEL (PRD)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41321",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41321/moc_164_2026_3467_delegado_joziel.pdf"
+      },
+      {
+        "id": 41320,
+        "data": "2026-12-07",
+        "grupo": "propostas_lei",
+        "tipo": "Projeto de Lei Ordinária",
+        "numero": 3803,
+        "ano": 2026,
+        "ementa": "INSTITUI A POLÍTICA MUNICIPAL DE APOIO ÀS BRIGADAS COMUNITÁRIAS DE\nPREVENÇÃO E COMBATE A INCÊNDIOS FLORESTAIS, PREVÊ AUXÍLIO DE RESSARCIMENTO E SEGURO AOS BRIGADISTAS VOLUNTÁRIOS CREDENCIADOS E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR ERASMO MAIA).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ERASMO MAIA (UNIÃO)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41320",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41320/proj._de_lei_no_3803_2026_erasmo_-_brigadas_comunitarias..pdf"
+      },
+      {
+        "id": 41319,
+        "data": "2026-12-07",
+        "grupo": "homenagens",
+        "tipo": "Projeto de Lei Ordinária",
+        "numero": 3802,
+        "ano": 2026,
+        "ementa": "INCLUI NO CALENDÁRIO OFICIAL DE EVENTOS DO MUNICÍPIO DE SANTARÉM O\nEVENTO DENOMINADO “COPA TAPAJÓS DE MTB/RUN” E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR SÉRGIO PEREIRA).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "SÉRGIO PEREIRA (PP)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41319",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41319/proj._de_lei_no_3802_2026_sergio_-_copa_tapajos_de_mtb_-_run..pdf"
+      },
+      {
+        "id": 41318,
+        "data": "2026-12-07",
+        "grupo": "propostas_lei",
+        "tipo": "Projeto de Lei Ordinária",
+        "numero": 3801,
+        "ano": 2026,
+        "ementa": "INSTITUI A CAMPANHA MUNICIPAL DE CONSCIENTIZAÇÃO SOBRE A PREVENÇÃO E A DIAGNÓSTICO PREOCOCE DO CÂNCER COLORRETAL NO MUNICÍPO DE SANTARÉM, DENOMINADA \"MARÇO AZUL- MARINHO\", E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR BIGA).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "BIGA KALAHARE (PT)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41318",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41318/proj._de_lei_no_3801_2026_biga_-_marco_azul_marinho..pdf"
+      },
+      {
+        "id": 41317,
+        "data": "2026-12-07",
+        "grupo": "melhorias_bairros",
+        "tipo": "Requerimento",
+        "numero": 1832,
+        "ano": 2026,
+        "ementa": "REQUER DA PREFEITURA MUNICIPAL DE SANTARÉM, POR MEIO DA SECRETARIA MUNICIPAL DE INFRAESTRUTURA (SEMINFRA), A REALIZAÇÃO DE SERVIÇO DE RECAPEAMENTO ASFÁLTICO NA RUA PEDRO TEIXEIRA, BAIRRO PRAINHA.\n(AUTORIA: VEREADOR MURILO TOLENTINO).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ENF. MURILO TOLENTINO (PRD)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41317",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41317/req_1832_2026_3563_murilo_seminfra.pdf"
+      },
+      {
+        "id": 41316,
+        "data": "2026-12-07",
+        "grupo": "homenagens",
+        "tipo": "Projeto de Lei Ordinária",
+        "numero": 3800,
+        "ano": 2026,
+        "ementa": "INSTITUI, NO MUNICÍPIO DE SANTARÉM, O DIA MUNICIPAL DO PLANTIO DE ÁRVORES, E DÁ\nOUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR BIGA).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "BIGA KALAHARE (PT)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41316",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41316/proj._de_lei_no_3800_2026_biga_-_dia_munic._do_plantio_de_arvores..pdf"
+      },
+      {
+        "id": 41315,
+        "data": "2026-12-07",
+        "grupo": "propostas_lei",
+        "tipo": "Projeto de Lei Ordinária",
+        "numero": 3799,
+        "ano": 2026,
+        "ementa": "PROÍBE O FORNECIMENTO DE RECIPIENTES DE ISOPOR E DE COPOS, PRATOS E TALHERES PLÁSTICOS DESCARTÁVEIS EM BARRACAS DE PRAIA, BALNEÁRIOS E EMBARCAÇÕES DE PASSEIO TURÍSTICO E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR BIGA).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "BIGA KALAHARE (PT)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41315",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41315/proj._de_lei_no_3799_2026_biga_-_proib._de_recipientes..pdf"
+      },
+      {
+        "id": 41314,
+        "data": "2026-12-07",
+        "grupo": "propostas_lei",
+        "tipo": "Projeto de Lei Ordinária",
+        "numero": 3798,
+        "ano": 2026,
+        "ementa": "OBRIGA A AFIXAÇÃO, LOCAL DE SUPRESSÃO OU DE PODA DRÁSTICA DE ÁRVORES , DE  PLACA COM O NÚMERO E A VALIDADE DA AUTORIZAÇÃO AMBIENTAL, E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR BIGA).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "BIGA KALAHARE (PT)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41314",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41314/proj._de_lei_no_3798_2026_biga_-_afixacao..pdf"
+      },
+      {
+        "id": 41313,
+        "data": "2026-12-07",
+        "grupo": "propostas_lei",
+        "tipo": "Projeto de Lei Ordinária",
+        "numero": 3797,
+        "ano": 2026,
+        "ementa": "DISPÕE SOBRE O DIREITO AO USO DO NOME SOCIAL POR PESSOAS TRAVESTIS, TRANSEXUAIS E TRANSGÊNERO NOS ÓRGÃOS E ENTIDADES DA ADMINISTRAÇÃO PÚBLICA MUNICIPAL DIRETA E INDIRETA DE SANTARÉM, E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR BIGA).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "BIGA KALAHARE (PT)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41313",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41313/proj._de_lei_no_3797_2026_biga_-_nome_social..pdf"
+      }
+    ]
   }
 }
