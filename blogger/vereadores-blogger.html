@@ -365,6 +365,10 @@
     color: var(--vstm-muted);
   }
 
+  :is(#vstm-app, #vstm-modal-root) .vstm-card .vstm-btn {
+    margin-top: auto;
+  }
+
   :is(#vstm-app, #vstm-modal-root) .vstm-btn {
     width: 100%;
     padding: 9px 12px;
@@ -1964,13 +1968,13 @@
 
                 <div class="vstm-card-mix">
                   <div class="vstm-card-mix-top">
-                    <span>Propostas (${state.periodo === 'todos' ? '2025–2026' : state.periodo})</span>
+                    <span>Propostas${v.proposicoes.viraram_lei ? ` <b style="color:#0d7a5f;">• ${fmtInt(v.proposicoes.viraram_lei)} viraram lei</b>` : ''}</span>
                     <strong>${fmtInt(pp.total)}</strong>
                   </div>
                   ${renderStackedBar(pg, pp.total, true)}
                   <div class="vstm-card-mix-legend">
                     <span><b style="color:#2563eb;">●</b> Bairros: ${fmtInt(pg.melhorias_bairros || 0)}</span>
-                    <span><b style="color:#0d7a5f;">●</b> Leis: ${fmtInt(pg.propostas_lei || 0)}${v.proposicoes.viraram_lei ? ` (${fmtInt(v.proposicoes.viraram_lei)} viraram lei)` : ''}</span>
+                    <span><b style="color:#0d7a5f;">●</b> Leis: ${fmtInt(pg.propostas_lei || 0)}</span>
                     <span><b style="color:#db2777;">●</b> Hom.: ${fmtInt(pg.homenagens || 0)}</span>
                   </div>
                 </div>
