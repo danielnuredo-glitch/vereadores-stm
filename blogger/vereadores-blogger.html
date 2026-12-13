@@ -1704,6 +1704,8 @@
       list.sort((a, b) => (getPropsPeriodo(b).por_grupo?.melhorias_bairros || 0) - (getPropsPeriodo(a).por_grupo?.melhorias_bairros || 0));
     } else if (state.ordem === 'homenagens_desc') {
       list.sort((a, b) => (getPropsPeriodo(b).por_grupo?.homenagens || 0) - (getPropsPeriodo(a).por_grupo?.homenagens || 0));
+    } else if (state.ordem === 'votos2024_desc') {
+      list.sort((a, b) => (b.votos_2024 || 0) - (a.votos_2024 || 0));
     } else {
       list.sort((a, b) => {
         if (a.ativo !== b.ativo) return a.ativo ? -1 : 1;
@@ -1922,6 +1924,7 @@
           <option value="leis_desc" ${state.ordem === 'leis_desc' ? 'selected' : ''}>Mais propostas de lei</option>
           <option value="bairros_desc" ${state.ordem === 'bairros_desc' ? 'selected' : ''}>Mais pedidos nos bairros</option>
           <option value="homenagens_desc" ${state.ordem === 'homenagens_desc' ? 'selected' : ''}>Mais homenagens</option>
+          <option value="votos2024_desc" ${state.ordem === 'votos2024_desc' ? 'selected' : ''}>Mais votados em 2024 (TSE)</option>
         </select>
       </div>
 
@@ -1943,6 +1946,7 @@
                     <div class="vstm-meta-row">
                       <span class="vstm-pill">${esc(v.partido_sigla)}</span>
                       <span class="vstm-pill ${v.ativo ? 'vstm-pill-green' : 'vstm-pill-amber'}">${esc(v.status_situacao || (v.ativo ? 'Em exercício' : 'Licenciado'))}</span>
+                      ${v.votos_2024 ? `<span class="vstm-pill" title="Votos oficiais na eleição municipal de 2024 (TSE)">${fmtInt(v.votos_2024)} votos (2024)</span>` : ''}
                     </div>
                   </div>
                 </div>
@@ -3125,7 +3129,7 @@
             <div>
               <h3 style="margin:0;font-size:1.12rem;color:#fff;">${esc(v.nome_parlamentar)} (${esc(v.partido_sigla)})</h3>
               <div style="font-size:0.8rem;color:rgba(255,255,255,0.82);margin-top:2px;">
-                ${esc(v.nome_completo)} • <a href="${esc(v.sapl_url)}" target="_blank" rel="noopener" style="color:#93c5fd;">Perfil oficial no SAPL ↗</a>
+                ${esc(v.nome_completo)}${v.votos_2024 ? ` • ${fmtInt(v.votos_2024)} votos em 2024 (TSE)` : ''} • <a href="${esc(v.sapl_url)}" target="_blank" rel="noopener" style="color:#93c5fd;">Perfil oficial no SAPL ↗</a>
                 • <button type="button" id="vstm-copy-ver-link" style="background:none;border:none;color:#93c5fd;cursor:pointer;padding:0;font-size:0.8rem;text-decoration:underline;">Copiar link desta ficha</button>
               </div>
               ${(v.email || v.telefone) ? `
