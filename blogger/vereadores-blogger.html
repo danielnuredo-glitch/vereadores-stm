@@ -1968,7 +1968,7 @@
 
                 <div class="vstm-card-mix">
                   <div class="vstm-card-mix-top">
-                    <span>Propostas${v.proposicoes.viraram_lei ? ` <b style="color:#0d7a5f;">• ${fmtInt(v.proposicoes.viraram_lei)} viraram lei</b>` : ''}</span>
+                    <span>Propostas${v.proposicoes.viraram_lei ? ` <b style="color:#0d7a5f;">• ${fmtInt(v.proposicoes.viraram_lei)} ${v.proposicoes.viraram_lei === 1 ? 'virou lei' : 'viraram lei'}</b>` : ''}</span>
                     <strong>${fmtInt(pp.total)}</strong>
                   </div>
                   ${renderStackedBar(pg, pp.total, true)}
@@ -3134,7 +3134,10 @@
               <h3 style="margin:0;font-size:1.12rem;color:#fff;">${esc(v.nome_parlamentar)} (${esc(v.partido_sigla)})</h3>
               <div style="font-size:0.8rem;color:rgba(255,255,255,0.82);margin-top:2px;">
                 ${esc(v.nome_completo)}${v.votos_2024 ? ` • ${fmtInt(v.votos_2024)} votos em 2024 (TSE)` : ''} • <a href="${esc(v.sapl_url)}" target="_blank" rel="noopener" style="color:#93c5fd;">Perfil oficial no SAPL ↗</a>
-                • <button type="button" id="vstm-copy-ver-link" style="background:none;border:none;color:#93c5fd;cursor:pointer;padding:0;font-size:0.8rem;text-decoration:underline;">Copiar link desta ficha</button>
+              </div>
+              <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button type="button" id="vstm-download-card-png" style="background:#0d7a5f;border:none;color:#fff;cursor:pointer;padding:5px 11px;border-radius:7px;font-size:0.78rem;font-weight:600;">📷 Baixar card (PNG)</button>
+                <button type="button" id="vstm-copy-ver-link" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);color:#fff;cursor:pointer;padding:5px 11px;border-radius:7px;font-size:0.78rem;font-weight:600;">🔗 Copiar link da ficha</button>
               </div>
               ${(v.email || v.telefone) ? `
                 <div style="font-size:0.76rem;color:rgba(255,255,255,0.85);margin-top:4px;display:flex;flex-wrap:wrap;gap:10px;">
@@ -3224,6 +3227,212 @@
     bindEvents();
   }
 
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  async function gerarCardVereadorPng(v, btnEl) {
+    const origTxt = btnEl ? btnEl.textContent : '';
+    if (btnEl) btnEl.textContent = 'Gerando imagem...';
+    try {
+      const W = 1080;
+      const H = 1080;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Fundo claro limpo
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, W, H);
+
+      // Topo azul-marinho
+      const grad = ctx.createLinearGradient(0, 0, W, 220);
+      grad.addColorStop(0, '#0f2942');
+      grad.addColorStop(1, '#1a3d5e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, 220);
+
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('VEREADORES EM DADOS • SANTARÉM-PA', 64, 72);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(String(v.nome_parlamentar || '').toUpperCase(), 64, 134);
+
+      const subLinha = `${v.partido_sigla}  •  ${v.status_situacao || (v.ativo ? 'Em exercício' : 'Licenciado')}${v.votos_2024 ? `  •  ${fmtInt(v.votos_2024)} votos (2024)` : ''}`;
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.font = '600 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(subLinha, 64, 178);
+
+      // Bloco 1: Presença em plenário (com rosca 3 cores)
+      drawRoundRect(ctx, 56, 256, W - 112, 260, 24);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const pr = v.presenca;
+      const presEf = Math.max(pr.presencas_sessao, pr.presencas_ordem_dia);
+      const totS = Math.max(1, pr.sessoes_elegiveis);
+      const cx = 196;
+      const cy = 386;
+      const rad = 82;
+      ctx.lineWidth = 22;
+
+      // Trilha cinza
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.stroke();
+
+      let ang = -Math.PI / 2;
+      const segs = [
+        [presEf / totS, '#0d7a5f'],
+        [pr.faltas_justificadas / totS, '#d97706'],
+        [pr.faltas_nao_justificadas / totS, '#dc2626']
+      ];
+      for (const [frac, cor] of segs) {
+        if (frac <= 0) continue;
+        const end = ang + frac * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, ang, end);
+        ctx.strokeStyle = cor;
+        ctx.stroke();
+        ang = end;
+      }
+
+      ctx.fillStyle = '#0f2942';
+      ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(fmtPct(pr.taxa_presenca_pct), cx, cy + 12);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('PRESENÇA EM PLENÁRIO (2025–2026)', 330, 316);
+
+      ctx.fillStyle = '#0f2942';
+      ctx.font = '800 36px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`${fmtInt(presEf)} de ${fmtInt(pr.sessoes_elegiveis)} sessões`, 330, 368);
+
+      ctx.fillStyle = '#b45309';
+      ctx.font = '600 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`● ${fmtInt(pr.faltas_justificadas)} faltas justificadas`, 330, 418);
+
+      ctx.fillStyle = '#b91c1c';
+      ctx.fillText(`● ${fmtInt(pr.faltas_nao_justificadas)} faltas sem justificativa`, 330, 458);
+
+      // Bloco 2: Propostas apresentadas (5 grupos)
+      drawRoundRect(ctx, 56, 548, W - 112, 370, 24);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const pg = v.proposicoes.por_grupo || {};
+      const totP = Math.max(1, v.proposicoes.total);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('PROPOSTAS APRESENTADAS (2025–2026)', 96, 604);
+
+      ctx.fillStyle = '#0f2942';
+      ctx.font = '800 42px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`${fmtInt(v.proposicoes.total)} propostas`, 96, 656);
+
+      if (v.proposicoes.viraram_lei) {
+        ctx.fillStyle = '#0d7a5f';
+        ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`✓ ${fmtInt(v.proposicoes.viraram_lei)} ${v.proposicoes.viraram_lei === 1 ? 'virou lei' : 'viraram lei'}`, W - 96, 654);
+        ctx.textAlign = 'left';
+      }
+
+      // Barra empilhada 5 cores
+      let bx = 96;
+      const bw = W - 192;
+      for (const g of GRUPOS_PROPOSTAS) {
+        const val = pg[g.chave] || 0;
+        if (!val) continue;
+        const sw = Math.max(6, (val / totP) * bw);
+        ctx.fillStyle = g.cor;
+        ctx.fillRect(bx, 684, sw, 26);
+        bx += sw + 2;
+      }
+
+      const itensResumo = [
+        ['Pedidos nos bairros', pg.melhorias_bairros || 0, '#2563eb', 96, 764],
+        ['Propostas de lei', pg.propostas_lei || 0, '#0d7a5f', 560, 764],
+        ['Homenagens', pg.homenagens || 0, '#db2777', 96, 848],
+        ['Perguntas e cobranças', pg.perguntas_cobrancas || 0, '#ea580c', 560, 848]
+      ];
+      for (const [lbl, val, cor, x, y] of itensResumo) {
+        ctx.fillStyle = cor;
+        ctx.beginPath();
+        ctx.arc(x + 10, y - 9, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(lbl, x + 28, y);
+        ctx.fillStyle = '#0f2942';
+        ctx.font = '800 30px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(fmtInt(val), x + 28, y + 36);
+      }
+
+      // Rodapé oficial
+      ctx.fillStyle = '#0f2942';
+      ctx.font = '700 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('danielnufi.com.br/p/vereadores-em-dados.html', 64, 984);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`Fonte oficial: SAPL da Câmara de Santarém & TSE • Atualizado em ${state.resumo.atualizado_em_br} • Sem notas ou opiniões`, 64, 1022);
+
+      const slug = normBusca(v.nome_parlamentar).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const filename = `vereador-${slug || v.id}.png`;
+
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      if (blob && navigator.canShare && navigator.share) {
+        const file = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: `${v.nome_parlamentar} — Vereadores em Dados (Santarém-PA)`,
+              text: `Dados oficiais de ${v.nome_parlamentar} (${v.partido_sigla}) no Vereadores em Dados.`
+            });
+            if (btnEl) btnEl.textContent = origTxt;
+            return;
+          } catch {}
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      if (btnEl) {
+        btnEl.textContent = '✓ Card PNG salvo!';
+        setTimeout(() => { btnEl.textContent = origTxt; }, 2000);
+      }
+    } catch (err) {
+      if (btnEl) btnEl.textContent = origTxt;
+    }
+  }
+
   function bindEvents() {
     // Seletor de período e Exportar CSV
     root.querySelectorAll('[data-periodo]').forEach((btn) => {
@@ -3285,6 +3494,11 @@
     if (plStatus) plStatus.addEventListener('change', (e) => { state.plStatus = e.target.value; state.plLimit = 30; render(); });
     const plMore = modalRoot.querySelector('#vstm-pl-more');
     if (plMore) plMore.addEventListener('click', () => { state.plLimit += 40; render(); });
+
+    const dlCardBtn = modalRoot.querySelector('#vstm-download-card-png');
+    if (dlCardBtn && state.modalVereador) {
+      dlCardBtn.addEventListener('click', () => gerarCardVereadorPng(state.modalVereador, dlCardBtn));
+    }
 
     const copyVerBtn = modalRoot.querySelector('#vstm-copy-ver-link');
     if (copyVerBtn && state.modalVereador) {
