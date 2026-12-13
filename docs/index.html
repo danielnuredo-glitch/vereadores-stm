@@ -1086,7 +1086,7 @@
     color: rgba(255,255,255,0.88);
     border-color: rgba(255,255,255,0.6);
   }
-  :is(#vstm-app, #vstm-modal-root) .vstm-tooltip-box {
+  #vstm-tooltip-floating {
     position: fixed;
     z-index: 2147483100;
     width: 280px;
@@ -1101,22 +1101,23 @@
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
     border: 1px solid rgba(255,255,255,0.14);
     pointer-events: auto;
+    box-sizing: border-box;
   }
-  :is(#vstm-app, #vstm-modal-root) .vstm-tooltip-head {
+  #vstm-tooltip-floating .vstm-tooltip-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 8px;
     margin-bottom: 4px;
   }
-  :is(#vstm-app, #vstm-modal-root) .vstm-tooltip-close {
+  #vstm-tooltip-floating .vstm-tooltip-close {
     background: rgba(255,255,255,0.16);
     border: none;
     color: #fff;
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     border-radius: 5px;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     line-height: 1;
     cursor: pointer;
     flex-shrink: 0;
@@ -1463,7 +1464,7 @@
       </div>
       <div style="color:rgba(255,255,255,0.9);">${esc(h.texto)}</div>
     `;
-    modalRoot.appendChild(tip);
+    document.body.appendChild(tip);
 
     // Posiciona colado acima (ou abaixo, se não couber) do ícone ?
     const rect = anchorEl.getBoundingClientRect();
@@ -1617,9 +1618,17 @@
   }
 
   function formatDateBr(iso) {
-    if (!iso || iso.length < 10) return '—';
+    if (!iso || iso.length < 10) return '\u2014';
     const [y, m, d] = iso.slice(0, 10).split('-');
     return `${d}/${m}/${y}`;
+  }
+
+  function fmtPct(num) {
+    return Number(num || 0).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  }
+
+  function fmtInt(num) {
+    return Number(num || 0).toLocaleString('pt-BR');
   }
 
   function voteBadgeClass(voto) {
@@ -1780,7 +1789,7 @@
           ${lenJust > 0 ? `<circle cx="33" cy="33" r="${r}" fill="none" stroke="#d97706" stroke-width="7" stroke-dasharray="${lenJust.toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="-${lenPres.toFixed(2)}"></circle>` : ''}
           ${lenSem > 0 ? `<circle cx="33" cy="33" r="${r}" fill="none" stroke="#dc2626" stroke-width="7" stroke-dasharray="${lenSem.toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="-${(lenPres + lenJust).toFixed(2)}"></circle>` : ''}
         </svg>
-        <div class="vstm-donut-pct">${pct.toLocaleString('pt-BR')}%</div>
+        <div class="vstm-donut-pct">${fmtPct(pct)}</div>
       </div>
     `;
   }
@@ -1793,7 +1802,7 @@
           const val = porGrupo?.[g.chave] || 0;
           if (!val) return '';
           const pct = (val / tot) * 100;
-          return `<div class="vstm-stacked-seg" style="width:${pct.toFixed(2)}%;background:${g.cor};" title="${esc(g.nome)}: ${val.toLocaleString('pt-BR')} (${pct.toFixed(1)}%)"></div>`;
+          return `<div class="vstm-stacked-seg" style="width:${pct.toFixed(2)}%;background:${g.cor};" title="${esc(g.nome)}: ${fmtInt(val)} (${fmtPct(pct)})"></div>`;
         }).join('')}
       </div>
     `;
@@ -1952,22 +1961,24 @@
                 <div class="vstm-donut-row">
                   ${renderDonutSvg(pres.presencas_efetivas, pres.faltas_justificadas, pres.faltas_nao_justificadas, pres.sessoes_elegiveis, pres.taxa_presenca_pct)}
                   <div class="vstm-donut-info">
-                    <div><strong>${pres.presencas_efetivas} de ${pres.sessoes_elegiveis}</strong> sessões</div>
-                    <div><span style="color:#d97706;">●</span> ${pres.faltas_justificadas} faltas justificadas</div>
-                    <div><span style="color:#dc2626;">●</span> ${pres.faltas_nao_justificadas} sem justificativa</div>
+                    <div><strong>${fmtInt(pres.presencas_efetivas)} de ${fmtInt(pres.sessoes_elegiveis)}</strong> sessões</div>
+                    <div><span style="color:#d97706;">●</span> ${fmtInt(pres.faltas_justificadas)} faltas justificadas</div>
+                    <div><span style="color:#dc2626;">●</span> ${fmtInt(pres.faltas_nao_justificadas)} sem justificativa</div>
+                    ${v.data_inicio_mandato && v.data_inicio_mandato > '2025-01-01' ? `<div style="font-size:0.7rem;color:var(--vstm-navy-2);margin-top:2px;">* Mandato desde ${formatDateBr(v.data_inicio_mandato)}</div>` : ''}
+                    ${v.data_fim_efetivo ? `<div style="font-size:0.7rem;color:var(--vstm-amber);margin-top:2px;">* Contado até ${formatDateBr(v.data_fim_efetivo)}</div>` : ''}
                   </div>
                 </div>
 
                 <div class="vstm-card-mix">
                   <div class="vstm-card-mix-top">
                     <span>Propostas (${state.periodo === 'todos' ? '2025–2026' : state.periodo})</span>
-                    <strong>${pp.total.toLocaleString('pt-BR')}</strong>
+                    <strong>${fmtInt(pp.total)}</strong>
                   </div>
                   ${renderStackedBar(pg, pp.total, true)}
                   <div class="vstm-card-mix-legend">
-                    <span><b style="color:#2563eb;">●</b> Bairros: ${pg.melhorias_bairros || 0}</span>
-                    <span><b style="color:#0d7a5f;">●</b> Leis: ${pg.propostas_lei || 0}</span>
-                    <span><b style="color:#db2777;">●</b> Hom.: ${pg.homenagens || 0}</span>
+                    <span><b style="color:#2563eb;">●</b> Bairros: ${fmtInt(pg.melhorias_bairros || 0)}</span>
+                    <span><b style="color:#0d7a5f;">●</b> Leis: ${fmtInt(pg.propostas_lei || 0)}${v.proposicoes.viraram_lei ? ` (${fmtInt(v.proposicoes.viraram_lei)} viraram lei)` : ''}</span>
+                    <span><b style="color:#db2777;">●</b> Hom.: ${fmtInt(pg.homenagens || 0)}</span>
                   </div>
                 </div>
 
@@ -2137,9 +2148,32 @@
 
     const visiveis = filtrados.slice(0, state.bairroLimit);
     const sugestoes = ['Santarenzinho', 'Maracanã', 'Salvação', 'Aeroporto Velho', 'Alter do Chão', 'Frei Vicente', 'Mendonça Furtado'];
+    const topBairros = (state.resumo.resumo_bairros?.top_bairros || []).slice(0, 10);
+    const maxBairro = Math.max(1, topBairros[0]?.total || 1);
 
     return `
       ${subTabsHtml}
+      <div class="vstm-notice" style="background:var(--vstm-bg);border-color:var(--vstm-border);color:var(--vstm-muted);font-size:0.8rem;">
+        <strong>O que entra nesta busca:</strong> todos os <strong>${fmtInt(state.pedidosBairros.length)}</strong> registros únicos de <em>Pedidos de melhoria nos bairros</em> + <em>Perguntas e cobranças</em> (descontando coautorias duplicadas — por isso o total difere dos ${fmtInt(state.resumo.totais.proposicoes_por_grupo?.melhorias_bairros || 0)} pedidos individuais somados por vereador).
+      </div>
+
+      ${!qNorm && topBairros.length > 0 ? `
+        <div class="vstm-panel">
+          <h3 class="vstm-panel-title">Bairros e comunidades mais citados nos pedidos</h3>
+          <p class="vstm-panel-sub">Clique em qualquer bairro abaixo para abrir todos os pedidos feitos para lá.</p>
+          <div class="vstm-grid2" style="gap:10px 20px;">
+            ${topBairros.map((b) => `
+              <div class="vstm-rank-row" style="cursor:pointer;" data-bchip="${esc(b.nome)}" title="Ver pedidos para ${esc(b.nome)}">
+                <div class="vstm-rank-top">
+                  <span><strong>${esc(b.nome)}</strong></span>
+                  <strong>${fmtInt(b.total)}</strong>
+                </div>
+                <div class="vstm-rank-bar"><div class="vstm-rank-fill" style="width:${((b.total / maxBairro) * 100).toFixed(1)}%;background:#2563eb;"></div></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
       <div class="vstm-controls">
         <input id="vstm-b-busca" class="vstm-input" type="search" placeholder="Digite o nome do bairro ou da rua (ex.: Santarenzinho, Salvação, Frei Vicente)..." value="${esc(state.bairroQuery)}" />
         <select id="vstm-b-serv" class="vstm-select">
@@ -2232,28 +2266,40 @@
       { lbl: 'Perguntas e cobranças', a: pp1.por_grupo?.perguntas_cobrancas || 0, b: pp2.por_grupo?.perguntas_cobrancas || 0, cor: '#ea580c' }
     ];
 
-    // Raio-X por partido/bancada
+    // Raio-X por partido/bancada (exclui licenciados/inativos da média de presença para não distorcer a bancada)
     const bancadasMap = new Map();
     for (const v of r.vereadores) {
       const s = v.partido_sigla;
       if (!bancadasMap.has(s)) {
-        bancadasMap.set(s, { sigla: s, vereadores: 0, somaPres: 0, totalProps: 0, por_grupo: { melhorias_bairros: 0, perguntas_cobrancas: 0, homenagens: 0, propostas_lei: 0, outros: 0 } });
+        bancadasMap.set(s, { sigla: s, vereadores: 0, ativosPres: 0, somaPres: 0, totalProps: 0, por_grupo: { melhorias_bairros: 0, perguntas_cobrancas: 0, homenagens: 0, propostas_lei: 0, outros: 0 } });
       }
       const b = bancadasMap.get(s);
       const pv = getPresencaPeriodo(v);
       const ppv = getPropsPeriodo(v);
       b.vereadores++;
-      b.somaPres += pv.taxa_presenca_pct;
+      if (v.ativo) {
+        b.ativosPres++;
+        b.somaPres += pv.taxa_presenca_pct;
+      }
       b.totalProps += ppv.total;
       for (const g of GRUPOS_PROPOSTAS) b.por_grupo[g.chave] += ppv.por_grupo?.[g.chave] || 0;
     }
     const bancadas = [...bancadasMap.values()].sort((a, b) => b.totalProps - a.totalProps);
     const maxBanc = Math.max(1, bancadas[0]?.totalProps || 1);
 
-    const plRes = r.projetos_lei_resumo || { total_unicos: 0, em_tramitacao: 0, encerrados_ou_resultado: 0 };
+    const plRes = r.projetos_lei_resumo || { total_unicos: 0, viraram_lei: 0, em_tramitacao: 0, encerrados_ou_resultado: 0 };
     const plTot = Math.max(1, plRes.total_unicos);
-    const pctTram = ((plRes.em_tramitacao / plTot) * 100).toFixed(1);
-    const pctEnc = ((plRes.encerrados_ou_resultado / plTot) * 100).toFixed(1);
+    const pctLei = fmtPct(((plRes.viraram_lei || 0) / plTot) * 100);
+    const pctTram = fmtPct((plRes.em_tramitacao / plTot) * 100);
+    const pctEnc = fmtPct((plRes.encerrados_ou_resultado / plTot) * 100);
+    const wLei = (((plRes.viraram_lei || 0) / plTot) * 100).toFixed(1);
+    const wTram = ((plRes.em_tramitacao / plTot) * 100).toFixed(1);
+    const wEnc = ((plRes.encerrados_ou_resultado / plTot) * 100).toFixed(1);
+
+    // Identifica mês parcial (mês atual em andamento)
+    const nowIso = (r.atualizado_em_iso || new Date().toISOString()).slice(0, 7);
+    const temMesParcial = mensal.some((m) => m.ym === nowIso);
+    const nov = r.novidades_recentes;
 
     // Monta comparação mês a mês pareada (2025 vs 2026 lado a lado) quando em "Mandato todo"
     const MESES_NOMES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
@@ -2300,7 +2346,7 @@
                       ${v26 ? `<div class="vstm-mbar" style="height:${h26}%;background:#0d7a5f;"></div>` : `<div style="height:2px;width:100%;background:var(--vstm-border);"></div>`}
                     </div>
                   </div>
-                  <span class="vstm-mbar-lbl" style="font-weight:600;">${esc(grp.label)}</span>
+                  <span class="vstm-mbar-lbl" style="font-weight:600;">${esc(grp.label)}${(grp.m26 && grp.m26.ym === nowIso) ? '*' : ''}</span>
                 </div>
               `;
             }).join('')}
@@ -2310,17 +2356,47 @@
             ${mensal.map((m) => {
               const hPct = Math.max(4, Math.round((m.total / maxMes) * 100));
               const cor = m.ano === 2025 ? '#2563eb' : '#0d7a5f';
+              const parcial = m.ym === nowIso;
               return `
-                <div class="vstm-mbar-col" title="${esc(m.label)}: ${m.total} propostas (Bairros: ${m.bairros} | Leis: ${m.leis} | Homenagens: ${m.homenagens})">
-                  <span class="vstm-mbar-val">${m.total}</span>
-                  <div class="vstm-mbar" style="height:${hPct}%;background:${cor};"></div>
-                  <span class="vstm-mbar-lbl">${esc(m.label)}</span>
+                <div class="vstm-mbar-col" title="${esc(m.label)}${parcial ? ' (mês em andamento)' : ''}: ${fmtInt(m.total)} propostas (Bairros: ${fmtInt(m.bairros)} | Leis: ${fmtInt(m.leis)} | Homenagens: ${fmtInt(m.homenagens)})">
+                  <span class="vstm-mbar-val">${fmtInt(m.total)}</span>
+                  <div class="vstm-mbar" style="height:${hPct}%;background:${cor};${parcial ? 'opacity:0.65;' : ''}"></div>
+                  <span class="vstm-mbar-lbl">${esc(m.label)}${parcial ? '*' : ''}</span>
                 </div>
               `;
             }).join('')}
           </div>
         `}
+        ${temMesParcial ? `<p style="font-size:0.75rem;color:var(--vstm-muted);margin:8px 0 0;">* Mês em andamento (dados parciais até ${esc(r.atualizado_em_br)}).</p>` : ''}
       </div>
+
+      ${nov && nov.itens && nov.itens.length > 0 ? `
+        <div class="vstm-panel">
+          <h3 class="vstm-panel-title">O que aconteceu nos últimos 7 dias</h3>
+          <p class="vstm-panel-sub"><strong>${fmtInt(nov.total)}</strong> novas matérias registradas entre ${formatDateBr(nov.data_inicio)} e ${formatDateBr(nov.data_fim)} (mostrando as ${nov.itens.length} mais recentes).</p>
+          <details class="vstm-duo-details">
+            <summary>Abrir as ${nov.itens.length} proposições mais recentes da semana</summary>
+            <div style="margin-top:10px;">
+              ${nov.itens.map((it) => {
+                const gInfo = GRUPO_BY_CHAVE[it.grupo || 'outros'] || GRUPO_BY_CHAVE.outros;
+                return `
+                  <div class="vstm-prop-item">
+                    <div class="vstm-prop-top">
+                      <span><span class="vstm-pill" style="margin-right:6px;">${esc(gInfo.nome)}</span><strong>${esc(it.vereadores.join(', '))}</strong> • ${esc(it.tipo)} nº ${it.numero}/${it.ano}</span>
+                      <span style="color:var(--vstm-muted);">${formatDateBr(it.data)}</span>
+                    </div>
+                    <p class="vstm-prop-ementa">${esc(it.ementa || 'Sem ementa registrada no SAPL.')}</p>
+                    <div class="vstm-prop-links">
+                      <a href="${esc(it.sapl_url)}" target="_blank" rel="noopener">Ver no SAPL ↗</a>
+                      ${it.pdf_url ? `<a href="${esc(it.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial ↗</a>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </details>
+        </div>
+      ` : ''}
 
       <div class="vstm-panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -2390,13 +2466,13 @@
           <h3 class="vstm-panel-title">Raio-X por Partido / Bancada</h3>
           <p class="vstm-panel-sub">Total de propostas por partido (barras proporcionais ao maior volume) e presença média da bancada.</p>
           ${bancadas.map((b) => {
-            const mediaPres = (b.somaPres / Math.max(1, b.vereadores)).toFixed(1).replace('.', ',');
+            const mediaPres = b.ativosPres > 0 ? fmtPct(b.somaPres / b.ativosPres) : '\u2014';
             const widthPct = ((b.totalProps / maxBanc) * 100).toFixed(1);
             return `
               <div class="vstm-rank-row" style="margin-bottom:9px;">
                 <div class="vstm-rank-top">
-                  <span><strong>${esc(b.sigla)}</strong> <small style="color:var(--vstm-muted);">(${b.vereadores} ver. • presença média ${mediaPres}%)</small></span>
-                  <strong>${b.totalProps.toLocaleString('pt-BR')}</strong>
+                  <span><strong>${esc(b.sigla)}</strong> <small style="color:var(--vstm-muted);">(${b.vereadores} ver. • presença média ${mediaPres})</small></span>
+                  <strong>${fmtInt(b.totalProps)}</strong>
                 </div>
                 <div style="width:${widthPct}%;min-width:12px;">
                   ${renderStackedBar(b.por_grupo, b.totalProps, true)}
@@ -2407,23 +2483,31 @@
         </div>
 
         <div class="vstm-panel" style="margin-bottom:0;display:flex;flex-direction:column;">
-          <h3 class="vstm-panel-title">Projetos de Lei em números (${plRes.total_unicos})</h3>
-          <p class="vstm-panel-sub">Situação oficial no SAPL de todas as propostas de lei apresentadas por vereadores em 2025–2026.</p>
+          <h3 class="vstm-panel-title">Projetos de Lei em números (${fmtInt(plRes.total_unicos)})</h3>
+          <p class="vstm-panel-sub">Situação oficial no SAPL cruzada com as leis sancionadas (Normas Jurídicas) em 2025–2026.</p>
 
-          <div class="vstm-rank-row" style="margin-bottom:12px;">
+          <div class="vstm-rank-row" style="margin-bottom:10px;">
+            <div class="vstm-rank-top">
+              <span><strong>Viraram Lei (sancionados/promulgados)</strong></span>
+              <strong>${fmtInt(plRes.viraram_lei || 0)} (${pctLei})</strong>
+            </div>
+            <div class="vstm-rank-bar" style="height:10px;"><div class="vstm-rank-fill" style="width:${wLei}%;background:#0d7a5f;"></div></div>
+          </div>
+
+          <div class="vstm-rank-row" style="margin-bottom:10px;">
             <div class="vstm-rank-top">
               <span><strong>Em tramitação</strong></span>
-              <strong>${plRes.em_tramitacao} (${pctTram.replace('.', ',')}%)</strong>
+              <strong>${fmtInt(plRes.em_tramitacao)} (${pctTram})</strong>
             </div>
-            <div class="vstm-rank-bar" style="height:10px;"><div class="vstm-rank-fill" style="width:${pctTram}%;background:#2563eb;"></div></div>
+            <div class="vstm-rank-bar" style="height:10px;"><div class="vstm-rank-fill" style="width:${wTram}%;background:#2563eb;"></div></div>
           </div>
 
           <div class="vstm-rank-row" style="margin-bottom:14px;">
             <div class="vstm-rank-top">
-              <span><strong>Encerrados / Com resultado no SAPL</strong></span>
-              <strong>${plRes.encerrados_ou_resultado} (${pctEnc.replace('.', ',')}%)</strong>
+              <span><strong>Outros encerrados / arquivados</strong></span>
+              <strong>${fmtInt(plRes.encerrados_ou_resultado)} (${pctEnc})</strong>
             </div>
-            <div class="vstm-rank-bar" style="height:10px;"><div class="vstm-rank-fill" style="width:${pctEnc}%;background:#0d7a5f;"></div></div>
+            <div class="vstm-rank-bar" style="height:10px;"><div class="vstm-rank-fill" style="width:${wEnc}%;background:#64748b;"></div></div>
           </div>
 
           <p style="font-size:0.8rem;color:var(--vstm-muted);margin:0 0 14px;">
@@ -2431,7 +2515,7 @@
           </p>
 
           <button type="button" class="vstm-btn" style="margin-top:auto;" id="vstm-open-pls-modal">
-            Ver todos os ${plRes.total_unicos} Projetos de Lei →
+            Ver todos os ${fmtInt(plRes.total_unicos)} Projetos de Lei →
           </button>
         </div>
       </div>
@@ -2445,37 +2529,40 @@
       bodyHtml = `<div class="vstm-loading"><div class="vstm-spinner"></div><p>Carregando lista completa de Projetos de Lei...</p></div>`;
     } else {
       let lista = state.projetosLeiLista;
-      if (state.plStatus === 'tramitacao') lista = lista.filter((p) => p.em_tramitacao);
-      else if (state.plStatus === 'encerrado') lista = lista.filter((p) => !p.em_tramitacao);
+      if (state.plStatus === 'lei') lista = lista.filter((p) => p.virou_lei);
+      else if (state.plStatus === 'tramitacao') lista = lista.filter((p) => !p.virou_lei && p.em_tramitacao);
+      else if (state.plStatus === 'encerrado') lista = lista.filter((p) => !p.virou_lei && !p.em_tramitacao);
       if (state.plBusca.trim()) {
         const q = normBusca(state.plBusca);
-        lista = lista.filter((p) => normBusca(`${p.tipo} ${p.numero}/${p.ano} ${p.ementa} ${p.vereadores.join(' ')}`).includes(q));
+        lista = lista.filter((p) => normBusca(`${p.tipo} ${p.numero}/${p.ano} ${p.ementa} ${p.vereadores.join(' ')} ${p.norma_str || ''}`).includes(q));
       }
       const visiveis = lista.slice(0, state.plLimit);
       bodyHtml = `
         <div class="vstm-controls">
           <input id="vstm-pl-busca" class="vstm-input" type="search" placeholder="Buscar por assunto, número ou vereador..." value="${esc(state.plBusca)}" />
-          <select id="vstm-pl-status" class="vstm-select" style="flex:0 1 190px;">
-            <option value="">Todos os status (${state.projetosLeiLista.length})</option>
+          <select id="vstm-pl-status" class="vstm-select" style="flex:0 1 210px;">
+            <option value="">Todos os status (${fmtInt(state.projetosLeiLista.length)})</option>
+            <option value="lei" ${state.plStatus === 'lei' ? 'selected' : ''}>Viraram Lei</option>
             <option value="tramitacao" ${state.plStatus === 'tramitacao' ? 'selected' : ''}>Em tramitação</option>
-            <option value="encerrado" ${state.plStatus === 'encerrado' ? 'selected' : ''}>Encerrados / Com resultado</option>
+            <option value="encerrado" ${state.plStatus === 'encerrado' ? 'selected' : ''}>Outros encerrados</option>
           </select>
         </div>
         <p style="font-size:0.82rem;color:var(--vstm-muted);margin:0 0 10px;">
-          Mostrando ${visiveis.length} de <strong>${lista.length}</strong> Projetos de Lei.
+          Mostrando ${fmtInt(visiveis.length)} de <strong>${fmtInt(lista.length)}</strong> Projetos de Lei.
         </p>
         ${visiveis.map((p) => `
           <div class="vstm-prop-item">
             <div class="vstm-prop-top">
               <span>
-                <span class="vstm-pill ${p.em_tramitacao ? '' : 'vstm-pill-green'}" style="margin-right:6px;">${p.em_tramitacao ? 'Em tramitação' : 'Encerrado / Com resultado'}</span>
+                <span class="vstm-pill ${p.virou_lei ? 'vstm-pill-green' : ''}" style="margin-right:6px;">${p.virou_lei ? '✓ Virou Lei' : (p.em_tramitacao ? 'Em tramitação' : 'Encerrado')}</span>
                 <strong>${esc(p.tipo)} nº ${p.numero}/${p.ano}</strong>
               </span>
               <span style="color:var(--vstm-muted);">${formatDateBr(p.data)}</span>
             </div>
             <p style="margin:0 0 5px;font-size:0.8rem;color:var(--vstm-muted);">Autoria: <strong>${esc(p.vereadores.join(', '))}</strong></p>
             <p class="vstm-prop-ementa">${esc(p.ementa || 'Sem ementa registrada no SAPL.')}</p>
-            <div class="vstm-prop-links">
+            <div class="vstm-prop-links" style="flex-wrap:wrap;">
+              ${p.norma_url ? `<a href="${esc(p.norma_url)}" target="_blank" rel="noopener" style="color:var(--vstm-green);">✓ ${esc(p.norma_str || 'Ver Lei sancionada')} ↗</a>` : ''}
               <a href="${esc(p.sapl_url)}" target="_blank" rel="noopener">Ver no SAPL ↗</a>
               ${p.pdf_url ? `<a href="${esc(p.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial ↗</a>` : ''}
             </div>
@@ -2970,7 +3057,8 @@
                 <span style="color:var(--vstm-muted);">${formatDateBr(p.data_apresentacao)}</span>
               </div>
               <p class="vstm-prop-ementa">${esc(p.ementa || 'Sem ementa registrada no SAPL.')}</p>
-              <div class="vstm-prop-links">
+              <div class="vstm-prop-links" style="flex-wrap:wrap;">
+                ${p.norma_url ? `<a href="${esc(p.norma_url)}" target="_blank" rel="noopener" style="color:var(--vstm-green);">✓ ${esc(p.norma_str || 'Virou Lei')} ↗</a>` : ''}
                 <a href="${esc(p.sapl_url)}" target="_blank" rel="noopener">Ver no SAPL ↗</a>
                 ${p.pdf_url ? `<a href="${esc(p.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial ↗</a>` : ''}
               </div>
@@ -3016,7 +3104,7 @@
                 <tr>
                   <td style="white-space:nowrap;">${formatDateBr(j.data)}</td>
                   <td>${esc(j.motivo)}</td>
-                  <td>${esc(j.observacao || '—')}</td>
+                  <td>${esc(j.observacao || '\u2014')}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -3051,6 +3139,12 @@
                 ${esc(v.nome_completo)} • <a href="${esc(v.sapl_url)}" target="_blank" rel="noopener" style="color:#93c5fd;">Perfil oficial no SAPL ↗</a>
                 • <button type="button" id="vstm-copy-ver-link" style="background:none;border:none;color:#93c5fd;cursor:pointer;padding:0;font-size:0.8rem;text-decoration:underline;">Copiar link desta ficha</button>
               </div>
+              ${(v.email || v.telefone) ? `
+                <div style="font-size:0.76rem;color:rgba(255,255,255,0.85);margin-top:4px;display:flex;flex-wrap:wrap;gap:10px;">
+                  ${v.email ? `<a href="mailto:${esc(v.email)}" style="color:#bfdbfe;">✉ ${esc(v.email)}</a>` : ''}
+                  ${v.telefone ? `<a href="tel:${esc(v.telefone.replace(/[^\d+]/g, ''))}" style="color:#bfdbfe;">☎ ${esc(v.telefone)}</a>` : ''}
+                </div>
+              ` : ''}
             </div>
             <button class="vstm-modal-close" id="vstm-modal-close" aria-label="Fechar">×</button>
           </div>
@@ -3064,9 +3158,9 @@
               </div>
             ` : ''}
             <div class="vstm-tabs" style="margin-bottom:14px;">
-              <button class="vstm-tab ${state.modalTab === 'proposicoes' ? 'active' : ''}" data-mtab="proposicoes">Proposições (${v.proposicoes.total})</button>
-              <button class="vstm-tab ${state.modalTab === 'presenca' ? 'active' : ''}" data-mtab="presenca">Presença (${v.presenca.taxa_presenca_pct}%)</button>
-              <button class="vstm-tab ${state.modalTab === 'votos' ? 'active' : ''}" data-mtab="votos">Votações Nominais (${v.votacoes_nominais.total})</button>
+              <button class="vstm-tab ${state.modalTab === 'proposicoes' ? 'active' : ''}" data-mtab="proposicoes">Proposições (${fmtInt(v.proposicoes.total)})</button>
+              <button class="vstm-tab ${state.modalTab === 'presenca' ? 'active' : ''}" data-mtab="presenca">Presença (${fmtPct(v.presenca.taxa_presenca_pct)})</button>
+              <button class="vstm-tab ${state.modalTab === 'votos' ? 'active' : ''}" data-mtab="votos">Votações Nominais (${fmtInt(v.votacoes_nominais.total)})</button>
             </div>
             ${bodyHtml}
           </div>
