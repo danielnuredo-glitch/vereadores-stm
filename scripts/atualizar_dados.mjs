@@ -17,6 +17,22 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT_DIR, 'docs', 'data');
 const VEREADOR_DIR = path.join(OUT_DIR, 'vereador');
 
+// Votos oficiais nas Eleições Municipais 2024 (fonte: TSE - resultados.tse.jus.br, Santarém-PA 05355)
+// Usado como fallback oficial apenas quando o campo `votos_recebidos` do mandato está vazio no SAPL.
+const VOTOS_TSE_2024_FALLBACK = {
+  110: 5107, // ALEXANDRE MADURO
+  118: 2281, // BIGA KALAHARE
+  112: 2607, // ELIELTON LIRA
+  108: 3061, // ENFª. ALBA LEAL
+  116: 2184, // ENF. MURILO TOLENTINO
+  9: 3492,   // ERASMO MAIA
+  107: 3519, // ERLON ROCHA
+  6: 2371,   // GERLANDE CASTRO
+  97: 4977,  // JANDEILSON
+  103: 1497, // MANO DADAI
+  179: 2704  // SÉRGIO PEREIRA
+};
+
 const API_BASE = 'https://sapl.santarem.pa.leg.br/api';
 const SAPL_WEB = 'https://sapl.santarem.pa.leg.br';
 const LEGISLATURA_ID = 22; // 20ª Legislatura (2025 - 2028)
@@ -593,6 +609,9 @@ async function main() {
       data_inicio_mandato: inicioMandato,
       data_fim_efetivo: !p.ativo ? fimEfetivo : null,
       observacao_mandato: (mObj?.observacao || '').trim() || null,
+      votos_2024: (mObj?.votos_recebidos && Number(mObj.votos_recebidos) > 0)
+        ? Number(mObj.votos_recebidos)
+        : (VOTOS_TSE_2024_FALLBACK[p.id] || null),
       partido_sigla: part.sigla,
       partido_nome: part.nome,
       foto_url: toHttps(p.fotografia),
