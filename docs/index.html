@@ -1,14 +1,14 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vereadores em Dados • Santarém-PA — Dados Oficiais</title>
-  <style>body { margin: 0; padding: 20px 14px 48px; background: #f1f5f9; } .preview-wrap { max-width: 940px; margin: 0 auto; }</style>
-  <script>window.VSTM_DATA_BASE_URL = './data';</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vereadores em Dados • Santarém-PA</title>
+  <style>body{margin:0;padding:18px 14px 40px;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif}.preview-wrap{max-width:940px;margin:0 auto}</style>
+  <script>window.VSTM_DATA_BASE_URL = "./data";</script>
 </head>
 <body>
-<div class="preview-wrap">
+  <div class="preview-wrap">
 <!--
   =====================================================================
   VEREADORES EM DADOS • SANTARÉM-PA — WIDGET PARA BLOGGER
@@ -910,10 +910,29 @@
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-card-mix-legend {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 8px;
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     color: var(--vstm-muted);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-card-law-line {
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px solid var(--vstm-border);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--vstm-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-card-law-line.vstm-card-law-ok {
+    color: var(--vstm-green);
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-card-law-line.vstm-card-law-ok {
+    color: #34d399;
   }
   body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-panel,
   body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-strip-card {
@@ -1979,15 +1998,29 @@
 
                 <div class="vstm-card-mix">
                   <div class="vstm-card-mix-top">
-                    <span>Propostas${v.proposicoes.viraram_lei ? ` <b style="color:#0d7a5f;">• ${fmtInt(v.proposicoes.viraram_lei)} ${v.proposicoes.viraram_lei === 1 ? 'virou lei' : 'viraram lei'}</b>` : ''}</span>
+                    <span>Propostas (${state.periodo === 'todos' ? '2025\u20132026' : esc(state.periodo)})</span>
                     <strong>${fmtInt(pp.total)}</strong>
                   </div>
                   ${renderStackedBar(pg, pp.total, true)}
                   <div class="vstm-card-mix-legend">
                     <span><b style="color:#2563eb;">●</b> Bairros: ${fmtInt(pg.melhorias_bairros || 0)}</span>
-                    <span><b style="color:#0d7a5f;">●</b> Leis: ${fmtInt(pg.propostas_lei || 0)}</span>
+                    <span><b style="color:#0d7a5f;">●</b> PLs: ${fmtInt(pg.propostas_lei || 0)}</span>
                     <span><b style="color:#db2777;">●</b> Hom.: ${fmtInt(pg.homenagens || 0)}</span>
                   </div>
+                  ${(() => {
+                    const plsCount = pg.propostas_lei || 0;
+                    const vl = v.proposicoes.viraram_lei || 0;
+                    if (state.periodo === 'todos') {
+                      if (vl > 0) {
+                        return `<div class="vstm-card-law-line vstm-card-law-ok">✓ ${fmtInt(vl)} de ${fmtInt(plsCount)} ${plsCount === 1 ? 'projeto virou lei' : 'projetos viraram lei'}</div>`;
+                      }
+                      return `<div class="vstm-card-law-line">0 de ${fmtInt(plsCount)} projetos viraram lei até agora</div>`;
+                    }
+                    if (vl > 0) {
+                      return `<div class="vstm-card-law-line vstm-card-law-ok">✓ ${fmtInt(vl)} ${vl === 1 ? 'projeto virou lei' : 'projetos viraram lei'} no mandato</div>`;
+                    }
+                    return `<div class="vstm-card-law-line">0 projetos viraram lei no mandato</div>`;
+                  })()}
                 </div>
 
                 <button class="vstm-btn" data-open-vereador="${v.id}">Ver ficha completa</button>
@@ -3851,6 +3884,6 @@
 })();
 </script>
 
-</div>
+  </div>
 </body>
 </html>
