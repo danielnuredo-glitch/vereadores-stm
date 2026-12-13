@@ -3316,13 +3316,13 @@
 
       ctx.fillStyle = '#93c5fd';
       ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('VEREADORES EM DADOS • SANTARÉM-PA', 64, 72);
+      ctx.fillText('VEREADORES EM DADOS \u2022 SANTARÉM-PA', 64, 72);
 
       ctx.fillStyle = '#ffffff';
       ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(String(v.nome_parlamentar || '').toUpperCase(), 64, 134);
 
-      const subLinha = `${v.partido_sigla}  •  ${v.status_situacao || (v.ativo ? 'Em exercício' : 'Licenciado')}${v.votos_2024 ? `  •  ${fmtInt(v.votos_2024)} votos (2024)` : ''}`;
+      const subLinha = `${v.partido_sigla}  \u2022  ${v.status_situacao || (v.ativo ? 'Em exercício' : 'Licenciado')}${v.votos_2024 ? `  \u2022  ${fmtInt(v.votos_2024)} votos (2024)` : ''}`;
       ctx.fillStyle = 'rgba(255,255,255,0.88)';
       ctx.font = '600 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(subLinha, 64, 178);
@@ -3373,7 +3373,7 @@
 
       ctx.fillStyle = '#64748b';
       ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('PRESENÇA EM PLENÁRIO (2025–2026)', 330, 316);
+      ctx.fillText('PRESENÇA EM PLENÁRIO (2025\u20132026)', 330, 316);
 
       ctx.fillStyle = '#0f2942';
       ctx.font = '800 36px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -3381,10 +3381,10 @@
 
       ctx.fillStyle = '#b45309';
       ctx.font = '600 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(`● ${fmtInt(pr.faltas_justificadas)} faltas justificadas`, 330, 418);
+      ctx.fillText(`\u25cf ${fmtInt(pr.faltas_justificadas)} ${pr.faltas_justificadas === 1 ? 'falta justificada' : 'faltas justificadas'}`, 330, 418);
 
       ctx.fillStyle = '#b91c1c';
-      ctx.fillText(`● ${fmtInt(pr.faltas_nao_justificadas)} faltas sem justificativa`, 330, 458);
+      ctx.fillText(`\u25cf ${fmtInt(pr.faltas_nao_justificadas)} ${pr.faltas_nao_justificadas === 1 ? 'falta sem justificativa' : 'faltas sem justificativa'}`, 330, 458);
 
       // Bloco 2: Propostas apresentadas (5 grupos)
       drawRoundRect(ctx, 56, 548, W - 112, 370, 24);
@@ -3398,17 +3398,18 @@
       const totP = Math.max(1, v.proposicoes.total);
       ctx.fillStyle = '#64748b';
       ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('PROPOSTAS APRESENTADAS (2025–2026)', 96, 604);
+      ctx.fillText('PROPOSTAS APRESENTADAS (2025\u20132026)', 96, 604);
 
       ctx.fillStyle = '#0f2942';
       ctx.font = '800 42px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(`${fmtInt(v.proposicoes.total)} propostas`, 96, 656);
 
       if (v.proposicoes.viraram_lei) {
+        const plsTot = pg.propostas_lei || 0;
         ctx.fillStyle = '#0d7a5f';
-        ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(`✓ ${fmtInt(v.proposicoes.viraram_lei)} ${v.proposicoes.viraram_lei === 1 ? 'virou lei' : 'viraram lei'}`, W - 96, 654);
+        ctx.fillText(`\u2713 ${fmtInt(v.proposicoes.viraram_lei)} de ${fmtInt(plsTot)} ${plsTot === 1 ? 'projeto virou lei' : 'projetos viraram lei'}`, W - 96, 654);
         ctx.textAlign = 'left';
       }
 
@@ -3449,8 +3450,8 @@
       ctx.fillText('danielnufi.com.br/p/vereadores-em-dados.html', 64, 984);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(`Fonte oficial: SAPL da Câmara de Santarém & TSE • Atualizado em ${state.resumo.atualizado_em_br} • Sem notas ou opiniões`, 64, 1022);
+      ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`Fonte oficial: SAPL da Câmara de Santarém e TSE \u2022 Atualizado em ${state.resumo.atualizado_em_br} \u2022 Sem notas ou opiniões`, 64, 1020);
 
       const slug = normBusca(v.nome_parlamentar).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       const filename = `vereador-${slug || v.id}.png`;
@@ -3462,7 +3463,7 @@
           try {
             await navigator.share({
               files: [file],
-              title: `${v.nome_parlamentar} — Vereadores em Dados (Santarém-PA)`,
+              title: `${v.nome_parlamentar} \u2014 Vereadores em Dados (Santarém-PA)`,
               text: `Dados oficiais de ${v.nome_parlamentar} (${v.partido_sigla}) no Vereadores em Dados.`
             });
             if (btnEl) btnEl.textContent = origTxt;
