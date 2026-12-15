@@ -1,6 +1,6 @@
 {
-  "atualizado_em_iso": "2026-12-14T17:41:33.557Z",
-  "atualizado_em_br": "14/12/2026, 14:41",
+  "atualizado_em_iso": "2026-12-15T21:51:28.913Z",
+  "atualizado_em_br": "15/12/2026, 18:51",
   "fonte": {
     "nome": "SAPL - Câmara Municipal de Santarém-PA",
     "url": "https://sapl.santarem.pa.leg.br",
@@ -20,19 +20,19 @@
   "totais": {
     "vereadores_ativos": 23,
     "total_mandatos": 24,
-    "sessoes_total": 154,
-    "sessoes_com_presenca": 147,
+    "sessoes_total": 155,
+    "sessoes_com_presenca": 148,
     "sessoes_por_ano": {
       "2025": 86,
-      "2026": 68
+      "2026": 69
     },
-    "materias_camara_total": 10064,
+    "materias_camara_total": 10099,
     "votacoes_nominais_20a": 9,
     "proposicoes_por_grupo": {
-      "melhorias_bairros": 7729,
-      "perguntas_cobrancas": 408,
-      "homenagens": 624,
-      "propostas_lei": 378,
+      "melhorias_bairros": 7730,
+      "perguntas_cobrancas": 421,
+      "homenagens": 632,
+      "propostas_lei": 387,
       "outros": 32
     }
   },
@@ -54,9 +54,9 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/91/alaercio_16_01_2025.jpeg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/91",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 141,
-        "presencas_ordem_dia": 141,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 142,
+        "presencas_ordem_dia": 142,
         "faltas_justificadas": 5,
         "faltas_nao_justificadas": 1,
         "taxa_presenca_pct": 95.9,
@@ -69,26 +69,26 @@
             "faltas_nao_justificadas": 1
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 64,
-            "presencas_ordem_dia": 64,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 65,
+            "presencas_ordem_dia": 65,
             "faltas_justificadas": 4,
             "faltas_nao_justificadas": 0
           }
         }
       },
       "proposicoes": {
-        "total": 455,
+        "total": 456,
         "viraram_lei": 9,
         "por_ano": {
           "2025": 228,
-          "2026": 227
+          "2026": 228
         },
         "por_grupo": {
           "melhorias_bairros": 359,
           "perguntas_cobrancas": 15,
           "homenagens": 44,
-          "propostas_lei": 32,
+          "propostas_lei": 33,
           "outros": 5
         },
         "por_ano_grupo": {
@@ -103,7 +103,7 @@
             "melhorias_bairros": 187,
             "perguntas_cobrancas": 4,
             "homenagens": 16,
-            "propostas_lei": 15,
+            "propostas_lei": 16,
             "outros": 5
           }
         },
@@ -119,14 +119,14 @@
             "total": 156
           },
           {
-            "sigla": "MOC",
-            "descricao": "Moção",
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
             "total": 36
           },
           {
-            "sigla": "PLO",
-            "descricao": "Projeto de Lei Ordinária",
-            "total": 35
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 36
           },
           {
             "sigla": "PED",
@@ -184,12 +184,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/183/img_3933.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/183",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 131,
-        "presencas_ordem_dia": 131,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 132,
+        "presencas_ordem_dia": 132,
         "faltas_justificadas": 15,
         "faltas_nao_justificadas": 1,
-        "taxa_presenca_pct": 89.1,
+        "taxa_presenca_pct": 89.2,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -199,24 +199,24 @@
             "faltas_nao_justificadas": 1
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 62,
-            "presencas_ordem_dia": 62,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 63,
+            "presencas_ordem_dia": 63,
             "faltas_justificadas": 6,
             "faltas_nao_justificadas": 0
           }
         }
       },
       "proposicoes": {
-        "total": 512,
+        "total": 514,
         "viraram_lei": 3,
         "por_ano": {
           "2025": 235,
-          "2026": 277
+          "2026": 279
         },
         "por_grupo": {
           "melhorias_bairros": 393,
-          "perguntas_cobrancas": 16,
+          "perguntas_cobrancas": 18,
           "homenagens": 67,
           "propostas_lei": 33,
           "outros": 3
@@ -231,7 +231,7 @@
           },
           "2026": {
             "melhorias_bairros": 230,
-            "perguntas_cobrancas": 5,
+            "perguntas_cobrancas": 7,
             "homenagens": 23,
             "propostas_lei": 16,
             "outros": 3
@@ -241,7 +241,7 @@
           {
             "sigla": "REQ",
             "descricao": "Requerimento",
-            "total": 354
+            "total": 356
           },
           {
             "sigla": "MOC",
@@ -299,12 +299,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/110/maduro_em_29_01_2026.jpeg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/110",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 135,
-        "presencas_ordem_dia": 135,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 136,
+        "presencas_ordem_dia": 136,
         "faltas_justificadas": 11,
         "faltas_nao_justificadas": 1,
-        "taxa_presenca_pct": 91.8,
+        "taxa_presenca_pct": 91.9,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -314,9 +314,9 @@
             "faltas_nao_justificadas": 1
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 62,
-            "presencas_ordem_dia": 62,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 63,
+            "presencas_ordem_dia": 63,
             "faltas_justificadas": 6,
             "faltas_nao_justificadas": 0
           }
@@ -409,9 +409,9 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/120/andreo_rasera_foto_enviada_pelo_gabinete_em07_01_2025.jpeg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/120",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 137,
-        "presencas_ordem_dia": 137,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 138,
+        "presencas_ordem_dia": 138,
         "faltas_justificadas": 9,
         "faltas_nao_justificadas": 1,
         "taxa_presenca_pct": 93.2,
@@ -424,9 +424,9 @@
             "faltas_nao_justificadas": 1
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 64,
-            "presencas_ordem_dia": 64,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 65,
+            "presencas_ordem_dia": 65,
             "faltas_justificadas": 4,
             "faltas_nao_justificadas": 0
           }
@@ -539,9 +539,9 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/187/barbara_matos.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/187",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 129,
-        "presencas_ordem_dia": 129,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 130,
+        "presencas_ordem_dia": 130,
         "faltas_justificadas": 17,
         "faltas_nao_justificadas": 1,
         "taxa_presenca_pct": 87.8,
@@ -554,9 +554,9 @@
             "faltas_nao_justificadas": 1
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 62,
-            "presencas_ordem_dia": 62,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 63,
+            "presencas_ordem_dia": 63,
             "faltas_justificadas": 6,
             "faltas_nao_justificadas": 0
           }
@@ -564,7 +564,7 @@
       },
       "proposicoes": {
         "total": 233,
-        "viraram_lei": 1,
+        "viraram_lei": 2,
         "por_ano": {
           "2025": 141,
           "2026": 92
@@ -654,12 +654,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/118/foto_oficial_do_vereador_biga_kalahare.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/118",
       "presenca": {
-        "sessoes_elegiveis": 147,
+        "sessoes_elegiveis": 148,
         "presencas_sessao": 122,
         "presencas_ordem_dia": 122,
         "faltas_justificadas": 22,
-        "faltas_nao_justificadas": 3,
-        "taxa_presenca_pct": 83,
+        "faltas_nao_justificadas": 4,
+        "taxa_presenca_pct": 82.4,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -669,11 +669,11 @@
             "faltas_nao_justificadas": 3
           },
           "2026": {
-            "sessoes_elegiveis": 68,
+            "sessoes_elegiveis": 69,
             "presencas_sessao": 53,
             "presencas_ordem_dia": 53,
             "faltas_justificadas": 15,
-            "faltas_nao_justificadas": 0
+            "faltas_nao_justificadas": 1
           }
         }
       },
@@ -784,12 +784,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/182/david_paiva_17_01_2025.png",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/182",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 84,
-        "presencas_ordem_dia": 84,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 85,
+        "presencas_ordem_dia": 85,
         "faltas_justificadas": 54,
         "faltas_nao_justificadas": 9,
-        "taxa_presenca_pct": 57.1,
+        "taxa_presenca_pct": 57.4,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -799,25 +799,25 @@
             "faltas_nao_justificadas": 6
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 36,
-            "presencas_ordem_dia": 36,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 37,
+            "presencas_ordem_dia": 37,
             "faltas_justificadas": 29,
             "faltas_nao_justificadas": 3
           }
         }
       },
       "proposicoes": {
-        "total": 215,
+        "total": 217,
         "viraram_lei": 1,
         "por_ano": {
           "2025": 137,
-          "2026": 78
+          "2026": 80
         },
         "por_grupo": {
           "melhorias_bairros": 122,
           "perguntas_cobrancas": 44,
-          "homenagens": 20,
+          "homenagens": 22,
           "propostas_lei": 29,
           "outros": 0
         },
@@ -832,7 +832,7 @@
           "2026": {
             "melhorias_bairros": 49,
             "perguntas_cobrancas": 17,
-            "homenagens": 3,
+            "homenagens": 5,
             "propostas_lei": 9,
             "outros": 0
           }
@@ -866,7 +866,7 @@
           {
             "sigla": "PDL",
             "descricao": "Projeto de Decreto Legislativo",
-            "total": 2
+            "total": 4
           },
           {
             "sigla": "PLC",
@@ -899,12 +899,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/112/foto_oficial_do_ver_elielton_lira.png",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/112",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 119,
-        "presencas_ordem_dia": 119,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 120,
+        "presencas_ordem_dia": 120,
         "faltas_justificadas": 25,
         "faltas_nao_justificadas": 3,
-        "taxa_presenca_pct": 81,
+        "taxa_presenca_pct": 81.1,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -914,26 +914,26 @@
             "faltas_nao_justificadas": 3
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 58,
-            "presencas_ordem_dia": 58,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 59,
+            "presencas_ordem_dia": 59,
             "faltas_justificadas": 10,
             "faltas_nao_justificadas": 0
           }
         }
       },
       "proposicoes": {
-        "total": 519,
+        "total": 526,
         "viraram_lei": 2,
         "por_ano": {
           "2025": 384,
-          "2026": 135
+          "2026": 142
         },
         "por_grupo": {
           "melhorias_bairros": 453,
-          "perguntas_cobrancas": 34,
-          "homenagens": 16,
-          "propostas_lei": 15,
+          "perguntas_cobrancas": 39,
+          "homenagens": 17,
+          "propostas_lei": 16,
           "outros": 1
         },
         "por_ano_grupo": {
@@ -946,9 +946,9 @@
           },
           "2026": {
             "melhorias_bairros": 107,
-            "perguntas_cobrancas": 14,
-            "homenagens": 8,
-            "propostas_lei": 5,
+            "perguntas_cobrancas": 19,
+            "homenagens": 9,
+            "propostas_lei": 6,
             "outros": 1
           }
         },
@@ -966,7 +966,7 @@
           {
             "sigla": "PED",
             "descricao": "Pedido de Informações",
-            "total": 28
+            "total": 33
           },
           {
             "sigla": "PLO",
@@ -981,7 +981,7 @@
           {
             "sigla": "PDL",
             "descricao": "Projeto de Decreto Legislativo",
-            "total": 2
+            "total": 4
           },
           {
             "sigla": "ATAAU",
@@ -1014,12 +1014,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/185/elita_beltrao_16_01_2025.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/185",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 132,
-        "presencas_ordem_dia": 132,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 133,
+        "presencas_ordem_dia": 133,
         "faltas_justificadas": 10,
         "faltas_nao_justificadas": 5,
-        "taxa_presenca_pct": 89.8,
+        "taxa_presenca_pct": 89.9,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -1029,26 +1029,26 @@
             "faltas_nao_justificadas": 5
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 61,
-            "presencas_ordem_dia": 61,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 62,
+            "presencas_ordem_dia": 62,
             "faltas_justificadas": 7,
             "faltas_nao_justificadas": 0
           }
         }
       },
       "proposicoes": {
-        "total": 388,
+        "total": 396,
         "viraram_lei": 1,
         "por_ano": {
           "2025": 207,
-          "2026": 181
+          "2026": 189
         },
         "por_grupo": {
           "melhorias_bairros": 292,
-          "perguntas_cobrancas": 47,
-          "homenagens": 14,
-          "propostas_lei": 34,
+          "perguntas_cobrancas": 48,
+          "homenagens": 15,
+          "propostas_lei": 40,
           "outros": 1
         },
         "por_ano_grupo": {
@@ -1061,9 +1061,9 @@
           },
           "2026": {
             "melhorias_bairros": 127,
-            "perguntas_cobrancas": 28,
-            "homenagens": 7,
-            "propostas_lei": 18,
+            "perguntas_cobrancas": 29,
+            "homenagens": 8,
+            "propostas_lei": 24,
             "outros": 1
           }
         },
@@ -1079,24 +1079,24 @@
             "total": 87
           },
           {
-            "sigla": "PED",
-            "descricao": "Pedido de Informações",
-            "total": 38
-          },
-          {
             "sigla": "PLO",
             "descricao": "Projeto de Lei Ordinária",
-            "total": 38
+            "total": 44
+          },
+          {
+            "sigla": "PED",
+            "descricao": "Pedido de Informações",
+            "total": 39
+          },
+          {
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 5
           },
           {
             "sigla": "PDL",
             "descricao": "Projeto de Decreto Legislativo",
             "total": 5
-          },
-          {
-            "sigla": "MOC",
-            "descricao": "Moção",
-            "total": 4
           },
           {
             "sigla": "PELO",
@@ -1134,9 +1134,9 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/116/vereador_murilo_20a_legislatura.jpeg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/116",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 134,
-        "presencas_ordem_dia": 134,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 135,
+        "presencas_ordem_dia": 135,
         "faltas_justificadas": 12,
         "faltas_nao_justificadas": 1,
         "taxa_presenca_pct": 91.2,
@@ -1149,9 +1149,9 @@
             "faltas_nao_justificadas": 1
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 65,
-            "presencas_ordem_dia": 65,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 66,
+            "presencas_ordem_dia": 66,
             "faltas_justificadas": 3,
             "faltas_nao_justificadas": 0
           }
@@ -1254,9 +1254,9 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/108/enfermeira_alba_18_09_2025.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/108",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 137,
-        "presencas_ordem_dia": 137,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 138,
+        "presencas_ordem_dia": 138,
         "faltas_justificadas": 10,
         "faltas_nao_justificadas": 0,
         "taxa_presenca_pct": 93.2,
@@ -1269,9 +1269,9 @@
             "faltas_nao_justificadas": 0
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 62,
-            "presencas_ordem_dia": 62,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 63,
+            "presencas_ordem_dia": 63,
             "faltas_justificadas": 6,
             "faltas_nao_justificadas": 0
           }
@@ -1374,12 +1374,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/184/enfermeiro_joziel.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/184",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 136,
-        "presencas_ordem_dia": 136,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 137,
+        "presencas_ordem_dia": 137,
         "faltas_justificadas": 11,
         "faltas_nao_justificadas": 0,
-        "taxa_presenca_pct": 92.5,
+        "taxa_presenca_pct": 92.6,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -1389,25 +1389,25 @@
             "faltas_nao_justificadas": 0
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 61,
-            "presencas_ordem_dia": 61,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 62,
+            "presencas_ordem_dia": 62,
             "faltas_justificadas": 7,
             "faltas_nao_justificadas": 0
           }
         }
       },
       "proposicoes": {
-        "total": 290,
+        "total": 292,
         "viraram_lei": 0,
         "por_ano": {
           "2025": 190,
-          "2026": 100
+          "2026": 102
         },
         "por_grupo": {
-          "melhorias_bairros": 193,
+          "melhorias_bairros": 194,
           "perguntas_cobrancas": 26,
-          "homenagens": 44,
+          "homenagens": 45,
           "propostas_lei": 23,
           "outros": 4
         },
@@ -1420,9 +1420,9 @@
             "outros": 0
           },
           "2026": {
-            "melhorias_bairros": 55,
+            "melhorias_bairros": 56,
             "perguntas_cobrancas": 7,
-            "homenagens": 22,
+            "homenagens": 23,
             "propostas_lei": 12,
             "outros": 4
           }
@@ -1436,12 +1436,12 @@
           {
             "sigla": "IND",
             "descricao": "Indicação",
-            "total": 91
+            "total": 92
           },
           {
             "sigla": "MOC",
             "descricao": "Moção",
-            "total": 39
+            "total": 40
           },
           {
             "sigla": "PLO",
@@ -1494,9 +1494,9 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/9/erasmo_maia-28_2.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/9",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 137,
-        "presencas_ordem_dia": 137,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 138,
+        "presencas_ordem_dia": 138,
         "faltas_justificadas": 10,
         "faltas_nao_justificadas": 0,
         "taxa_presenca_pct": 93.2,
@@ -1509,25 +1509,25 @@
             "faltas_nao_justificadas": 0
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 59,
-            "presencas_ordem_dia": 59,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 60,
+            "presencas_ordem_dia": 60,
             "faltas_justificadas": 9,
             "faltas_nao_justificadas": 0
           }
         }
       },
       "proposicoes": {
-        "total": 156,
+        "total": 157,
         "viraram_lei": 1,
         "por_ano": {
           "2025": 80,
-          "2026": 76
+          "2026": 77
         },
         "por_grupo": {
           "melhorias_bairros": 136,
           "perguntas_cobrancas": 0,
-          "homenagens": 10,
+          "homenagens": 11,
           "propostas_lei": 8,
           "outros": 2
         },
@@ -1542,7 +1542,7 @@
           "2026": {
             "melhorias_bairros": 67,
             "perguntas_cobrancas": 0,
-            "homenagens": 3,
+            "homenagens": 4,
             "propostas_lei": 4,
             "outros": 2
           }
@@ -1559,13 +1559,13 @@
             "total": 34
           },
           {
-            "sigla": "PLO",
-            "descricao": "Projeto de Lei Ordinária",
-            "total": 8
-          },
-          {
             "sigla": "MOC",
             "descricao": "Moção",
+            "total": 9
+          },
+          {
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
             "total": 8
           },
           {
@@ -1604,12 +1604,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/107/vereador_erlon_rocha_16_01_2025.jpeg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/107",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 113,
-        "presencas_ordem_dia": 113,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 114,
+        "presencas_ordem_dia": 114,
         "faltas_justificadas": 32,
         "faltas_nao_justificadas": 2,
-        "taxa_presenca_pct": 76.9,
+        "taxa_presenca_pct": 77,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -1619,26 +1619,26 @@
             "faltas_nao_justificadas": 2
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 55,
-            "presencas_ordem_dia": 55,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 56,
+            "presencas_ordem_dia": 56,
             "faltas_justificadas": 13,
             "faltas_nao_justificadas": 0
           }
         }
       },
       "proposicoes": {
-        "total": 883,
+        "total": 884,
         "viraram_lei": 2,
         "por_ano": {
           "2025": 377,
-          "2026": 506
+          "2026": 507
         },
         "por_grupo": {
           "melhorias_bairros": 855,
           "perguntas_cobrancas": 1,
           "homenagens": 15,
-          "propostas_lei": 12,
+          "propostas_lei": 13,
           "outros": 0
         },
         "por_ano_grupo": {
@@ -1653,7 +1653,7 @@
             "melhorias_bairros": 493,
             "perguntas_cobrancas": 1,
             "homenagens": 5,
-            "propostas_lei": 7,
+            "propostas_lei": 8,
             "outros": 0
           }
         },
@@ -1671,7 +1671,7 @@
           {
             "sigla": "PLO",
             "descricao": "Projeto de Lei Ordinária",
-            "total": 18
+            "total": 19
           },
           {
             "sigla": "PDL",
@@ -1709,12 +1709,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/6/foto_oficial_do_ver_gerlande_castro.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/6",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 128,
-        "presencas_ordem_dia": 128,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 129,
+        "presencas_ordem_dia": 129,
         "faltas_justificadas": 17,
         "faltas_nao_justificadas": 2,
-        "taxa_presenca_pct": 87.1,
+        "taxa_presenca_pct": 87.2,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -1724,9 +1724,9 @@
             "faltas_nao_justificadas": 2
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 61,
-            "presencas_ordem_dia": 61,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 62,
+            "presencas_ordem_dia": 62,
             "faltas_justificadas": 7,
             "faltas_nao_justificadas": 0
           }
@@ -1819,12 +1819,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/186/ivanira_figueira.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/186",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 136,
-        "presencas_ordem_dia": 136,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 137,
+        "presencas_ordem_dia": 137,
         "faltas_justificadas": 10,
         "faltas_nao_justificadas": 1,
-        "taxa_presenca_pct": 92.5,
+        "taxa_presenca_pct": 92.6,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -1834,9 +1834,9 @@
             "faltas_nao_justificadas": 1
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 66,
-            "presencas_ordem_dia": 66,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 67,
+            "presencas_ordem_dia": 67,
             "faltas_justificadas": 2,
             "faltas_nao_justificadas": 0
           }
@@ -1844,7 +1844,7 @@
       },
       "proposicoes": {
         "total": 445,
-        "viraram_lei": 0,
+        "viraram_lei": 1,
         "por_ano": {
           "2025": 248,
           "2026": 197
@@ -1934,12 +1934,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/97/vereador_jander_ilson_04_2025_b.jpeg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/97",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 102,
-        "presencas_ordem_dia": 102,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 103,
+        "presencas_ordem_dia": 103,
         "faltas_justificadas": 39,
         "faltas_nao_justificadas": 6,
-        "taxa_presenca_pct": 69.4,
+        "taxa_presenca_pct": 69.6,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -1949,25 +1949,25 @@
             "faltas_nao_justificadas": 4
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 48,
-            "presencas_ordem_dia": 48,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 49,
+            "presencas_ordem_dia": 49,
             "faltas_justificadas": 18,
             "faltas_nao_justificadas": 2
           }
         }
       },
       "proposicoes": {
-        "total": 435,
+        "total": 436,
         "viraram_lei": 2,
         "por_ano": {
           "2025": 237,
-          "2026": 198
+          "2026": 199
         },
         "por_grupo": {
           "melhorias_bairros": 409,
           "perguntas_cobrancas": 1,
-          "homenagens": 20,
+          "homenagens": 21,
           "propostas_lei": 2,
           "outros": 3
         },
@@ -1982,7 +1982,7 @@
           "2026": {
             "melhorias_bairros": 190,
             "perguntas_cobrancas": 0,
-            "homenagens": 6,
+            "homenagens": 7,
             "propostas_lei": 0,
             "outros": 2
           }
@@ -2006,7 +2006,7 @@
           {
             "sigla": "PDL",
             "descricao": "Projeto de Decreto Legislativo",
-            "total": 3
+            "total": 4
           },
           {
             "sigla": "PAUTA",
@@ -2049,12 +2049,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/188/malaquias_mottin_nova_07_01_2025.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/188",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 123,
-        "presencas_ordem_dia": 123,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 124,
+        "presencas_ordem_dia": 124,
         "faltas_justificadas": 20,
         "faltas_nao_justificadas": 4,
-        "taxa_presenca_pct": 83.7,
+        "taxa_presenca_pct": 83.8,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -2064,9 +2064,9 @@
             "faltas_nao_justificadas": 4
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 54,
-            "presencas_ordem_dia": 54,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 55,
+            "presencas_ordem_dia": 55,
             "faltas_justificadas": 14,
             "faltas_nao_justificadas": 0
           }
@@ -2159,12 +2159,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/103/mano_dadai.jpg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/103",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 118,
-        "presencas_ordem_dia": 118,
-        "faltas_justificadas": 26,
-        "faltas_nao_justificadas": 3,
-        "taxa_presenca_pct": 80.3,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 119,
+        "presencas_ordem_dia": 119,
+        "faltas_justificadas": 27,
+        "faltas_nao_justificadas": 2,
+        "taxa_presenca_pct": 80.4,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -2174,11 +2174,11 @@
             "faltas_nao_justificadas": 2
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 52,
-            "presencas_ordem_dia": 52,
-            "faltas_justificadas": 15,
-            "faltas_nao_justificadas": 1
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 53,
+            "presencas_ordem_dia": 53,
+            "faltas_justificadas": 16,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -2269,9 +2269,9 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/180/foto_enviada_pelo_gabinete_do_vereador_renilson_vinte_07_01_2025.jpeg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/180",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 129,
-        "presencas_ordem_dia": 129,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 130,
+        "presencas_ordem_dia": 130,
         "faltas_justificadas": 15,
         "faltas_nao_justificadas": 3,
         "taxa_presenca_pct": 87.8,
@@ -2284,25 +2284,25 @@
             "faltas_nao_justificadas": 3
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 63,
-            "presencas_ordem_dia": 63,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 64,
+            "presencas_ordem_dia": 64,
             "faltas_justificadas": 5,
             "faltas_nao_justificadas": 0
           }
         }
       },
       "proposicoes": {
-        "total": 172,
+        "total": 178,
         "viraram_lei": 0,
         "por_ano": {
           "2025": 98,
-          "2026": 74
+          "2026": 80
         },
         "por_grupo": {
           "melhorias_bairros": 107,
-          "perguntas_cobrancas": 52,
-          "homenagens": 6,
+          "perguntas_cobrancas": 57,
+          "homenagens": 7,
           "propostas_lei": 6,
           "outros": 1
         },
@@ -2316,8 +2316,8 @@
           },
           "2026": {
             "melhorias_bairros": 40,
-            "perguntas_cobrancas": 32,
-            "homenagens": 0,
+            "perguntas_cobrancas": 37,
+            "homenagens": 1,
             "propostas_lei": 1,
             "outros": 1
           }
@@ -2331,7 +2331,7 @@
           {
             "sigla": "PED",
             "descricao": "Pedido de Informações",
-            "total": 43
+            "total": 48
           },
           {
             "sigla": "REQ",
@@ -2346,7 +2346,7 @@
           {
             "sigla": "PDL",
             "descricao": "Projeto de Decreto Legislativo",
-            "total": 3
+            "total": 4
           },
           {
             "sigla": "MOC",
@@ -2384,12 +2384,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/18/vereador_ronan_em_19_08_2026.png",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/18",
       "presenca": {
-        "sessoes_elegiveis": 51,
-        "presencas_sessao": 49,
-        "presencas_ordem_dia": 49,
+        "sessoes_elegiveis": 52,
+        "presencas_sessao": 50,
+        "presencas_ordem_dia": 50,
         "faltas_justificadas": 1,
         "faltas_nao_justificadas": 1,
-        "taxa_presenca_pct": 96.1,
+        "taxa_presenca_pct": 96.2,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 0,
@@ -2399,9 +2399,9 @@
             "faltas_nao_justificadas": 0
           },
           "2026": {
-            "sessoes_elegiveis": 51,
-            "presencas_sessao": 49,
-            "presencas_ordem_dia": 49,
+            "sessoes_elegiveis": 52,
+            "presencas_sessao": 50,
+            "presencas_ordem_dia": 50,
             "faltas_justificadas": 1,
             "faltas_nao_justificadas": 1
           }
@@ -2489,12 +2489,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/179/file_0000000088e871f9834f958f34c1ed53.png",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/179",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 128,
-        "presencas_ordem_dia": 128,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 129,
+        "presencas_ordem_dia": 129,
         "faltas_justificadas": 16,
         "faltas_nao_justificadas": 3,
-        "taxa_presenca_pct": 87.1,
+        "taxa_presenca_pct": 87.2,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -2504,9 +2504,9 @@
             "faltas_nao_justificadas": 3
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 57,
-            "presencas_ordem_dia": 57,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 58,
+            "presencas_ordem_dia": 58,
             "faltas_justificadas": 11,
             "faltas_nao_justificadas": 0
           }
@@ -2599,12 +2599,12 @@
       "foto_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/parlamentar/181/urias_pingarilho_foto_oficial_enviada_pelo_gabinete_08_01_2025.jpeg",
       "sapl_url": "https://sapl.santarem.pa.leg.br/parlamentar/181",
       "presenca": {
-        "sessoes_elegiveis": 147,
-        "presencas_sessao": 116,
-        "presencas_ordem_dia": 116,
+        "sessoes_elegiveis": 148,
+        "presencas_sessao": 117,
+        "presencas_ordem_dia": 117,
         "faltas_justificadas": 26,
         "faltas_nao_justificadas": 5,
-        "taxa_presenca_pct": 78.9,
+        "taxa_presenca_pct": 79.1,
         "por_ano": {
           "2025": {
             "sessoes_elegiveis": 79,
@@ -2614,9 +2614,9 @@
             "faltas_nao_justificadas": 5
           },
           "2026": {
-            "sessoes_elegiveis": 68,
-            "presencas_sessao": 55,
-            "presencas_ordem_dia": 55,
+            "sessoes_elegiveis": 69,
+            "presencas_sessao": 56,
+            "presencas_ordem_dia": 56,
             "faltas_justificadas": 13,
             "faltas_nao_justificadas": 0
           }
@@ -2810,12 +2810,12 @@
     }
   ],
   "resumo_bairros": {
-    "total_pedidos": 8131,
+    "total_pedidos": 8145,
     "total_repetidos": 719,
     "top_servicos": [
       {
         "nome": "Asfalto e recuperação de via",
-        "total": 2251
+        "total": 2253
       },
       {
         "nome": "Drenagem e saneamento",
@@ -2823,11 +2823,11 @@
       },
       {
         "nome": "Educação e escolas",
-        "total": 789
+        "total": 792
       },
       {
         "nome": "Trânsito e sinalização",
-        "total": 543
+        "total": 545
       },
       {
         "nome": "Limpeza, capina e poda",
@@ -3126,8 +3126,8 @@
       "ym": "2026-11",
       "label": "Nov/26",
       "ano": 2026,
-      "total": 213,
-      "bairros": 112,
+      "total": 211,
+      "bairros": 110,
       "leis": 35,
       "homenagens": 48,
       "cobrancas": 15
@@ -3136,215 +3136,215 @@
       "ym": "2026-12",
       "label": "Dez/26",
       "ano": 2026,
-      "total": 374,
-      "bairros": 349,
-      "leis": 8,
-      "homenagens": 14,
-      "cobrancas": 3
+      "total": 407,
+      "bairros": 352,
+      "leis": 17,
+      "homenagens": 22,
+      "cobrancas": 16
     }
   ],
   "projetos_lei_resumo": {
-    "total_unicos": 378,
-    "viraram_lei": 36,
-    "em_tramitacao": 281,
-    "encerrados_ou_resultado": 61
+    "total_unicos": 387,
+    "viraram_lei": 38,
+    "em_tramitacao": 279,
+    "encerrados_ou_resultado": 70
   },
   "novidades_recentes": {
-    "data_inicio": "2026-11-30",
-    "data_fim": "2026-12-07",
-    "total": 402,
+    "data_inicio": "2026-12-07",
+    "data_fim": "2026-12-14",
+    "total": 407,
     "itens": [
       {
-        "id": 41324,
-        "data": "2026-12-07",
+        "id": 41361,
+        "data": "2026-12-14",
         "grupo": "perguntas_cobrancas",
         "tipo": "Pedido de Informações",
-        "numero": 146,
+        "numero": 158,
         "ano": 2026,
-        "ementa": "REQUER INFORMAÇÕES AO PODER EXECUTIVO MUNICIPAL ACERCA DO RECEBIMENTO E DA APLICAÇÃO DOS RECURSOS EXTRAORDINÁRIOS E EMERGENCIAIS DESTINADOS AO COMBATE ÀS QUEIMADAS E À ASSISTÊNCIA À SAÚDE DA POPULAÇÃO AFETADA PELOS INCÊNDIOS FLORESTAIS NO MUNICÍPIO DE SANTARÉM.\n(AUTORIA: VEREADORA ELITA BELTRÃO).",
-        "virou_lei": false,
-        "norma_str": null,
-        "vereadores": [
-          "ELITA BELTRÃO (REP)"
-        ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41324",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41324/ped._info_no_146_2026_3783_elita_-_pms.pdf"
-      },
-      {
-        "id": 41323,
-        "data": "2026-12-07",
-        "grupo": "homenagens",
-        "tipo": "Moção",
-        "numero": 166,
-        "ano": 2026,
-        "ementa": "MANIFESTAÇÃO DE APLAUSOS E CONGRATULAÇÕESÁ PASTORA REBECA HRUBIK PELA PASSAGEM DE SEU ANIVERSÁRIO, CELEBRADO EM 03 DE DEZEMBRO, E POR SUA TRAJETÓRIA MINISTERIAL E SOCIAL EM SANTARÉM.\n(AUTORIA: VEREADOR ELIELTON LIRA).",
+        "ementa": "REQUER AO PODER EXECUTIVO MUNICIPAL, POR INTERMÉDIO DA SECRETARIA MINUCIPAL DE INFRAESTRUTURA- SEMINFRA, INDORMAÇÕES SETALHADAS E DOCUMENTAÇÕES DETALHADAS E DOCUMENTAÇÃO COMPROBATORIA SOBRE AS DESPESAS COM AQUISIÇÃO E CONSUMO DE COMBUSTIVEL NOS EXERCICIOS DE 2025 E 2026.\n(AUTORIA: VEREADOR ELIELTON LIRA).",
         "virou_lei": false,
         "norma_str": null,
         "vereadores": [
           "ELIELTON LIRA (PDT)"
         ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41323",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41323/moc_166_3469_pastora_elielton.pdf"
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41361",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41361/ped._infor_no158_2026_3828_elielton_-_seminfra.pdf"
       },
       {
-        "id": 41322,
-        "data": "2026-12-07",
-        "grupo": "homenagens",
-        "tipo": "Moção",
-        "numero": 165,
+        "id": 41360,
+        "data": "2026-12-14",
+        "grupo": "perguntas_cobrancas",
+        "tipo": "Pedido de Informações",
+        "numero": 157,
         "ano": 2026,
-        "ementa": "MANIFESTAÇÃO DE APLAUSOS À UNIVERSIDADE FEDERAL DO OESTE DO PARÁ - UFOPA, PELOS RELEVANTES SERVIÇOS PRESTADOS À SOCIEDADE, ESPECIALMENTE NAS AÇÕES DE PESQUISA, MONITORAMENTO E ENFRENTAMENTO DOS DESAFIOS CLIMÁTICOS E\nAMBIENTAIS NO MUNICÍPIO DE SANTARÉM E NA REGIÃO OESTE DO PARÁ.\n(AUTORIA: VEREADOR ALBERTO PORTELA).",
+        "ementa": "REQUER INFORMAÇÕES AO IBAMA, INCRA, POLÍCIA FEDERAL, POLÍCIA RODOVIÁRIA FEDERAL, MINISTÉRIO PÚBLICO FEDERAL E MINISTÉRIO DA JUSTIÇA E SEGURANÇA PÚBLICA ACERCA DOS PROCEDIMENTOS ADMINISTRATIVOS E JUDICIAIS QUE FUNDAMENTARAM AS RECENTES OPERAÇÕES REALIZADAS NA REGIÃO DO CHAPADÃO, NO MUNICÍPIO DE SANTARÉM, ESPECIALMENTE QUANTO ÀS PRISÕES, EMBARGOSE DESTRUIÇÃO OU INUTILIZAÇÃO DE MÁQUINAS E EQUIPAMENTOS DE PRODUTORES RURAIS\n(AUTORIA: VEREADORA ELITA BELTRÃO)",
         "virou_lei": false,
         "norma_str": null,
         "vereadores": [
-          "ALBERTO PORTELA (UNIÃO)"
+          "ELITA BELTRÃO (REP)"
         ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41322",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41322/moc_165_3468_ufopa_alberto.pdf"
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41360",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41360/ped._infor_no157_2026_3827_elita_-_chapadao.pdf"
       },
       {
-        "id": 41321,
-        "data": "2026-12-07",
-        "grupo": "homenagens",
-        "tipo": "Moção",
-        "numero": 164,
+        "id": 41359,
+        "data": "2026-12-14",
+        "grupo": "perguntas_cobrancas",
+        "tipo": "Pedido de Informações",
+        "numero": 156,
         "ano": 2026,
-        "ementa": "MOÇÃO DE APLAUSOS AO DELEGADO DE POLÍCIA CIVIL WELINGTON KENNEDY SANTOS\nBENTO EM RAZÃO DOS RELEVANTES  SERVIÇOS PRESTADOS À SEGURANÇA PÚBLICA, À SOCIEDADE SANTARENA E À POPULAÇÃO DA REGIÃO DO BAIXO E MÉDIO\nAMAZONAS, DESTACANDO SUA DEDICAÇÃO À ATIVIDADE POLICIAL, QUALIFICAÇÃO\nPROFISSIONAL E CONTRIBUIÇÃO PARA O FORTALECIMENTO DAS INSTITUIÇÕES DE\nSEGURANÇA PÚBLICA DO ESTADO DO PARÁ.\n(AUTORIA: VEREADOR JOZIEL COLARES).",
+        "ementa": "PEDIDO DE INFORMAÇÕES AO PREFEITO MUNICIPAL DE SANTARÉM, SOLICITANDO INFORMAÇÕES E DOCUMENTOS REFERENTES E DOCUMENTOS REFERENTES ÀS DESPESAS COM AQUISIÇÃO DE COMBUSTIVEIS PELA SECRETARIA MUNICIPAL DE MOBILIDADE E TRANSITO- SMT, NOS EXERCICIOS DE 2025 E 2026.\n(AUTORIA: VEREADOR RENILSON VINTE)",
         "virou_lei": false,
         "norma_str": null,
         "vereadores": [
-          "ENFERMEIRO JOZIEL (PRD)"
+          "RENILSON VINTE (PSD)"
         ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41321",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41321/moc_164_2026_3467_delegado_joziel.pdf"
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41359",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41359/ped._infor_no156_2026_3826_renilson__-_smt.pdf"
       },
       {
-        "id": 41320,
-        "data": "2026-12-07",
+        "id": 41358,
+        "data": "2026-12-14",
+        "grupo": "perguntas_cobrancas",
+        "tipo": "Pedido de Informações",
+        "numero": 155,
+        "ano": 2026,
+        "ementa": "PEDIDO DE INFORMAÇÕES À SECRETARIA MUNICIPAL DE EDUCAÇÃO- SEMED, SOLICITANDO INFORMAÇÕES E DOCUMENTOS REFERENTES AOS PROFISSIONAIS DISPONIBILIZADOS PELA COOPERATIVA DE TRABALHO DOS PROFISSINAIS DE EDUCAÇÃOA DO ESTADO DO RN- COOPEU PARA A EXECUÇÃO DO CONTRATO Nº 001/2026- SEMED.\n(AUTORIA: VEREADOR RENILSON VINTE).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "RENILSON VINTE (PSD)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41358",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41358/ped._infor_no155_2026_3825_renilson__-_semed.pdf"
+      },
+      {
+        "id": 41357,
+        "data": "2026-12-14",
+        "grupo": "perguntas_cobrancas",
+        "tipo": "Pedido de Informações",
+        "numero": 154,
+        "ano": 2026,
+        "ementa": "PEDIDO DE INFORMAÇÃO AO PREFEITO;MUNICIPAL DE SANTARÉM, POR INTERMÉDIO DA SECRETARIA MUNICIPAL DE MOBILIDADE E TRÂNSITO - SMT, SOBRE O CONTRATO Nº 021/2026-SMT, RENUMERADO PARA Nº 038/2026-SMT, E DEMAIS\nCONTRATAÇÕES CORRELATAS DE SINALIZAÇÃO VIÁRIA.\n(AUTORIA: VEREADOR RENILSON VINTE)",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "RENILSON VINTE (PSD)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41357",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41357/ped._infor_no154_2026_3824_renilson__-_smt.pdf"
+      },
+      {
+        "id": 41356,
+        "data": "2026-12-14",
         "grupo": "propostas_lei",
         "tipo": "Projeto de Lei Ordinária",
-        "numero": 3803,
+        "numero": 3836,
         "ano": 2026,
-        "ementa": "INSTITUI A POLÍTICA MUNICIPAL DE APOIO ÀS BRIGADAS COMUNITÁRIAS DE\nPREVENÇÃO E COMBATE A INCÊNDIOS FLORESTAIS, PREVÊ AUXÍLIO DE RESSARCIMENTO E SEGURO AOS BRIGADISTAS VOLUNTÁRIOS CREDENCIADOS E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR ERASMO MAIA).",
+        "ementa": "DISPÕE SOBRE A OBRIGATORIEDADE DA PRESENÇA DE COBRADORES NOS VEÍCULOS DO SERVIÇO DE TRANSPORTE COLETIVO URBANO DE PASSAGEIROS NO MUNICÍPIO DE SANTARÉM E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADORA ELITA BELTRÃO).",
         "virou_lei": false,
         "norma_str": null,
         "vereadores": [
-          "ERASMO MAIA (UNIÃO)"
+          "ELITA BELTRÃO (REP)"
         ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41320",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41320/proj._de_lei_no_3803_2026_erasmo_-_brigadas_comunitarias..pdf"
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41356",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41356/proj._lei__no3836_2026_elita_-_cobradores_transporte_coletivo_urbano.pdf"
       },
       {
-        "id": 41319,
-        "data": "2026-12-07",
-        "grupo": "homenagens",
-        "tipo": "Projeto de Lei Ordinária",
-        "numero": 3802,
-        "ano": 2026,
-        "ementa": "INCLUI NO CALENDÁRIO OFICIAL DE EVENTOS DO MUNICÍPIO DE SANTARÉM O\nEVENTO DENOMINADO “COPA TAPAJÓS DE MTB/RUN” E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR SÉRGIO PEREIRA).",
-        "virou_lei": false,
-        "norma_str": null,
-        "vereadores": [
-          "SÉRGIO PEREIRA (PP)"
-        ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41319",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41319/proj._de_lei_no_3802_2026_sergio_-_copa_tapajos_de_mtb_-_run..pdf"
-      },
-      {
-        "id": 41318,
-        "data": "2026-12-07",
+        "id": 41355,
+        "data": "2026-12-14",
         "grupo": "propostas_lei",
         "tipo": "Projeto de Lei Ordinária",
-        "numero": 3801,
+        "numero": 3835,
         "ano": 2026,
-        "ementa": "INSTITUI A CAMPANHA MUNICIPAL DE CONSCIENTIZAÇÃO SOBRE A PREVENÇÃO E A DIAGNÓSTICO PREOCOCE DO CÂNCER COLORRETAL NO MUNICÍPO DE SANTARÉM, DENOMINADA \"MARÇO AZUL- MARINHO\", E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR BIGA).",
+        "ementa": "INSTITUI A POLÍTICA MUNICIPAL DE PROMOÇÃO E INCENTIVO À APRENDIZAGEM E AO USO DA LÍNGUA BRASILEIRA DE SINAIS — LIBRAS, NO ÂMBITO DO MUNICÍPIO DE SANTARÉM, E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADORA ELITA BELTRÃO).",
         "virou_lei": false,
         "norma_str": null,
         "vereadores": [
-          "BIGA KALAHARE (PT)"
+          "ELITA BELTRÃO (REP)"
         ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41318",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41318/proj._de_lei_no_3801_2026_biga_-_marco_azul_marinho..pdf"
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41355",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41355/proj._lei__no3835_2026_elita_-_uso_de_lingua_brasileira_de_sinais_-_libras.pdf"
       },
       {
-        "id": 41317,
-        "data": "2026-12-07",
-        "grupo": "melhorias_bairros",
-        "tipo": "Requerimento",
-        "numero": 1832,
-        "ano": 2026,
-        "ementa": "REQUER DA PREFEITURA MUNICIPAL DE SANTARÉM, POR MEIO DA SECRETARIA MUNICIPAL DE INFRAESTRUTURA (SEMINFRA), A REALIZAÇÃO DE SERVIÇO DE RECAPEAMENTO ASFÁLTICO NA RUA PEDRO TEIXEIRA, BAIRRO PRAINHA.\n(AUTORIA: VEREADOR MURILO TOLENTINO).",
-        "virou_lei": false,
-        "norma_str": null,
-        "vereadores": [
-          "ENF. MURILO TOLENTINO (PRD)"
-        ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41317",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41317/req_1832_2026_3563_murilo_seminfra.pdf"
-      },
-      {
-        "id": 41316,
-        "data": "2026-12-07",
-        "grupo": "homenagens",
-        "tipo": "Projeto de Lei Ordinária",
-        "numero": 3800,
-        "ano": 2026,
-        "ementa": "INSTITUI, NO MUNICÍPIO DE SANTARÉM, O DIA MUNICIPAL DO PLANTIO DE ÁRVORES, E DÁ\nOUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR BIGA).",
-        "virou_lei": false,
-        "norma_str": null,
-        "vereadores": [
-          "BIGA KALAHARE (PT)"
-        ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41316",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41316/proj._de_lei_no_3800_2026_biga_-_dia_munic._do_plantio_de_arvores..pdf"
-      },
-      {
-        "id": 41315,
-        "data": "2026-12-07",
+        "id": 41354,
+        "data": "2026-12-14",
         "grupo": "propostas_lei",
         "tipo": "Projeto de Lei Ordinária",
-        "numero": 3799,
+        "numero": 3834,
         "ano": 2026,
-        "ementa": "PROÍBE O FORNECIMENTO DE RECIPIENTES DE ISOPOR E DE COPOS, PRATOS E TALHERES PLÁSTICOS DESCARTÁVEIS EM BARRACAS DE PRAIA, BALNEÁRIOS E EMBARCAÇÕES DE PASSEIO TURÍSTICO E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR BIGA).",
+        "ementa": "INSTITUI, NO ÂMBITO DO MUNICÍPIO DE SANTARÉM, O PROGRAMA DE CASAS DE APOIO TRANSITÓRIO PARA MULHERES EM SITUAÇÃO DE VIOLÊNCIA DOMÉSTICA E FAMILIAR E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADORA ELITA BELTRÃO).",
         "virou_lei": false,
         "norma_str": null,
         "vereadores": [
-          "BIGA KALAHARE (PT)"
+          "ELITA BELTRÃO (REP)"
         ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41315",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41315/proj._de_lei_no_3799_2026_biga_-_proib._de_recipientes..pdf"
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41354",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41354/proj._lei__no3834_2026_elita_-_mulheres_em_situacao_de_viol_domestica.pdf"
       },
       {
-        "id": 41314,
-        "data": "2026-12-07",
-        "grupo": "propostas_lei",
-        "tipo": "Projeto de Lei Ordinária",
-        "numero": 3798,
+        "id": 41353,
+        "data": "2026-12-14",
+        "grupo": "perguntas_cobrancas",
+        "tipo": "Pedido de Informações",
+        "numero": 153,
         "ano": 2026,
-        "ementa": "OBRIGA A AFIXAÇÃO, LOCAL DE SUPRESSÃO OU DE PODA DRÁSTICA DE ÁRVORES , DE  PLACA COM O NÚMERO E A VALIDADE DA AUTORIZAÇÃO AMBIENTAL, E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR BIGA).",
+        "ementa": "REQUER À PREFEITURA MUNICIPAL E À SECRETARIA MUNICIPAL DE URBANISMO E SERVIÇOS PUBLICOS- SEMURB, O FORNECIMENTO DE INFORMAÇÕES DETALHADAS E DOCUMENTAÇÃO E COMPROBATORIA REFERENTE À AQUISIÇÃOOO, AO FORNRCEDOR, E AO CONSUMO DE COMBUSTIVEL, NO PERÍODO COMPREENDIDO ENTRE 1ª DE JANEIRO DE 2025 ATÉ A DATA DO EFETIVO ENCAMINHAMENTO\n(AUTORIA: VEREADOR ELIELTON LIRA)",
         "virou_lei": false,
         "norma_str": null,
         "vereadores": [
-          "BIGA KALAHARE (PT)"
+          "ELIELTON LIRA (PDT)"
         ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41314",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41314/proj._de_lei_no_3798_2026_biga_-_afixacao..pdf"
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41353",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41353/ped._infor_no153_2026_3823_elielton__-_semurb.pdf"
       },
       {
-        "id": 41313,
-        "data": "2026-12-07",
+        "id": 41352,
+        "data": "2026-12-14",
         "grupo": "propostas_lei",
         "tipo": "Projeto de Lei Ordinária",
-        "numero": 3797,
+        "numero": 3833,
         "ano": 2026,
-        "ementa": "DISPÕE SOBRE O DIREITO AO USO DO NOME SOCIAL POR PESSOAS TRAVESTIS, TRANSEXUAIS E TRANSGÊNERO NOS ÓRGÃOS E ENTIDADES DA ADMINISTRAÇÃO PÚBLICA MUNICIPAL DIRETA E INDIRETA DE SANTARÉM, E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR BIGA).",
+        "ementa": "INSTITUI A CAMPANHA PERMANENTE “ELÉTRICO EDUCAÇÃO SEGURO”, DE PARA O TRÂNSITO E PREVENÇÃO DE ACIDENTES NO USO DE BICICLETAS ELÉTRICAS, CICLOMOTORES, EQUIPAMENTOS DE MOBILIDADE INDIVIDUAL AUTOPROPELIDOS E MOTOCICLETAS ELÉTRICAS, ESTABELECE MEDIDAS DE INFORMAÇÃO AO CONSUMIDOR NO MUNICÍPIO DE SANTARÉM E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADORA ELITA BELTRÃO).",
         "virou_lei": false,
         "norma_str": null,
         "vereadores": [
-          "BIGA KALAHARE (PT)"
+          "ELITA BELTRÃO (REP)"
         ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41313",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41313/proj._de_lei_no_3797_2026_biga_-_nome_social..pdf"
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41352",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41352/proj._lei__no3833_2026_elita_-_prevencao_de_acidentes_uso_de_bicicleta_eletricas.pdf"
+      },
+      {
+        "id": 41351,
+        "data": "2026-12-14",
+        "grupo": "propostas_lei",
+        "tipo": "Projeto de Lei Ordinária",
+        "numero": 3832,
+        "ano": 2026,
+        "ementa": "INSTITUI O PROGRAMA “ESCOLA QUE PROTEGE”, DESTINADO À CAPACITAÇÃO DOS PROFISSIONAIS DA EDUCAÇÃO PARA IDENTIFICAÇÃO, PREVENÇÃO E ENCAMINHAMENTO DE CASOS DE VIOLÊNCIA E ABUSO CONTRA CRIANÇAS E ADOLESCENTES NA REDE\nPÚBLICA MUNICIPAL DE ENSINO DE SANTARÉM, E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADORA ELITA BELTRÃO).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ELITA BELTRÃO (REP)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41351",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41351/proj._lei__no3832_2026_elita_-_escola_que_protege_criancas_e_adolescentes_na_rede_publica.pdf"
+      },
+      {
+        "id": 41350,
+        "data": "2026-12-14",
+        "grupo": "propostas_lei",
+        "tipo": "Projeto de Lei Ordinária",
+        "numero": 3831,
+        "ano": 2026,
+        "ementa": "INSTITUI O PROGRAMA DE SAÚDE MENTAL PÓS-PARTO NO MUNICÍPIO DE SANTARÉM, DESTINADO À PREVENÇÃO, IDENTIFICAÇÃO PRECOCE E TRATAMENTO DA DEPRESSÃO PÓS-PARTO E DE OUTROS TRANSTORNOS EMOCIONAIS RELACIONADOS AO PUERPÉRIO, E DÁ\nOUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADORA ELITA BELTRÃO).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ELITA BELTRÃO (REP)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41350",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41350/proj._lei__no3831_2026_elita_-_depressao_pos_-_parto.pdf"
       }
     ]
   }
