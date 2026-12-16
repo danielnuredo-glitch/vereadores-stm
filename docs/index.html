@@ -260,7 +260,7 @@
   /* Main Tabs (1 linha limpa no desktop 940px; rolagem horizontal suave no celular) */
   :is(#vstm-app, #vstm-modal-root) .vstm-tabs {
     display: flex;
-    gap: 4px;
+    gap: 6px;
     border-bottom: 2px solid var(--vstm-border);
     margin-bottom: 18px;
     flex-wrap: nowrap;
@@ -272,25 +272,33 @@
   :is(#vstm-app, #vstm-modal-root) .vstm-tab {
     background: transparent;
     border: none;
-    padding: 10px 12px;
+    border-radius: 9px 9px 0 0;
+    padding: 9px 13px;
     font-size: 0.87rem;
     font-weight: 600;
     color: var(--vstm-muted);
     cursor: pointer;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -2px;
+    border-bottom: 3px solid transparent;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: color 0.15s, border-color 0.15s;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-tab:hover {
     color: var(--vstm-navy);
+    background: rgba(13, 78, 127, 0.06);
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-tab.active {
     color: var(--vstm-navy);
+    font-weight: 700;
+    background: #e1f0fd;
     border-bottom-color: var(--vstm-navy);
   }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-tab:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
   body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-tab.active {
+    color: #ffffff;
+    background: rgba(21, 101, 192, 0.28);
     border-bottom-color: var(--vstm-gold);
   }
 
