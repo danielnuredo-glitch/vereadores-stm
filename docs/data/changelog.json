@@ -1,0 +1,23 @@
+{
+  "atualizado_em_br": "16/12/2026, 10:36",
+  "historico": [
+    {
+      "data_iso": "2026-12-16T13:36:40.749Z",
+      "data_br": "16/12/2026, 10:36",
+      "total_novidades": 0,
+      "deltas": {
+        "proposicoes": 0,
+        "sessoes": 0,
+        "viraram_lei": 0,
+        "votacoes": 0,
+        "contratos": 0,
+        "licitacoes": 0,
+        "diarias": 0,
+        "duodecimo_meses": 0
+      },
+      "detalhes": [
+        "Base conferida e sincronizada com 9.202 proposições, 148 sessões com presença e dados de Câmara em Dados. A partir da próxima sincronização automática diária, cada novidade registrada nos portais oficiais aparecerá detalhada aqui."
+      ]
+    }
+  ]
+}
