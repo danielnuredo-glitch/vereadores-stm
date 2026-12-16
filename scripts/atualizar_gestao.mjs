@@ -353,6 +353,44 @@ async function main() {
     ]
   };
 
+  // Atualiza changelog.json com novidades de Câmara em Dados (contratos, licitações, diárias, duodécimo)
+  try {
+    const changelogPath = path.join(OUT_DIR, 'changelog.json');
+    let prevGestao = null;
+    try {
+      prevGestao = JSON.parse(await fs.readFile(OUT_FILE, 'utf8'));
+    } catch {}
+    let changelog = null;
+    try {
+      changelog = JSON.parse(await fs.readFile(changelogPath, 'utf8'));
+    } catch {}
+
+    if (prevGestao && changelog && Array.isArray(changelog.historico) && changelog.historico.length > 0) {
+      const latest = changelog.historico[0];
+      const diffContratos = Math.max(0, gestao.resumo.contratos_total_qtd - (prevGestao.resumo?.contratos_total_qtd || 0));
+      const diffLic = Math.max(0, gestao.resumo.licitacoes_total_qtd - (prevGestao.resumo?.licitacoes_total_qtd || 0));
+      const diffDiarias = Math.max(0, gestao.resumo.diarias_total_qtd - (prevGestao.resumo?.diarias_total_qtd || 0));
+      const diffDuo = Math.max(0, gestao.resumo.duodecimo_meses - (prevGestao.resumo?.duodecimo_meses || 0));
+
+      latest.deltas = latest.deltas || {};
+      latest.deltas.contratos = (latest.deltas.contratos || 0) + diffContratos;
+      latest.deltas.licitacoes = (latest.deltas.licitacoes || 0) + diffLic;
+      latest.deltas.diarias = (latest.deltas.diarias || 0) + diffDiarias;
+      latest.deltas.duodecimo_meses = (latest.deltas.duodecimo_meses || 0) + diffDuo;
+
+      latest.detalhes = latest.detalhes || [];
+      if (diffContratos > 0) latest.detalhes.push(`${diffContratos} ${diffContratos === 1 ? 'novo contrato publicado' : 'novos contratos publicados'} em Câmara em Dados`);
+      if (diffLic > 0) latest.detalhes.push(`${diffLic} ${diffLic === 1 ? 'nova licitação publicada' : 'novas licitações publicadas'} em Câmara em Dados`);
+      if (diffDiarias > 0) latest.detalhes.push(`${diffDiarias} ${diffDiarias === 1 ? 'nova diária de viagem registrada' : 'novas diárias de viagem registradas'} no Portal da Transparência`);
+      if (diffDuo > 0) latest.detalhes.push(`${diffDuo} ${diffDuo === 1 ? 'novo repasse mensal do duodécimo' : 'novos repasses mensais do duodécimo'} registrado`);
+
+      latest.total_novidades = (latest.total_novidades || 0) + diffContratos + diffLic + diffDiarias + diffDuo;
+      await fs.writeFile(changelogPath, JSON.stringify(changelog, null, 2), 'utf8');
+    }
+  } catch (err) {
+    console.warn('Aviso ao complementar changelog.json:', err.message);
+  }
+
   await fs.writeFile(OUT_FILE, JSON.stringify(gestao, null, 2), 'utf8');
   console.log(`\n==> gestao.json salvo com sucesso!`);
   console.log(`- Duodécimo (${repasses.length} meses): R$ ${duodecimoTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`);
