@@ -940,6 +940,76 @@ async function main() {
     };
   }
 
+  // Gera histórico automático de atualizações (docs/data/changelog.json)
+  try {
+    const prevResumoPath = path.join(OUT_DIR, 'resumo.json');
+    const changelogPath = path.join(OUT_DIR, 'changelog.json');
+    let prevResumo = null;
+    let changelog = { atualizado_em_br: resumoFinal.atualizado_em_br, historico: [] };
+    try {
+      prevResumo = JSON.parse(await fs.readFile(prevResumoPath, 'utf8'));
+    } catch {}
+    try {
+      const prevCl = JSON.parse(await fs.readFile(changelogPath, 'utf8'));
+      if (Array.isArray(prevCl?.historico)) changelog.historico = prevCl.historico;
+    } catch {}
+
+    const deltas = {
+      proposicoes: 0,
+      sessoes: 0,
+      viraram_lei: 0,
+      votacoes: 0,
+      contratos: 0,
+      licitacoes: 0,
+      diarias: 0,
+      duodecimo_meses: 0
+    };
+    const detalhes = [];
+
+    if (prevResumo) {
+      const totPropsAtual = resumoFinal.vereadores.reduce((a, v) => a + (v.proposicoes?.total || 0), 0);
+      const totPropsPrev = (prevResumo.vereadores || []).reduce((a, v) => a + (v.proposicoes?.total || 0), 0);
+      deltas.proposicoes = Math.max(0, totPropsAtual - totPropsPrev);
+      deltas.sessoes = Math.max(0, (resumoFinal.totais?.sessoes_com_presenca || 0) - (prevResumo.totais?.sessoes_com_presenca || 0));
+      deltas.viraram_lei = Math.max(0, (resumoFinal.projetos_lei_resumo?.viraram_lei || 0) - (prevResumo.projetos_lei_resumo?.viraram_lei || 0));
+      deltas.votacoes = Math.max(0, (resumoFinal.totais?.votacoes_nominais_20a || 0) - (prevResumo.totais?.votacoes_nominais_20a || 0));
+
+      if (deltas.viraram_lei > 0) {
+        detalhes.push(`${deltas.viraram_lei} ${deltas.viraram_lei === 1 ? 'novo projeto virou lei municipal' : 'novos projetos viraram lei municipal'}`);
+      }
+      if (deltas.proposicoes > 0) {
+        const prevById = new Map((prevResumo.vereadores || []).map((v) => [v.id, v.proposicoes?.total || 0]));
+        const porVer = resumoFinal.vereadores
+          .map((v) => ({ nome: v.nome_parlamentar, diff: (v.proposicoes?.total || 0) - (prevById.get(v.id) || 0) }))
+          .filter((x) => x.diff > 0)
+          .sort((a, b) => b.diff - a.diff);
+        const topStr = porVer.slice(0, 3).map((x) => `${x.nome} +${x.diff}`).join(', ');
+        const resto = porVer.length > 3 ? ` e outros ${porVer.length - 3}` : '';
+        detalhes.push(`${deltas.proposicoes} ${deltas.proposicoes === 1 ? 'nova proposição registrada' : 'novas proposições registradas'}${topStr ? ` (${topStr}${resto})` : ''}`);
+      }
+      if (deltas.sessoes > 0) {
+        detalhes.push(`${deltas.sessoes} ${deltas.sessoes === 1 ? 'nova sessão plenária com presença registrada' : 'novas sessões plenárias com presença registrada'}`);
+      }
+      if (deltas.votacoes > 0) {
+        detalhes.push(`${deltas.votacoes} ${deltas.votacoes === 1 ? 'nova votação nominal registrada' : 'novas votações nominais registradas'}`);
+      }
+    }
+
+    const totalNovidades = deltas.proposicoes + deltas.sessoes + deltas.viraram_lei + deltas.votacoes;
+    const entry = {
+      data_iso: resumoFinal.atualizado_em_iso,
+      data_br: resumoFinal.atualizado_em_br,
+      total_novidades: totalNovidades,
+      deltas,
+      detalhes
+    };
+    changelog.atualizado_em_br = resumoFinal.atualizado_em_br;
+    changelog.historico = [entry, ...changelog.historico].slice(0, 15);
+    await fs.writeFile(changelogPath, JSON.stringify(changelog, null, 2), 'utf8');
+  } catch (err) {
+    console.warn('Aviso ao gravar changelog.json:', err.message);
+  }
+
   await fs.writeFile(path.join(OUT_DIR, 'resumo.json'), JSON.stringify(resumoFinal, null, 2), 'utf8');
   await fs.writeFile(path.join(OUT_DIR, 'projetos_lei.json'), JSON.stringify(projetosLeiLista), 'utf8');
   await fs.writeFile(path.join(OUT_DIR, 'pedidos_bairros.json'), JSON.stringify(pedidosBairros), 'utf8');
