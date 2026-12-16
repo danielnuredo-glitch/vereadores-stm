@@ -328,7 +328,24 @@
   :is(#vstm-app, #vstm-modal-root) .vstm-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 14px;
+    gap: 12px;
+    align-items: start;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-card.is-expanded {
+    border-color: var(--vstm-navy-2);
+    box-shadow: 0 8px 22px rgba(13, 78, 127, 0.13);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-card-head-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 11px;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-card {
     background: var(--vstm-card);
@@ -1906,7 +1923,7 @@
     busca: '',
     partido: '',
     ordem: 'nome',
-    modoCard: 'compacto',
+    cardExpandidoId: null,
     compId1: null,
     compId2: null,
     modalPLsAberto: false,
@@ -2564,21 +2581,20 @@
           ${partidos.map(([p, qtd]) => `<option value="${esc(p)}" ${state.partido === p ? 'selected' : ''}>${esc(p)} (${qtd})</option>`).join('')}
         </select>
         <input id="vstm-busca" class="vstm-input" type="search" placeholder="Buscar vereador por nome ou partido..." value="${esc(state.busca)}" />
-        <div class="vstm-view-toggle" role="group" aria-label="Modo de exibição dos cards">
-          <button type="button" class="vstm-view-btn ${state.modoCard === 'compacto' ? 'active' : ''}" data-modo-card="compacto">Compacto</button>
-          <button type="button" class="vstm-view-btn ${state.modoCard === 'detalhado' ? 'active' : ''}" data-modo-card="detalhado">Detalhado</button>
-        </div>
       </div>
 
-      ${list.length === 0 ? `<p style="text-align:center;color:#64748b;padding:24px;">Nenhum vereador encontrado para esse filtro.</p>` : (
-        state.modoCard === 'compacto' ? `
-          <div class="vstm-grid vstm-grid-compact">
-            ${list.map((v) => {
-              const pres = getPresencaPeriodo(v);
-              const pp = getPropsPeriodo(v);
-              const vl = v.proposicoes.viraram_lei || 0;
+      ${list.length === 0 ? `<p style="text-align:center;color:#64748b;padding:24px;">Nenhum vereador encontrado para esse filtro.</p>` : `
+        <div class="vstm-grid">
+          ${list.map((v) => {
+            const pres = getPresencaPeriodo(v);
+            const pp = getPropsPeriodo(v);
+            const pg = pp.por_grupo || {};
+            const vl = v.proposicoes.viraram_lei || 0;
+            const isExp = state.cardExpandidoId === v.id;
+
+            if (!isExp) {
               return `
-                <button type="button" class="vstm-card-compact" data-open-vereador="${v.id}" title="Abrir ficha completa de ${esc(v.nome_parlamentar)}">
+                <button type="button" class="vstm-card-compact" data-toggle-card="${v.id}" title="Clique para ver detalhes de ${esc(v.nome_parlamentar)}">
                   ${v.foto_url
                     ? `<img class="vstm-cc-avatar" src="${esc(v.foto_url)}" alt="${esc(v.nome_parlamentar)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="vstm-cc-fallback" style="display:none;">${esc(iniciais(v.nome_parlamentar))}</span>`
                     : `<span class="vstm-cc-fallback">${esc(iniciais(v.nome_parlamentar))}</span>`
@@ -2595,20 +2611,14 @@
                       ${fmtInt(pp.total)} propostas \u2022 ${fmtPct(pres.taxa_presenca_pct)} presença${vl > 0 ? ` \u2022 ${fmtInt(vl)} ${vl === 1 ? 'lei' : 'leis'}` : ''}${!v.ativo ? ' \u2022 Licenciado' : ''}
                     </span>
                   </span>
-                  <span class="vstm-cc-arrow" aria-hidden="true">\u203a</span>
+                  <span class="vstm-cc-arrow" aria-hidden="true">\u25be</span>
                 </button>
               `;
-            }).join('')}
-          </div>
-        ` : `
-        <div class="vstm-grid">
-          ${list.map((v) => {
-            const pres = getPresencaPeriodo(v);
-            const pp = getPropsPeriodo(v);
-            const pg = pp.por_grupo || {};
+            }
+
             return `
-              <div class="vstm-card">
-                <div class="vstm-card-head">
+              <div class="vstm-card is-expanded">
+                <button type="button" class="vstm-card-head-btn" data-toggle-card="${v.id}" title="Recolher card">
                   ${v.foto_url
                     ? `<img class="vstm-avatar" src="${esc(v.foto_url)}" alt="${esc(v.nome_parlamentar)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="vstm-avatar-fallback" style="display:none;">${esc(iniciais(v.nome_parlamentar))}</div>`
                     : `<div class="vstm-avatar-fallback">${esc(iniciais(v.nome_parlamentar))}</div>`
@@ -2621,7 +2631,8 @@
                       ${v.votos_2024 ? `<span class="vstm-votos-txt" title="Votos oficiais na eleição municipal de 2024 (TSE)">${fmtInt(v.votos_2024)} votos (2024)</span>` : ''}
                     </div>
                   </div>
-                </div>
+                  <span class="vstm-cc-arrow" aria-hidden="true" style="color:var(--vstm-navy);">\u25b4</span>
+                </button>
 
                 <div>
                   <div class="vstm-card-sec-title">Presença em Plenário</div>
@@ -2669,7 +2680,7 @@
             `;
           }).join('')}
         </div>
-      `)}
+      `}
     `;
   }
 
@@ -4530,9 +4541,10 @@
       });
     }
 
-    root.querySelectorAll('[data-modo-card]').forEach((btn) => {
+    root.querySelectorAll('[data-toggle-card]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.modoCard = btn.getAttribute('data-modo-card');
+        const id = Number(btn.getAttribute('data-toggle-card'));
+        state.cardExpandidoId = state.cardExpandidoId === id ? null : id;
         render();
       });
     });
