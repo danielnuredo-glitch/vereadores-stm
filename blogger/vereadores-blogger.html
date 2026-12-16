@@ -1645,16 +1645,18 @@
     background: var(--vstm-navy-2);
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix {
-    background: var(--vstm-bg);
+    background: var(--vstm-card);
     border: 1px solid var(--vstm-border);
+    border-left: 4px solid var(--vstm-green);
     border-radius: var(--vstm-radius);
     padding: 13px 18px;
-    margin-top: 14px;
+    margin: 0 0 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
+    box-shadow: 0 2px 6px rgba(13, 78, 127, 0.04);
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-btn {
     padding: 8px 16px;
@@ -1809,7 +1811,7 @@
   // RENTABILIZAÇÃO — CHAVE LIGA/DESLIGA (mude para false para ocultar qualquer bloco)
   // =========================================================================
   const MONETIZACAO_CONFIG = {
-    mostrarApoioInstitucional: true,
+    mostrarApoioInstitucional: false,
     mostrarVersaoPro: true,
     mostrarPix: true,
     whatsappNumero: '5593999999999', // Substitua pelo seu WhatsApp com DDI+DDD (ex.: 5593991234567)
@@ -2465,51 +2467,50 @@
     `;
   }
 
+  function renderBannerPix() {
+    if (!MONETIZACAO_CONFIG.mostrarPix) return '';
+    return `
+      <div class="vstm-mon-pix">
+        <div style="font-size:0.83rem;color:var(--vstm-text);">
+          <strong style="color:var(--vstm-navy);">Projeto independente e gratuito para o cidadão.</strong>
+          <span style="color:var(--vstm-muted);"> Ajude a manter as atualizações diárias no ar.</span>
+        </div>
+        <button type="button" id="vstm-open-pix" class="vstm-mon-pix-btn">Apoiar via PIX</button>
+      </div>
+    `;
+  }
+
   function renderBannerProEPix() {
-    let html = '';
-    if (MONETIZACAO_CONFIG.mostrarVersaoPro) {
-      const waMsg = encodeURIComponent('Olá! Tenho interesse na Versão PRO / Relatórios sob demanda do Vereadores em Dados (Santarém-PA).');
-      const waUrl = `https://wa.me/${MONETIZACAO_CONFIG.whatsappNumero}?text=${waMsg}`;
-      html += `
-        <div class="vstm-mon-pro">
-          <div class="vstm-mon-pro-top">
-            <div>
-              <span class="vstm-mon-pro-badge">Versão PRO \u2022 Relatórios &amp; Alertas</span>
-              <div style="font-size:0.84rem;color:var(--vstm-muted);margin-top:5px;">
-                O painel continua 100% gratuito para o cidadão. Precisa dos dados prontos para pauta, pesquisa ou gabinete?
-              </div>
+    if (!MONETIZACAO_CONFIG.mostrarVersaoPro) return '';
+    const waMsg = encodeURIComponent('Olá! Tenho interesse na Versão PRO / Relatórios sob demanda do Vereadores em Dados (Santarém-PA).');
+    const waUrl = `https://wa.me/${MONETIZACAO_CONFIG.whatsappNumero}?text=${waMsg}`;
+    return `
+      <div class="vstm-mon-pro">
+        <div class="vstm-mon-pro-top">
+          <div>
+            <span class="vstm-mon-pro-badge">Versão PRO \u2022 Relatórios &amp; Alertas</span>
+            <div style="font-size:0.84rem;color:var(--vstm-muted);margin-top:5px;">
+              O painel continua 100% gratuito para o cidadão. Precisa dos dados prontos para pauta, pesquisa ou gabinete?
             </div>
-            <a class="vstm-mon-cta-solid" href="${waUrl}" target="_blank" rel="noopener">Conhecer planos PRO \u2192</a>
           </div>
-          <div class="vstm-mon-pro-grid">
-            <div class="vstm-mon-pro-item">
-              <strong>Dossiê em PDF / Excel</strong>
-              <span>Levantamento completo de vereador, partido ou bairro pronto para pauta ou estudo.</span>
-            </div>
-            <div class="vstm-mon-pro-item">
-              <strong>Alertas no WhatsApp</strong>
-              <span>Aviso automático quando sair projeto de lei ou pedido para o seu bairro ou tema.</span>
-            </div>
-            <div class="vstm-mon-pro-item">
-              <strong>Raio-X Mensal Fechado</strong>
-              <span>Relatório mensal tratado com comparativos e histórico para jornalistas e assessores.</span>
-            </div>
+          <a class="vstm-mon-cta-solid" href="${waUrl}" target="_blank" rel="noopener">Conhecer planos PRO \u2192</a>
+        </div>
+        <div class="vstm-mon-pro-grid">
+          <div class="vstm-mon-pro-item">
+            <strong>Dossiê em PDF / Excel</strong>
+            <span>Levantamento completo de vereador, partido ou bairro pronto para pauta ou estudo.</span>
+          </div>
+          <div class="vstm-mon-pro-item">
+            <strong>Alertas no WhatsApp</strong>
+            <span>Aviso automático quando sair projeto de lei ou pedido para o seu bairro ou tema.</span>
+          </div>
+          <div class="vstm-mon-pro-item">
+            <strong>Raio-X Mensal Fechado</strong>
+            <span>Relatório mensal tratado com comparativos e histórico para jornalistas e assessores.</span>
           </div>
         </div>
-      `;
-    }
-    if (MONETIZACAO_CONFIG.mostrarPix) {
-      html += `
-        <div class="vstm-mon-pix">
-          <div style="font-size:0.83rem;color:var(--vstm-text);">
-            <strong style="color:var(--vstm-navy);">Projeto independente e gratuito para o cidadão.</strong>
-            <span style="color:var(--vstm-muted);"> Ajude a manter as atualizações diárias no ar.</span>
-          </div>
-          <button type="button" id="vstm-open-pix" class="vstm-mon-pix-btn">Apoiar via PIX</button>
-        </div>
-      `;
-    }
-    return html;
+      </div>
+    `;
   }
 
   function renderPixModal() {
@@ -2551,7 +2552,7 @@
 
     return `
       ${renderResumoCamaraEBairros()}
-      ${renderBannerApoio()}
+      ${renderBannerPix()}
 
       <div class="vstm-controls" id="vstm-controls-vereadores">
         <select id="vstm-ordem" class="vstm-select">
