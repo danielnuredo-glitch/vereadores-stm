@@ -131,68 +131,119 @@
   @keyframes vstmSpin { to { transform: rotate(360deg); } }
 
   /* Header */
+  :is(#vstm-app, #vstm-modal-root) .vstm-hero-wrap {
+    margin-bottom: 18px;
+  }
   :is(#vstm-app, #vstm-modal-root) .vstm-hero {
     background: linear-gradient(135deg, #0d4e7f 0%, #0b72be 58%, #1565c0 100%);
     border-bottom: 4px solid var(--vstm-gold);
     color: #fff;
-    padding: 24px 24px 20px;
+    padding: 22px 24px 52px;
     border-radius: var(--vstm-radius);
-    margin-bottom: 18px;
     box-shadow: 0 4px 14px rgba(13, 78, 127, 0.16);
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-hero-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 12px;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-hero h2 {
-    margin: 0 0 6px;
-    font-size: 1.45rem;
-    font-weight: 700;
+    margin: 0 0 4px;
+    font-size: 1.42rem;
+    font-weight: 800;
     color: #fff;
-    line-height: 1.25;
+    line-height: 1.2;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-hero p {
     margin: 0;
-    font-size: 0.92rem;
-    color: rgba(255,255,255,0.85);
+    font-size: 0.86rem;
+    color: rgba(255,255,255,0.86);
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-badge-official {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(11, 41, 70, 0.32);
+    border: 1.5px solid rgba(255, 209, 28, 0.72);
     color: #fff;
-    font-size: 0.78rem;
-    padding: 6px 11px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 6px 12px;
     border-radius: 999px;
     white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-family: inherit;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-badge-official:hover {
+    background: rgba(11, 41, 70, 0.52);
+    border-color: var(--vstm-gold);
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-kpis {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 18px;
+    gap: 12px;
+    margin: -36px 18px 0;
+    position: relative;
+    z-index: 2;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-kpi {
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 10px;
-    padding: 12px 14px;
+    background: var(--vstm-card);
+    border: 1px solid var(--vstm-border);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(13, 78, 127, 0.10);
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-kpi-val {
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.2;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--vstm-navy);
+    line-height: 1.15;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-kpi-lbl {
-    font-size: 0.76rem;
-    color: rgba(255,255,255,0.8);
-    margin-top: 2px;
+    font-size: 0.74rem;
+    color: var(--vstm-muted);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-kpi {
+    background: #0f172a;
+    border-color: #334155;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-kpi-val {
+    color: #f1f5f9;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cl-card {
+    background: var(--vstm-bg);
+    border: 1px solid var(--vstm-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cl-card.has-news {
+    border-left: 4px solid var(--vstm-green);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cl-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.84rem;
+    color: var(--vstm-text);
+    line-height: 1.5;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cl-list li {
+    margin-bottom: 4px;
   }
 
   /* Main Tabs (1 linha limpa no desktop 940px; rolagem horizontal suave no celular) */
@@ -1315,6 +1366,16 @@
     :is(#vstm-app, #vstm-modal-root) .vstm-gkpis {
       grid-template-columns: repeat(2, 1fr);
     }
+    :is(#vstm-app, #vstm-modal-root) .vstm-kpis {
+      margin: -28px 10px 0;
+      gap: 8px;
+    }
+    :is(#vstm-app, #vstm-modal-root) .vstm-kpi {
+      padding: 11px 8px;
+    }
+    :is(#vstm-app, #vstm-modal-root) .vstm-kpi-val {
+      font-size: 1.3rem;
+    }
     :is(#vstm-app, #vstm-modal-root) .vstm-city-groups {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -1325,10 +1386,65 @@
       grid-template-columns: 1fr;
     }
     :is(#vstm-app, #vstm-modal-root) .vstm-hero {
-      padding: 18px 16px;
+      padding: 18px 16px 42px;
     }
     :is(#vstm-app, #vstm-modal-root) .vstm-modal {
       max-height: 94vh;
+    }
+  }
+
+  /* Impressão limpa em PDF (evita travar prévia no Chrome e não corta cards ao meio) */
+  @media print {
+    * {
+      animation: none !important;
+      transition: none !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    header, nav, aside, footer,
+    #header-wrapper, #sidebar-wrapper, #footer-wrapper, .footer-wrapper,
+    .header-wrapper, .post-share, .comments, #vstm-tooltip-floating,
+    #vstm-app .vstm-tabs, #vstm-app .vstm-controls, #vstm-app .vstm-hero-actions,
+    #vstm-app .vstm-btn, #vstm-app .vstm-help-btn, #vstm-app .vstm-subtabs {
+      display: none !important;
+    }
+    #vstm-app .vstm-hero {
+      padding: 14px 18px 16px !important;
+      box-shadow: none !important;
+    }
+    #vstm-app .vstm-kpis {
+      margin: 10px 0 0 !important;
+    }
+    #vstm-app .vstm-card,
+    #vstm-app .vstm-panel,
+    #vstm-app .vstm-strip-card,
+    #vstm-app .vstm-vote-card,
+    #vstm-app .vstm-prop-item {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      box-shadow: none !important;
+    }
+    body:has(#vstm-modal-root .vstm-modal) #vstm-app {
+      display: none !important;
+    }
+    #vstm-modal-root .vstm-modal-backdrop {
+      position: static !important;
+      background: transparent !important;
+      padding: 0 !important;
+      display: block !important;
+    }
+    #vstm-modal-root .vstm-modal {
+      max-width: 100% !important;
+      max-height: none !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
+    #vstm-modal-root .vstm-modal-body {
+      overflow: visible !important;
+    }
+    #vstm-modal-root .vstm-modal-close,
+    #vstm-modal-root .vstm-btn {
+      display: none !important;
     }
   }
 </style>
@@ -1453,6 +1569,8 @@
     repLimit: 25,
     repAbertos: new Set(),
     modalVereador: null,
+    modalHistoricoAberto: false,
+    changelog: null,
     modalTab: 'proposicoes',
     modalBuscaProp: '',
     modalAnoProp: '',
@@ -1680,13 +1798,15 @@
 
   async function init() {
     try {
-      const [resumoRes, votacoesRes] = await Promise.all([
+      const [resumoRes, votacoesRes, changelogRes] = await Promise.all([
         fetch(`${DATA_BASE_URL}/resumo.json`, { cache: 'no-cache' }),
-        fetch(`${DATA_BASE_URL}/votacoes_nominais.json`, { cache: 'no-cache' })
+        fetch(`${DATA_BASE_URL}/votacoes_nominais.json`, { cache: 'no-cache' }),
+        fetch(`${DATA_BASE_URL}/changelog.json`, { cache: 'no-cache' }).catch(() => ({ ok: false }))
       ]);
       if (!resumoRes.ok) throw new Error(`Falha ao carregar resumo.json (HTTP ${resumoRes.status})`);
       state.resumo = await resumoRes.json();
       state.votacoes = votacoesRes.ok ? await votacoesRes.json() : [];
+      state.changelog = changelogRes && changelogRes.ok ? await changelogRes.json() : null;
 
       // Inicializa comparador com os 2 vereadores com mais propostas
       const sorted = [...state.resumo.vereadores].sort((a, b) => b.proposicoes.total - a.proposicoes.total);
@@ -1779,19 +1899,31 @@
         ? t.votacoes_nominais_20a
         : state.votacoes.filter((v) => String(v.ano) === state.periodo).length;
 
+    const latestCl = state.changelog?.historico?.[0] || null;
+    const qtdNov = latestCl ? Number(latestCl.total_novidades || 0) : 0;
+    const badgeExtra = qtdNov > 0
+      ? `<span style="color:#ffe343;font-weight:700;">+${fmtInt(qtdNov)} ${qtdNov === 1 ? 'novo' : 'novos'} \u25be</span>`
+      : `<span style="color:#ffe343;font-weight:700;">histórico \u25be</span>`;
+
     return `
-      <div class="vstm-hero">
-        <div class="vstm-hero-top">
-          <div>
-            <h2>Vereadores em Dados • Santarém-PA</h2>
-            <p>${esc(r.legislatura.descricao)} • Presença, propostas, pedidos nos bairros e votações oficiais (${state.periodo === 'todos' ? esc(r.anos_coletados.join(' e ')) : esc(state.periodo)})</p>
-          </div>
-          <div class="vstm-hero-actions">
-            <div class="vstm-period-group" role="group" aria-label="Filtrar período">
-              <button type="button" class="vstm-period-btn ${state.periodo === 'todos' ? 'active' : ''}" data-periodo="todos">Mandato todo</button>
-              ${r.anos_coletados.map((a) => `<button type="button" class="vstm-period-btn ${state.periodo === String(a) ? 'active' : ''}" data-periodo="${a}">${a}</button>`).join('')}
+      <div class="vstm-hero-wrap">
+        <div class="vstm-hero">
+          <div class="vstm-hero-top">
+            <div>
+              <h2>Vereadores em Dados \u2022 Santarém-PA</h2>
+              <p>${esc(r.legislatura.descricao)} \u2022 Presença, propostas, pedidos nos bairros e votações oficiais (${state.periodo === 'todos' ? esc(r.anos_coletados.join(' e ')) : esc(state.periodo)})</p>
             </div>
-            <span class="vstm-badge-official">✓ ${esc(r.atualizado_em_br)}</span>
+            <div class="vstm-hero-actions">
+              <div class="vstm-period-group" role="group" aria-label="Filtrar período">
+                <button type="button" class="vstm-period-btn ${state.periodo === 'todos' ? 'active' : ''}" data-periodo="todos">Mandato todo</button>
+                ${r.anos_coletados.map((a) => `<button type="button" class="vstm-period-btn ${state.periodo === String(a) ? 'active' : ''}" data-periodo="${a}">${a}</button>`).join('')}
+              </div>
+              <button type="button" id="vstm-open-historico" class="vstm-badge-official" title="Ver o que foi atualizado nas últimas verificações">
+                <span>\u2713 ${esc(r.atualizado_em_br)}</span>
+                <span style="opacity:0.65;">\u2022</span>
+                ${badgeExtra}
+              </button>
+            </div>
           </div>
         </div>
         <div class="vstm-kpis">
@@ -3264,6 +3396,71 @@
     }
   }
 
+  function renderHistoricoModal() {
+    const lista = state.changelog?.historico || [];
+    return `
+      <div class="vstm-modal-backdrop" id="vstm-modal-backdrop">
+        <div class="vstm-modal" role="dialog" aria-modal="true" style="max-width:680px;">
+          <div class="vstm-modal-header">
+            <div>
+              <h3 style="margin:0;font-size:1.1rem;color:#fff;">Histórico de Atualizações</h3>
+              <div style="font-size:0.79rem;color:rgba(255,255,255,0.86);margin-top:2px;">
+                Registro automático do que mudou a cada verificação nos portais oficiais
+              </div>
+            </div>
+            <button class="vstm-modal-close" id="vstm-modal-close" aria-label="Fechar">×</button>
+          </div>
+          <div class="vstm-modal-body">
+            ${lista.length === 0 ? `
+              <div class="vstm-cl-card">
+                <div class="vstm-cl-head">
+                  <strong>${esc(state.resumo?.atualizado_em_br || '')}</strong>
+                  <span class="vstm-pill">Base sincronizada</span>
+                </div>
+                <p style="margin:0;font-size:0.84rem;color:var(--vstm-muted);">
+                  Os dados oficiais foram verificados automaticamente. O histórico detalhado de alterações passa a ser registrado a partir da próxima sincronização diária.
+                </p>
+              </div>
+            ` : lista.map((item) => {
+              const d = item.deltas || {};
+              const tot = Number(item.total_novidades || 0);
+              const pills = [];
+              if (d.proposicoes > 0) pills.push(`<span class="vstm-pill">+${fmtInt(d.proposicoes)} ${d.proposicoes === 1 ? 'proposição' : 'proposições'}</span>`);
+              if (d.sessoes > 0) pills.push(`<span class="vstm-pill vstm-pill-green">+${fmtInt(d.sessoes)} ${d.sessoes === 1 ? 'sessão' : 'sessões'}</span>`);
+              if (d.viraram_lei > 0) pills.push(`<span class="vstm-pill vstm-pill-amber">+${fmtInt(d.viraram_lei)} virou lei</span>`);
+              if (d.votacoes > 0) pills.push(`<span class="vstm-pill">+${fmtInt(d.votacoes)} ${d.votacoes === 1 ? 'votação' : 'votações'}</span>`);
+              if (d.contratos > 0) pills.push(`<span class="vstm-pill">+${fmtInt(d.contratos)} ${d.contratos === 1 ? 'contrato' : 'contratos'}</span>`);
+              if (d.licitacoes > 0) pills.push(`<span class="vstm-pill">+${fmtInt(d.licitacoes)} ${d.licitacoes === 1 ? 'licitação' : 'licitações'}</span>`);
+              if (d.diarias > 0) pills.push(`<span class="vstm-pill">+${fmtInt(d.diarias)} ${d.diarias === 1 ? 'diária' : 'diárias'}</span>`);
+              if (d.duodecimo_meses > 0) pills.push(`<span class="vstm-pill vstm-pill-green">+${fmtInt(d.duodecimo_meses)} duodécimo</span>`);
+              const detalhes = Array.isArray(item.detalhes) ? item.detalhes : [];
+              return `
+                <div class="vstm-cl-card ${tot > 0 ? 'has-news' : ''}">
+                  <div class="vstm-cl-head">
+                    <strong style="color:var(--vstm-navy);font-size:0.92rem;">${esc(item.data_br)}</strong>
+                    <span class="vstm-pill ${tot > 0 ? 'vstm-pill-green' : ''}">
+                      ${tot > 0 ? `+${fmtInt(tot)} ${tot === 1 ? 'novidade' : 'novidades'}` : 'Sem novidades'}
+                    </span>
+                  </div>
+                  ${pills.length ? `<div class="vstm-meta-row" style="margin-bottom:6px;">${pills.join('')}</div>` : ''}
+                  ${detalhes.length ? `
+                    <ul class="vstm-cl-list">
+                      ${detalhes.map((txt) => `<li>${esc(txt)}</li>`).join('')}
+                    </ul>
+                  ` : `
+                    <p style="margin:0;font-size:0.83rem;color:var(--vstm-muted);">
+                      Portais oficiais verificados automaticamente. Nenhum novo registro publicado pela Câmara neste dia.
+                    </p>
+                  `}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function render() {
     root.innerHTML = `
       ${renderHero()}
@@ -3286,8 +3483,10 @@
       </div>
     `;
     hideTooltip();
-    modalRoot.innerHTML = state.modalPLsAberto ? renderPLsModal() : renderModal();
-    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto) ? 'hidden' : '';
+    modalRoot.innerHTML = state.modalHistoricoAberto
+      ? renderHistoricoModal()
+      : (state.modalPLsAberto ? renderPLsModal() : renderModal());
+    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto || state.modalHistoricoAberto) ? 'hidden' : '';
     bindEvents();
   }
 
@@ -3843,14 +4042,32 @@
       btn.addEventListener('click', () => openVereador(btn.getAttribute('data-open-vereador')));
     });
 
+    const openHist = root.querySelector('#vstm-open-historico');
+    if (openHist) {
+      openHist.addEventListener('click', () => {
+        state.modalHistoricoAberto = true;
+        render();
+      });
+    }
+
     const closeBtn = modalRoot.querySelector('#vstm-modal-close');
     if (closeBtn) {
-      closeBtn.addEventListener('click', () => { state.modalVereador = null; render(); });
+      closeBtn.addEventListener('click', () => {
+        state.modalVereador = null;
+        state.modalPLsAberto = false;
+        state.modalHistoricoAberto = false;
+        render();
+      });
     }
     const backdrop = modalRoot.querySelector('#vstm-modal-backdrop');
     if (backdrop) {
       backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) { state.modalVereador = null; render(); }
+        if (e.target === backdrop) {
+          state.modalVereador = null;
+          state.modalPLsAberto = false;
+          state.modalHistoricoAberto = false;
+          render();
+        }
       });
     }
 
