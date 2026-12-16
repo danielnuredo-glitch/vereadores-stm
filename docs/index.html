@@ -1826,7 +1826,8 @@
     mostrarVersaoPro: true,
     mostrarPix: true,
     whatsappNumero: '5593999999999', // Substitua pelo seu WhatsApp com DDI+DDD (ex.: 5593991234567)
-    pixChave: 'seu-pix@danielnufi.com.br', // Substitua pela sua chave PIX (e-mail, CPF/CNPJ ou aleatória)
+    pixChave: 'c5679958-4d06-4eed-9a99-9d0c37f56cf1',
+    pixCopiaECola: '00020126580014br.gov.bcb.pix0136c5679958-4d06-4eed-9a99-9d0c37f56cf15204000053039865802BR5911DANIEL NUFI6008SANTAREM62070503***6304CBE8',
     pixBeneficiario: 'Daniel Nufi \u2022 Vereadores em Dados'
   };
 
@@ -2527,26 +2528,37 @@
   function renderPixModal() {
     return `
       <div class="vstm-modal-backdrop" id="vstm-modal-backdrop">
-        <div class="vstm-modal" role="dialog" aria-modal="true" style="max-width:480px;">
+        <div class="vstm-modal" role="dialog" aria-modal="true" style="max-width:460px;">
           <div class="vstm-modal-header">
             <div>
               <h3 style="margin:0;font-size:1.08rem;color:#fff;">Apoie o Vereadores em Dados</h3>
               <div style="font-size:0.79rem;color:rgba(255,255,255,0.86);margin-top:2px;">
-                Contribuição voluntária via PIX
+                Contribuição voluntária via PIX (valor livre)
               </div>
             </div>
             <button class="vstm-modal-close" id="vstm-modal-close" aria-label="Fechar">×</button>
           </div>
           <div class="vstm-modal-body">
-            <p style="margin:0 0 12px;font-size:0.86rem;color:var(--vstm-text);">
+            <p style="margin:0 0 12px;font-size:0.84rem;color:var(--vstm-text);">
               Este painel é <strong>100% gratuito, independente e sem vínculo partidário</strong>. Qualquer valor ajuda a manter o domínio, a automação diária e novas análises públicas em Santarém-PA.
             </p>
-            <div style="background:var(--vstm-bg);border:1px solid var(--vstm-border);border-radius:10px;padding:14px;text-align:center;margin-bottom:14px;">
-              <div style="font-size:0.74rem;color:var(--vstm-muted);text-transform:uppercase;font-weight:700;letter-spacing:0.04em;">Chave PIX</div>
-              <div style="font-size:1.02rem;font-weight:800;color:var(--vstm-navy);margin:6px 0;word-break:break-all;">${esc(MONETIZACAO_CONFIG.pixChave)}</div>
-              <div style="font-size:0.76rem;color:var(--vstm-muted);">${esc(MONETIZACAO_CONFIG.pixBeneficiario)}</div>
+            <div style="background:var(--vstm-bg);border:1px solid var(--vstm-border);border-radius:12px;padding:14px;text-align:center;margin-bottom:14px;">
+              <div style="display:inline-block;background:#fff;padding:10px;border-radius:10px;border:1px solid #d3e1ee;margin-bottom:10px;">
+                <img src="${DATA_BASE_URL}/pix-qr.png" alt="QR Code PIX Vereadores em Dados" width="184" height="184" style="display:block;width:184px;height:184px;" />
+              </div>
+              <div style="font-size:0.74rem;color:var(--vstm-muted);margin-bottom:10px;">
+                Aponte a câmera do aplicativo do seu banco
+              </div>
+              <div style="border-top:1px solid var(--vstm-border);padding-top:10px;">
+                <div style="font-size:0.7rem;color:var(--vstm-muted);text-transform:uppercase;font-weight:700;letter-spacing:0.05em;">Chave aleatória PIX</div>
+                <div style="font-size:0.86rem;font-weight:800;color:var(--vstm-navy);margin:5px 0 3px;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;">${esc(MONETIZACAO_CONFIG.pixChave)}</div>
+                <div style="font-size:0.74rem;color:var(--vstm-muted);">${esc(MONETIZACAO_CONFIG.pixBeneficiario)}</div>
+              </div>
             </div>
-            <button type="button" id="vstm-copy-pix" class="vstm-btn" style="background:var(--vstm-green);border-color:var(--vstm-green);">Copiar chave PIX</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" id="vstm-copy-pix" class="vstm-btn" style="background:var(--vstm-green);border-color:var(--vstm-green);">Copiar chave</button>
+              <button type="button" id="vstm-copy-pix-brcode" class="vstm-btn vstm-btn-outline">PIX Copia e Cola</button>
+            </div>
           </div>
         </div>
       </div>
@@ -4574,10 +4586,22 @@
       copyPix.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(MONETIZACAO_CONFIG.pixChave);
-          copyPix.textContent = '\u2713 Chave PIX copiada!';
-          setTimeout(() => { copyPix.textContent = 'Copiar chave PIX'; }, 2400);
+          copyPix.textContent = '\u2713 Chave copiada!';
+          setTimeout(() => { copyPix.textContent = 'Copiar chave'; }, 2400);
         } catch {
           window.prompt('Copie a chave PIX:', MONETIZACAO_CONFIG.pixChave);
+        }
+      });
+    }
+    const copyPixBr = modalRoot.querySelector('#vstm-copy-pix-brcode');
+    if (copyPixBr) {
+      copyPixBr.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(MONETIZACAO_CONFIG.pixCopiaECola);
+          copyPixBr.textContent = '\u2713 Código copiado!';
+          setTimeout(() => { copyPixBr.textContent = 'PIX Copia e Cola'; }, 2400);
+        } catch {
+          window.prompt('Copie o código PIX Copia e Cola:', MONETIZACAO_CONFIG.pixCopiaECola);
         }
       });
     }
