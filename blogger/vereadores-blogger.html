@@ -1356,6 +1356,189 @@
     border-color: #334155;
   }
 
+  /* Blocos de Rentabilização Ética (Apoio Institucional, Versão PRO e PIX) */
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-sponsor {
+    background: var(--vstm-card);
+    border: 1px solid var(--vstm-border);
+    border-radius: var(--vstm-radius);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 6px rgba(13, 78, 127, 0.04);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-tag {
+    display: inline-block;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--vstm-muted);
+    margin-bottom: 4px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-sponsor-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #e1f0fd;
+    color: var(--vstm-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    border: 1px solid var(--vstm-border);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-cta-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--vstm-navy);
+    color: var(--vstm-navy);
+    background: transparent;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: background 0.15s, color 0.15s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-cta-outline:hover {
+    background: var(--vstm-navy);
+    color: #fff;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro {
+    background: var(--vstm-card);
+    border: 1px solid var(--vstm-border);
+    border-left: 4px solid var(--vstm-gold);
+    border-radius: var(--vstm-radius);
+    padding: 18px 20px;
+    margin-top: 22px;
+    box-shadow: 0 3px 10px rgba(13, 78, 127, 0.06);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro-badge {
+    display: inline-block;
+    background: var(--vstm-gold);
+    color: var(--vstm-gold-text);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro-item {
+    background: var(--vstm-bg);
+    border: 1px solid var(--vstm-border);
+    border-radius: 10px;
+    padding: 12px 13px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro-item strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--vstm-navy);
+    margin-bottom: 3px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro-item span {
+    display: block;
+    font-size: 0.77rem;
+    color: var(--vstm-muted);
+    line-height: 1.4;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-cta-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: none;
+    background: var(--vstm-navy);
+    color: #fff !important;
+    font-size: 0.83rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: background 0.15s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-cta-solid:hover {
+    background: var(--vstm-navy-2);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix {
+    background: var(--vstm-bg);
+    border: 1px solid var(--vstm-border);
+    border-radius: var(--vstm-radius);
+    padding: 13px 18px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    background: var(--vstm-green);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-btn:hover {
+    background: #0a634d;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-sponsor,
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro {
+    border-left-color: var(--vstm-gold);
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro-item strong {
+    color: #f1f5f9;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-logo {
+    background: #1e293b;
+    color: #93c5fd;
+    border-color: #334155;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-cta-outline {
+    border-color: #60a5fa;
+    color: #93c5fd;
+  }
+
   /* Footer */
   :is(#vstm-app, #vstm-modal-root) .vstm-footer {
     margin-top: 22px;
@@ -1390,7 +1573,8 @@
     :is(#vstm-app, #vstm-modal-root) .vstm-strip3,
     :is(#vstm-app, #vstm-modal-root) .vstm-comp-grid,
     :is(#vstm-app, #vstm-modal-root) .vstm-grid2,
-    :is(#vstm-app, #vstm-modal-root) .vstm-duo-grid {
+    :is(#vstm-app, #vstm-modal-root) .vstm-duo-grid,
+    :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro-grid {
       grid-template-columns: 1fr;
     }
     :is(#vstm-app, #vstm-modal-root) .vstm-hero {
@@ -1413,7 +1597,8 @@
     #header-wrapper, #sidebar-wrapper, #footer-wrapper, .footer-wrapper,
     .header-wrapper, .post-share, .comments, #vstm-tooltip-floating,
     #vstm-app .vstm-tabs, #vstm-app .vstm-controls, #vstm-app .vstm-hero-actions,
-    #vstm-app .vstm-btn, #vstm-app .vstm-help-btn, #vstm-app .vstm-subtabs {
+    #vstm-app .vstm-btn, #vstm-app .vstm-help-btn, #vstm-app .vstm-subtabs,
+    #vstm-app .vstm-mon-sponsor, #vstm-app .vstm-mon-pro, #vstm-app .vstm-mon-pix {
       display: none !important;
     }
     #vstm-app .vstm-hero {
@@ -1465,6 +1650,18 @@
   // (Se estiver testando localmente via docs/index.html, usa './data')
   // =========================================================================
   const DATA_BASE_URL = window.VSTM_DATA_BASE_URL || 'https://danielnuredo-glitch.github.io/vereadores-stm/data';
+
+  // =========================================================================
+  // RENTABILIZAÇÃO — CHAVE LIGA/DESLIGA (mude para false para ocultar qualquer bloco)
+  // =========================================================================
+  const MONETIZACAO_CONFIG = {
+    mostrarApoioInstitucional: true,
+    mostrarVersaoPro: true,
+    mostrarPix: true,
+    whatsappNumero: '5593999999999', // Substitua pelo seu WhatsApp com DDI+DDD (ex.: 5593991234567)
+    pixChave: 'seu-pix@danielnufi.com.br', // Substitua pela sua chave PIX (e-mail, CPF/CNPJ ou aleatória)
+    pixBeneficiario: 'Daniel Nufi \u2022 Vereadores em Dados'
+  };
 
   const root = document.getElementById('vstm-app');
   if (!root) return;
@@ -1578,6 +1775,7 @@
     repAbertos: new Set(),
     modalVereador: null,
     modalHistoricoAberto: false,
+    modalPixAberto: false,
     changelog: null,
     modalTab: 'proposicoes',
     modalBuscaProp: '',
@@ -2089,6 +2287,105 @@
     `;
   }
 
+  function renderBannerApoio() {
+    if (!MONETIZACAO_CONFIG.mostrarApoioInstitucional) return '';
+    const waMsg = encodeURIComponent('Olá! Vi o espaço de Apoio Institucional no Vereadores em Dados (Santarém-PA) e gostaria de saber como anunciar minha empresa/instituição.');
+    const waUrl = `https://wa.me/${MONETIZACAO_CONFIG.whatsappNumero}?text=${waMsg}`;
+    return `
+      <div class="vstm-mon-sponsor">
+        <div class="vstm-mon-sponsor-main">
+          <div class="vstm-mon-logo">STM</div>
+          <div style="min-width:0;">
+            <span class="vstm-mon-tag">Apoio Institucional</span>
+            <div style="font-size:0.86rem;font-weight:700;color:var(--vstm-text);line-height:1.3;">
+              Sua marca apoiando a transparência pública em Santarém-PA
+            </div>
+            <div style="font-size:0.76rem;color:var(--vstm-muted);margin-top:2px;">
+              Espaço exclusivo para empresas e instituições locais (sem vínculo partidário ou eleitoral).
+            </div>
+          </div>
+        </div>
+        <a class="vstm-mon-cta-outline" href="${waUrl}" target="_blank" rel="noopener">Anunciar aqui \u2192</a>
+      </div>
+    `;
+  }
+
+  function renderBannerProEPix() {
+    let html = '';
+    if (MONETIZACAO_CONFIG.mostrarVersaoPro) {
+      const waMsg = encodeURIComponent('Olá! Tenho interesse na Versão PRO / Relatórios sob demanda do Vereadores em Dados (Santarém-PA).');
+      const waUrl = `https://wa.me/${MONETIZACAO_CONFIG.whatsappNumero}?text=${waMsg}`;
+      html += `
+        <div class="vstm-mon-pro">
+          <div class="vstm-mon-pro-top">
+            <div>
+              <span class="vstm-mon-pro-badge">Versão PRO \u2022 Relatórios &amp; Alertas</span>
+              <div style="font-size:0.84rem;color:var(--vstm-muted);margin-top:5px;">
+                O painel continua 100% gratuito para o cidadão. Precisa dos dados prontos para pauta, pesquisa ou gabinete?
+              </div>
+            </div>
+            <a class="vstm-mon-cta-solid" href="${waUrl}" target="_blank" rel="noopener">Conhecer planos PRO \u2192</a>
+          </div>
+          <div class="vstm-mon-pro-grid">
+            <div class="vstm-mon-pro-item">
+              <strong>Dossiê em PDF / Excel</strong>
+              <span>Levantamento completo de vereador, partido ou bairro pronto para pauta ou estudo.</span>
+            </div>
+            <div class="vstm-mon-pro-item">
+              <strong>Alertas no WhatsApp</strong>
+              <span>Aviso automático quando sair projeto de lei ou pedido para o seu bairro ou tema.</span>
+            </div>
+            <div class="vstm-mon-pro-item">
+              <strong>Raio-X Mensal Fechado</strong>
+              <span>Relatório mensal tratado com comparativos e histórico para jornalistas e assessores.</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    if (MONETIZACAO_CONFIG.mostrarPix) {
+      html += `
+        <div class="vstm-mon-pix">
+          <div style="font-size:0.83rem;color:var(--vstm-text);">
+            <strong style="color:var(--vstm-navy);">Projeto independente e gratuito para o cidadão.</strong>
+            <span style="color:var(--vstm-muted);"> Ajude a manter as atualizações diárias no ar.</span>
+          </div>
+          <button type="button" id="vstm-open-pix" class="vstm-mon-pix-btn">Apoiar via PIX</button>
+        </div>
+      `;
+    }
+    return html;
+  }
+
+  function renderPixModal() {
+    return `
+      <div class="vstm-modal-backdrop" id="vstm-modal-backdrop">
+        <div class="vstm-modal" role="dialog" aria-modal="true" style="max-width:480px;">
+          <div class="vstm-modal-header">
+            <div>
+              <h3 style="margin:0;font-size:1.08rem;color:#fff;">Apoie o Vereadores em Dados</h3>
+              <div style="font-size:0.79rem;color:rgba(255,255,255,0.86);margin-top:2px;">
+                Contribuição voluntária via PIX
+              </div>
+            </div>
+            <button class="vstm-modal-close" id="vstm-modal-close" aria-label="Fechar">×</button>
+          </div>
+          <div class="vstm-modal-body">
+            <p style="margin:0 0 12px;font-size:0.86rem;color:var(--vstm-text);">
+              Este painel é <strong>100% gratuito, independente e sem vínculo partidário</strong>. Qualquer valor ajuda a manter o domínio, a automação diária e novas análises públicas em Santarém-PA.
+            </p>
+            <div style="background:var(--vstm-bg);border:1px solid var(--vstm-border);border-radius:10px;padding:14px;text-align:center;margin-bottom:14px;">
+              <div style="font-size:0.74rem;color:var(--vstm-muted);text-transform:uppercase;font-weight:700;letter-spacing:0.04em;">Chave PIX</div>
+              <div style="font-size:1.02rem;font-weight:800;color:var(--vstm-navy);margin:6px 0;word-break:break-all;">${esc(MONETIZACAO_CONFIG.pixChave)}</div>
+              <div style="font-size:0.76rem;color:var(--vstm-muted);">${esc(MONETIZACAO_CONFIG.pixBeneficiario)}</div>
+            </div>
+            <button type="button" id="vstm-copy-pix" class="vstm-btn" style="background:var(--vstm-green);border-color:var(--vstm-green);">Copiar chave PIX</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderVereadoresTab() {
     const partidoCounts = new Map();
     for (const v of state.resumo.vereadores) {
@@ -2099,6 +2396,7 @@
 
     return `
       ${renderResumoCamaraEBairros()}
+      ${renderBannerApoio()}
 
       <div class="vstm-controls" id="vstm-controls-vereadores">
         <select id="vstm-ordem" class="vstm-select">
@@ -3486,15 +3784,18 @@
       ${state.tab === 'insights' ? renderInsightsTab() : ''}
       ${state.tab === 'votacoes' ? renderVotacoesTab() : ''}
       ${state.tab === 'sobre' ? renderSobreTab() : ''}
+      ${renderBannerProEPix()}
       <div class="vstm-footer">
         <span><strong>Vereadores em Dados</strong> • Fonte oficial: <a href="${esc(state.resumo.fonte.url)}" target="_blank" rel="noopener">${esc(state.resumo.fonte.nome)}</a></span>
       </div>
     `;
     hideTooltip();
-    modalRoot.innerHTML = state.modalHistoricoAberto
-      ? renderHistoricoModal()
-      : (state.modalPLsAberto ? renderPLsModal() : renderModal());
-    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto || state.modalHistoricoAberto) ? 'hidden' : '';
+    modalRoot.innerHTML = state.modalPixAberto
+      ? renderPixModal()
+      : (state.modalHistoricoAberto
+          ? renderHistoricoModal()
+          : (state.modalPLsAberto ? renderPLsModal() : renderModal()));
+    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto || state.modalHistoricoAberto || state.modalPixAberto) ? 'hidden' : '';
     bindEvents();
   }
 
@@ -4058,12 +4359,33 @@
       });
     }
 
+    const openPix = root.querySelector('#vstm-open-pix');
+    if (openPix) {
+      openPix.addEventListener('click', () => {
+        state.modalPixAberto = true;
+        render();
+      });
+    }
+    const copyPix = modalRoot.querySelector('#vstm-copy-pix');
+    if (copyPix) {
+      copyPix.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(MONETIZACAO_CONFIG.pixChave);
+          copyPix.textContent = '\u2713 Chave PIX copiada!';
+          setTimeout(() => { copyPix.textContent = 'Copiar chave PIX'; }, 2400);
+        } catch {
+          window.prompt('Copie a chave PIX:', MONETIZACAO_CONFIG.pixChave);
+        }
+      });
+    }
+
     const closeBtn = modalRoot.querySelector('#vstm-modal-close');
     if (closeBtn) {
       closeBtn.addEventListener('click', () => {
         state.modalVereador = null;
         state.modalPLsAberto = false;
         state.modalHistoricoAberto = false;
+        state.modalPixAberto = false;
         render();
       });
     }
@@ -4074,6 +4396,7 @@
           state.modalVereador = null;
           state.modalPLsAberto = false;
           state.modalHistoricoAberto = false;
+          state.modalPixAberto = false;
           render();
         }
       });
