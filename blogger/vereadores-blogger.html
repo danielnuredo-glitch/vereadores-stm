@@ -1356,6 +1356,143 @@
     border-color: #334155;
   }
 
+  /* Cards compactos clicáveis + alternador Compacto/Detalhado */
+  :is(#vstm-app, #vstm-modal-root) .vstm-view-toggle {
+    display: inline-flex;
+    background: var(--vstm-bg);
+    border: 1px solid var(--vstm-border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-view-btn {
+    border: none;
+    background: transparent;
+    color: var(--vstm-muted);
+    font-size: 0.79rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: background 0.15s, color 0.15s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-view-btn.active {
+    background: var(--vstm-navy);
+    color: #fff;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-grid-compact {
+    gap: 11px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-card-compact {
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    background: var(--vstm-card);
+    border: 1px solid var(--vstm-border);
+    border-radius: 11px;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(13, 78, 127, 0.04);
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-card-compact:hover {
+    border-color: var(--vstm-navy-2);
+    box-shadow: 0 5px 14px rgba(13, 78, 127, 0.10);
+    transform: translateY(-1px);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    background: #e2e8f0;
+    border: 2px solid var(--vstm-border);
+    flex-shrink: 0;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-fallback {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--vstm-navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--vstm-navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-bar {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-bar-fill {
+    height: 100%;
+    background: var(--vstm-green);
+    border-radius: 999px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-stats {
+    font-size: 0.71rem;
+    color: var(--vstm-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-arrow {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-card-compact {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-cc-name {
+    color: #f1f5f9;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-cc-bar {
+    background: #334155;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-view-toggle {
+    background: #1e293b;
+    border-color: #334155;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-view-btn.active {
+    background: var(--vstm-navy-2);
+    color: #fff;
+  }
+
   /* Blocos de Rentabilização Ética (Apoio Institucional, Versão PRO e PIX) */
   :is(#vstm-app, #vstm-modal-root) .vstm-mon-sponsor {
     background: var(--vstm-card);
@@ -1758,6 +1895,7 @@
     busca: '',
     partido: '',
     ordem: 'nome',
+    modoCard: 'compacto',
     compId1: null,
     compId2: null,
     modalPLsAberto: false,
@@ -2415,9 +2553,43 @@
           ${partidos.map(([p, qtd]) => `<option value="${esc(p)}" ${state.partido === p ? 'selected' : ''}>${esc(p)} (${qtd})</option>`).join('')}
         </select>
         <input id="vstm-busca" class="vstm-input" type="search" placeholder="Buscar vereador por nome ou partido..." value="${esc(state.busca)}" />
+        <div class="vstm-view-toggle" role="group" aria-label="Modo de exibição dos cards">
+          <button type="button" class="vstm-view-btn ${state.modoCard === 'compacto' ? 'active' : ''}" data-modo-card="compacto">Compacto</button>
+          <button type="button" class="vstm-view-btn ${state.modoCard === 'detalhado' ? 'active' : ''}" data-modo-card="detalhado">Detalhado</button>
+        </div>
       </div>
 
-      ${list.length === 0 ? `<p style="text-align:center;color:#64748b;padding:24px;">Nenhum vereador encontrado para esse filtro.</p>` : `
+      ${list.length === 0 ? `<p style="text-align:center;color:#64748b;padding:24px;">Nenhum vereador encontrado para esse filtro.</p>` : (
+        state.modoCard === 'compacto' ? `
+          <div class="vstm-grid vstm-grid-compact">
+            ${list.map((v) => {
+              const pres = getPresencaPeriodo(v);
+              const pp = getPropsPeriodo(v);
+              const vl = v.proposicoes.viraram_lei || 0;
+              return `
+                <button type="button" class="vstm-card-compact" data-open-vereador="${v.id}" title="Abrir ficha completa de ${esc(v.nome_parlamentar)}">
+                  ${v.foto_url
+                    ? `<img class="vstm-cc-avatar" src="${esc(v.foto_url)}" alt="${esc(v.nome_parlamentar)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="vstm-cc-fallback" style="display:none;">${esc(iniciais(v.nome_parlamentar))}</span>`
+                    : `<span class="vstm-cc-fallback">${esc(iniciais(v.nome_parlamentar))}</span>`
+                  }
+                  <span class="vstm-cc-body">
+                    <span class="vstm-cc-top">
+                      <span class="vstm-cc-name">${esc(v.nome_parlamentar)}</span>
+                      <span class="vstm-pill" style="padding:1px 7px;font-size:0.67rem;flex-shrink:0;">${esc(v.partido_sigla)}</span>
+                    </span>
+                    <span class="vstm-cc-bar">
+                      <span class="vstm-cc-bar-fill" style="display:block;width:${Math.min(100, pres.taxa_presenca_pct)}%;"></span>
+                    </span>
+                    <span class="vstm-cc-stats">
+                      ${fmtInt(pp.total)} propostas \u2022 ${fmtPct(pres.taxa_presenca_pct)} presença${vl > 0 ? ` \u2022 ${fmtInt(vl)} ${vl === 1 ? 'lei' : 'leis'}` : ''}${!v.ativo ? ' \u2022 Licenciado' : ''}
+                    </span>
+                  </span>
+                  <span class="vstm-cc-arrow" aria-hidden="true">\u203a</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        ` : `
         <div class="vstm-grid">
           ${list.map((v) => {
             const pres = getPresencaPeriodo(v);
@@ -2486,7 +2658,7 @@
             `;
           }).join('')}
         </div>
-      `}
+      `)}
     `;
   }
 
@@ -4346,6 +4518,13 @@
         render();
       });
     }
+
+    root.querySelectorAll('[data-modo-card]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.modoCard = btn.getAttribute('data-modo-card');
+        render();
+      });
+    });
 
     root.querySelectorAll('[data-open-vereador]').forEach((btn) => {
       btn.addEventListener('click', () => openVereador(btn.getAttribute('data-open-vereador')));
