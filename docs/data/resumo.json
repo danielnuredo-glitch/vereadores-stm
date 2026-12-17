@@ -1,6 +1,6 @@
 {
-  "atualizado_em_iso": "2026-12-16T13:36:40.749Z",
-  "atualizado_em_br": "16/12/2026, 10:36",
+  "atualizado_em_iso": "2026-12-17T08:36:26.055Z",
+  "atualizado_em_br": "17/12/2026, 05:36",
   "fonte": {
     "nome": "SAPL - Câmara Municipal de Santarém-PA",
     "url": "https://sapl.santarem.pa.leg.br",
@@ -924,7 +924,7 @@
       },
       "proposicoes": {
         "total": 526,
-        "viraram_lei": 2,
+        "viraram_lei": 3,
         "por_ano": {
           "2025": 384,
           "2026": 142
@@ -3145,9 +3145,9 @@
   ],
   "projetos_lei_resumo": {
     "total_unicos": 387,
-    "viraram_lei": 38,
+    "viraram_lei": 39,
     "em_tramitacao": 279,
-    "encerrados_ou_resultado": 70
+    "encerrados_ou_resultado": 69
   },
   "novidades_recentes": {
     "data_inicio": "2026-12-07",
