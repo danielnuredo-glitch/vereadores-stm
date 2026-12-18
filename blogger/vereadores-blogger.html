@@ -1659,7 +1659,7 @@
     box-shadow: 0 2px 6px rgba(13, 78, 127, 0.04);
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-btn {
-    padding: 8px 16px;
+    padding: 8px 15px;
     border-radius: 8px;
     border: none;
     background: var(--vstm-green);
@@ -1673,6 +1673,47 @@
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-btn:hover {
     background: #0a634d;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr {
+    background: #fff;
+    border: 1px solid var(--vstm-border);
+    border-radius: 8px;
+    padding: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s, border-color 0.15s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr:hover {
+    transform: scale(1.04);
+    border-color: var(--vstm-green);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr img {
+    display: block;
+    width: 68px;
+    height: 68px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-link {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--vstm-navy);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 4px 2px;
+    font-family: inherit;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-link {
+    color: #93c5fd;
   }
   body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-sponsor,
   body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro {
@@ -1738,6 +1779,12 @@
     }
     :is(#vstm-app, #vstm-modal-root) .vstm-modal {
       max-height: 94vh;
+    }
+    :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr {
+      display: none !important;
+    }
+    :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-link {
+      display: inline-block !important;
     }
   }
 
@@ -2472,11 +2519,19 @@
     if (!MONETIZACAO_CONFIG.mostrarPix) return '';
     return `
       <div class="vstm-mon-pix">
-        <div style="font-size:0.83rem;color:var(--vstm-text);">
+        <div style="font-size:0.83rem;color:var(--vstm-text);flex:1 1 260px;min-width:0;">
           <strong style="color:var(--vstm-navy);">Projeto independente e gratuito para o cidadão.</strong>
-          <span style="color:var(--vstm-muted);"> Ajude a manter as atualizações diárias no ar.</span>
+          <span style="color:var(--vstm-muted);"> Ajude a manter as atualizações diárias no ar — aponte a câmera ou copie a chave PIX.</span>
         </div>
-        <button type="button" id="vstm-open-pix" class="vstm-mon-pix-btn">Apoiar via PIX</button>
+        <div class="vstm-mon-pix-right">
+          <button type="button" id="vstm-open-pix-qr" class="vstm-mon-pix-qr" title="Aponte a câmera do banco ou clique para ampliar o QR Code PIX" aria-label="Ampliar QR Code PIX">
+            <img src="${DATA_BASE_URL}/pix-qr.png" alt="QR Code PIX" width="68" height="68" />
+          </button>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;">
+            <button type="button" id="vstm-copy-pix-inline" class="vstm-mon-pix-btn">Copiar chave PIX</button>
+            <button type="button" id="vstm-open-pix" class="vstm-mon-pix-link">Ver QR Code</button>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -4568,6 +4623,26 @@
       openPix.addEventListener('click', () => {
         state.modalPixAberto = true;
         render();
+      });
+    }
+    const openPixQr = root.querySelector('#vstm-open-pix-qr');
+    if (openPixQr) {
+      openPixQr.addEventListener('click', () => {
+        state.modalPixAberto = true;
+        render();
+      });
+    }
+    const copyPixInline = root.querySelector('#vstm-copy-pix-inline');
+    if (copyPixInline) {
+      copyPixInline.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(MONETIZACAO_CONFIG.pixChave);
+          copyPixInline.textContent = '\u2713 Chave copiada!';
+          setTimeout(() => { copyPixInline.textContent = 'Copiar chave PIX'; }, 2400);
+        } catch {
+          state.modalPixAberto = true;
+          render();
+        }
       });
     }
     const copyPix = modalRoot.querySelector('#vstm-copy-pix');
