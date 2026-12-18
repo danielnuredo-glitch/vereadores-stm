@@ -1556,6 +1556,87 @@
     border-color: #0a634d;
   }
 
+  /* Bloco Boletim Mensal (Captura de e-mail) */
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-news {
+    background: linear-gradient(135deg, #0d4e7f 0%, #0b72be 58%, #1565c0 100%);
+    border-left: 5px solid var(--vstm-gold);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 22px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(13, 78, 127, 0.16);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-news-badge {
+    display: inline-block;
+    background: var(--vstm-gold);
+    color: var(--vstm-gold-text);
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-news h3 {
+    margin: 0 0 8px;
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.25;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-news p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.48;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-news-box {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-news-input {
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: none;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 0.88rem;
+    font-family: inherit;
+    outline: none;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-news-btn {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    background: var(--vstm-gold);
+    color: var(--vstm-gold-text);
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-news-btn:hover {
+    background: #ffe343;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-news-note {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+  }
+
   /* Blocos de Rentabilização Ética (Apoio Institucional, Versão PRO e PIX) */
   :is(#vstm-app, #vstm-modal-root) .vstm-mon-sponsor {
     background: var(--vstm-card);
@@ -1817,7 +1898,8 @@
     :is(#vstm-app, #vstm-modal-root) .vstm-comp-grid,
     :is(#vstm-app, #vstm-modal-root) .vstm-grid2,
     :is(#vstm-app, #vstm-modal-root) .vstm-duo-grid,
-    :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro-grid {
+    :is(#vstm-app, #vstm-modal-root) .vstm-mon-pro-grid,
+    :is(#vstm-app, #vstm-modal-root) .vstm-mon-news {
       grid-template-columns: 1fr;
     }
     :is(#vstm-app, #vstm-modal-root) .vstm-hero {
@@ -1847,7 +1929,7 @@
     .header-wrapper, .post-share, .comments, #vstm-tooltip-floating,
     #vstm-app .vstm-tabs, #vstm-app .vstm-controls, #vstm-app .vstm-hero-actions,
     #vstm-app .vstm-btn, #vstm-app .vstm-btn-zap, #vstm-app .vstm-help-btn, #vstm-app .vstm-subtabs,
-    #vstm-app .vstm-mon-sponsor, #vstm-app .vstm-mon-pro, #vstm-app .vstm-mon-pix {
+    #vstm-app .vstm-mon-sponsor, #vstm-app .vstm-mon-pro, #vstm-app .vstm-mon-pix, #vstm-app .vstm-mon-news {
       display: none !important;
     }
     #vstm-app .vstm-hero {
@@ -1905,6 +1987,8 @@
   // =========================================================================
   const MONETIZACAO_CONFIG = {
     mostrarApoioInstitucional: false,
+    mostrarBoletimEmail: true,
+    boletimEndpointUrl: '', // Cole aqui a URL do Google Apps Script (planilha Google Sheets) ou Formspree
     mostrarVersaoPro: true,
     mostrarPix: true,
     whatsappNumero: '5593999999999', // Substitua pelo seu WhatsApp com DDI+DDD (ex.: 5593991234567)
@@ -2583,36 +2667,66 @@
   }
 
   function renderBannerProEPix() {
-    if (!MONETIZACAO_CONFIG.mostrarVersaoPro) return '';
-    const waMsg = encodeURIComponent('Olá! Tenho interesse na Versão PRO / Relatórios sob demanda do Vereadores em Dados (Santarém-PA).');
-    const waUrl = `https://wa.me/${MONETIZACAO_CONFIG.whatsappNumero}?text=${waMsg}`;
-    return `
-      <div class="vstm-mon-pro">
-        <div class="vstm-mon-pro-top">
+    let html = '';
+    if (MONETIZACAO_CONFIG.mostrarBoletimEmail) {
+      let jaInscrito = false;
+      try { jaInscrito = localStorage.getItem('vstm_boletim_ok') === '1'; } catch {}
+      html += `
+        <div class="vstm-mon-news">
           <div>
-            <span class="vstm-mon-pro-badge">Versão PRO \u2022 Relatórios &amp; Alertas</span>
-            <div style="font-size:0.84rem;color:var(--vstm-muted);margin-top:5px;">
-              O painel continua 100% gratuito para o cidadão. Precisa dos dados prontos para pauta, pesquisa ou gabinete?
+            <span class="vstm-mon-news-badge">Boletim Gratuito \u2022 1\u00d7 por mês</span>
+            <h3>Receba o Raio-X Mensal da Câmara de Santarém</h3>
+            <p>Presença, projetos que viraram lei, pedidos por bairro e gastos da Câmara em um resumo direto no seu e-mail. Sem spam e sem opinião.</p>
+          </div>
+          <div class="vstm-mon-news-box">
+            ${jaInscrito ? `
+              <div style="text-align:center;padding:12px 6px;">
+                <div style="font-size:1.1rem;font-weight:800;color:#ffe343;margin-bottom:4px;">\u2713 Inscrição confirmada!</div>
+                <div style="font-size:0.8rem;color:rgba(255,255,255,0.9);">Você receberá o próximo Raio-X Mensal direto no seu e-mail.</div>
+              </div>
+            ` : `
+              <form id="vstm-news-form" style="display:flex;flex-direction:column;gap:9px;margin:0;">
+                <input id="vstm-news-email" class="vstm-mon-news-input" type="email" required placeholder="Seu melhor e-mail..." autocomplete="email" />
+                <button type="submit" id="vstm-news-submit" class="vstm-mon-news-btn">Quero receber \u2192</button>
+              </form>
+              <div id="vstm-news-msg" class="vstm-mon-news-note">Grátis \u2022 Cancele quando quiser \u2022 Dados 100% oficiais</div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+    if (MONETIZACAO_CONFIG.mostrarVersaoPro) {
+      const waMsg = encodeURIComponent('Olá! Tenho interesse na Versão PRO / Relatórios sob demanda do Vereadores em Dados (Santarém-PA).');
+      const waUrl = `https://wa.me/${MONETIZACAO_CONFIG.whatsappNumero}?text=${waMsg}`;
+      html += `
+        <div class="vstm-mon-pro">
+          <div class="vstm-mon-pro-top">
+            <div>
+              <span class="vstm-mon-pro-badge">Versão PRO \u2022 Relatórios &amp; Alertas</span>
+              <div style="font-size:0.84rem;color:var(--vstm-muted);margin-top:5px;">
+                O painel continua 100% gratuito para o cidadão. Precisa dos dados prontos para pauta, pesquisa ou gabinete?
+              </div>
+            </div>
+            <a class="vstm-mon-cta-solid" href="${waUrl}" target="_blank" rel="noopener">Conhecer planos PRO \u2192</a>
+          </div>
+          <div class="vstm-mon-pro-grid">
+            <div class="vstm-mon-pro-item">
+              <strong>Dossiê em PDF / Excel</strong>
+              <span>Levantamento completo de vereador, partido ou bairro pronto para pauta ou estudo.</span>
+            </div>
+            <div class="vstm-mon-pro-item">
+              <strong>Alertas no WhatsApp</strong>
+              <span>Aviso automático quando sair projeto de lei ou pedido para o seu bairro ou tema.</span>
+            </div>
+            <div class="vstm-mon-pro-item">
+              <strong>Raio-X Mensal Fechado</strong>
+              <span>Relatório mensal tratado com comparativos e histórico para jornalistas e assessores.</span>
             </div>
           </div>
-          <a class="vstm-mon-cta-solid" href="${waUrl}" target="_blank" rel="noopener">Conhecer planos PRO \u2192</a>
         </div>
-        <div class="vstm-mon-pro-grid">
-          <div class="vstm-mon-pro-item">
-            <strong>Dossiê em PDF / Excel</strong>
-            <span>Levantamento completo de vereador, partido ou bairro pronto para pauta ou estudo.</span>
-          </div>
-          <div class="vstm-mon-pro-item">
-            <strong>Alertas no WhatsApp</strong>
-            <span>Aviso automático quando sair projeto de lei ou pedido para o seu bairro ou tema.</span>
-          </div>
-          <div class="vstm-mon-pro-item">
-            <strong>Raio-X Mensal Fechado</strong>
-            <span>Relatório mensal tratado com comparativos e histórico para jornalistas e assessores.</span>
-          </div>
-        </div>
-      </div>
-    `;
+      `;
+    }
+    return html;
   }
 
   function renderPixModal() {
@@ -4674,6 +4788,38 @@
       openHist.addEventListener('click', () => {
         state.modalHistoricoAberto = true;
         render();
+      });
+    }
+
+    const newsForm = root.querySelector('#vstm-news-form');
+    if (newsForm) {
+      newsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = root.querySelector('#vstm-news-email');
+        const btn = root.querySelector('#vstm-news-submit');
+        const msg = root.querySelector('#vstm-news-msg');
+        const email = (input?.value || '').trim();
+        if (!email || !email.includes('@')) return;
+        if (btn) { btn.disabled = true; btn.textContent = 'Salvando...'; }
+        try {
+          if (MONETIZACAO_CONFIG.boletimEndpointUrl) {
+            await fetch(MONETIZACAO_CONFIG.boletimEndpointUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                email,
+                origem: window.location.href,
+                data_br: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
+              })
+            });
+          }
+          try { localStorage.setItem('vstm_boletim_ok', '1'); } catch {}
+          render();
+        } catch {
+          if (btn) { btn.disabled = false; btn.textContent = 'Quero receber \u2192'; }
+          if (msg) msg.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+        }
       });
     }
 
