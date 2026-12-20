@@ -1,6 +1,24 @@
 {
-  "atualizado_em_br": "19/12/2026, 05:05",
+  "atualizado_em_br": "20/12/2026, 00:37",
   "historico": [
+    {
+      "data_iso": "2026-12-20T03:37:16.986Z",
+      "data_br": "20/12/2026, 00:37",
+      "total_novidades": 40,
+      "deltas": {
+        "proposicoes": 0,
+        "sessoes": 0,
+        "viraram_lei": 40,
+        "votacoes": 0,
+        "contratos": 0,
+        "licitacoes": 0,
+        "diarias": 0,
+        "duodecimo_meses": 0
+      },
+      "detalhes": [
+        "40 novos projetos viraram lei municipal"
+      ]
+    },
     {
       "data_iso": "2026-12-19T08:05:36.628Z",
       "data_br": "19/12/2026, 05:05",

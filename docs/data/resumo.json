@@ -1,6 +1,6 @@
 {
-  "atualizado_em_iso": "2026-12-19T08:05:36.628Z",
-  "atualizado_em_br": "19/12/2026, 05:05",
+  "atualizado_em_iso": "2026-12-20T03:37:16.986Z",
+  "atualizado_em_br": "20/12/2026, 00:37",
   "fonte": {
     "nome": "SAPL - Câmara Municipal de Santarém-PA",
     "url": "https://sapl.santarem.pa.leg.br",
@@ -80,6 +80,8 @@
       "proposicoes": {
         "total": 460,
         "viraram_lei": 10,
+        "homenagens_sancionadas": 7,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 228,
           "2026": 232
@@ -210,6 +212,8 @@
       "proposicoes": {
         "total": 514,
         "viraram_lei": 3,
+        "homenagens_sancionadas": 4,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 235,
           "2026": 279
@@ -325,6 +329,8 @@
       "proposicoes": {
         "total": 316,
         "viraram_lei": 3,
+        "homenagens_sancionadas": 4,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 264,
           "2026": 52
@@ -435,6 +441,8 @@
       "proposicoes": {
         "total": 406,
         "viraram_lei": 1,
+        "homenagens_sancionadas": 3,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 229,
           "2026": 177
@@ -565,6 +573,8 @@
       "proposicoes": {
         "total": 233,
         "viraram_lei": 2,
+        "homenagens_sancionadas": 6,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 141,
           "2026": 92
@@ -680,6 +690,8 @@
       "proposicoes": {
         "total": 289,
         "viraram_lei": 0,
+        "homenagens_sancionadas": 5,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 167,
           "2026": 122
@@ -810,6 +822,8 @@
       "proposicoes": {
         "total": 217,
         "viraram_lei": 1,
+        "homenagens_sancionadas": 5,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 137,
           "2026": 80
@@ -925,6 +939,8 @@
       "proposicoes": {
         "total": 532,
         "viraram_lei": 3,
+        "homenagens_sancionadas": 3,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 384,
           "2026": 148
@@ -1040,6 +1056,8 @@
       "proposicoes": {
         "total": 402,
         "viraram_lei": 1,
+        "homenagens_sancionadas": 5,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 207,
           "2026": 195
@@ -1160,6 +1178,8 @@
       "proposicoes": {
         "total": 401,
         "viraram_lei": 1,
+        "homenagens_sancionadas": 4,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 222,
           "2026": 179
@@ -1280,6 +1300,8 @@
       "proposicoes": {
         "total": 1129,
         "viraram_lei": 2,
+        "homenagens_sancionadas": 4,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 537,
           "2026": 592
@@ -1400,6 +1422,8 @@
       "proposicoes": {
         "total": 292,
         "viraram_lei": 0,
+        "homenagens_sancionadas": 5,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 190,
           "2026": 102
@@ -1520,6 +1544,8 @@
       "proposicoes": {
         "total": 160,
         "viraram_lei": 1,
+        "homenagens_sancionadas": 2,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 80,
           "2026": 80
@@ -1630,6 +1656,8 @@
       "proposicoes": {
         "total": 893,
         "viraram_lei": 2,
+        "homenagens_sancionadas": 8,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 377,
           "2026": 516
@@ -1735,6 +1763,8 @@
       "proposicoes": {
         "total": 63,
         "viraram_lei": 1,
+        "homenagens_sancionadas": 5,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 49,
           "2026": 14
@@ -1845,6 +1875,8 @@
       "proposicoes": {
         "total": 445,
         "viraram_lei": 1,
+        "homenagens_sancionadas": 5,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 248,
           "2026": 197
@@ -1960,6 +1992,8 @@
       "proposicoes": {
         "total": 437,
         "viraram_lei": 2,
+        "homenagens_sancionadas": 3,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 237,
           "2026": 200
@@ -2075,6 +2109,8 @@
       "proposicoes": {
         "total": 190,
         "viraram_lei": 1,
+        "homenagens_sancionadas": 4,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 95,
           "2026": 95
@@ -2185,6 +2221,8 @@
       "proposicoes": {
         "total": 250,
         "viraram_lei": 2,
+        "homenagens_sancionadas": 5,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 159,
           "2026": 91
@@ -2295,6 +2333,8 @@
       "proposicoes": {
         "total": 180,
         "viraram_lei": 0,
+        "homenagens_sancionadas": 3,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 98,
           "2026": 82
@@ -2410,6 +2450,8 @@
       "proposicoes": {
         "total": 211,
         "viraram_lei": 0,
+        "homenagens_sancionadas": 2,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 0,
           "2026": 211
@@ -2515,6 +2557,8 @@
       "proposicoes": {
         "total": 641,
         "viraram_lei": 0,
+        "homenagens_sancionadas": 5,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 481,
           "2026": 160
@@ -2625,6 +2669,8 @@
       "proposicoes": {
         "total": 409,
         "viraram_lei": 1,
+        "homenagens_sancionadas": 5,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 269,
           "2026": 140
@@ -2745,6 +2791,8 @@
       "proposicoes": {
         "total": 178,
         "viraram_lei": 2,
+        "homenagens_sancionadas": 2,
+        "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 159,
           "2026": 19
