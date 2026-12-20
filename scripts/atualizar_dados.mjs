@@ -419,7 +419,45 @@ async function main() {
   }
 
   const materiasByParl = new Map(parlamentaresRaw.map((p) => [p.id, []]));
+  const leisAnterioresByParl = new Map(parlamentaresRaw.map((p) => [p.id, []]));
   const parlIdSet = new Set(parlamentaresRaw.map((p) => p.id));
+  const materiasAllIds = new Set(materiasAll.map((m) => m.id));
+
+  // Leis sancionadas em 2025-2026 vindas de projetos protocolados em anos anteriores (< 2025)
+  const normasMatAnteriores = [...normaByMateriaId.entries()].filter(([matId]) => !materiasAllIds.has(matId));
+  for (const [matId, normaObj] of normasMatAnteriores) {
+    try {
+      const mat = await fetchJson(`${SAPL_API}/materia/materialegislativa/${matId}/`);
+      if (!mat || !mat.id || (mat.ano && Number(mat.ano) >= ANOS[0])) continue;
+      const autoresMat = Array.isArray(mat.autores) ? mat.autores : [];
+      const parlAutoresUnicos = new Set();
+      for (const aId of autoresMat) {
+        const pId = autorIdToParlamentarId.get(aId);
+        if (pId && parlIdSet.has(pId)) parlAutoresUnicos.add(pId);
+      }
+      if (!parlAutoresUnicos.size) continue;
+      const tipoObj = tipoMateriaById.get(mat.tipo);
+      const itemAnt = {
+        id: mat.id,
+        tipo_sigla: tipoObj?.sigla || 'MAT',
+        tipo_descricao: tipoObj?.descricao || 'Matéria Legislativa',
+        grupo: classificarProposta(tipoObj?.sigla || 'MAT', mat.ementa),
+        numero: mat.numero,
+        ano: mat.ano,
+        data_apresentacao: mat.data_apresentacao || null,
+        ementa: (mat.ementa || '').trim(),
+        norma_str: normaObj.str,
+        norma_ano: normaObj.ano,
+        norma_data: normaObj.data,
+        norma_url: normaObj.url,
+        sapl_url: `${SAPL_WEB}/materia/${mat.id}`,
+        pdf_url: toHttps(mat.texto_original)
+      };
+      for (const pId of parlAutoresUnicos) {
+        leisAnterioresByParl.get(pId).push(itemAnt);
+      }
+    } catch {}
+  }
 
   for (const mat of materiasAll) {
     const tipoObj = tipoMateriaById.get(mat.tipo);
@@ -642,6 +680,8 @@ async function main() {
       proposicoes: {
         total: mats.length,
         viraram_lei: mats.filter((m) => m.grupo === 'propostas_lei' && m.virou_lei).length,
+        homenagens_sancionadas: mats.filter((m) => m.grupo !== 'propostas_lei' && m.virou_lei).length,
+        leis_projetos_anteriores_qtd: (leisAnterioresByParl.get(p.id) || []).length,
         por_ano: anoMatCount,
         por_grupo: grupoCount,
         por_ano_grupo: porAnoGrupo,
@@ -666,6 +706,9 @@ async function main() {
       telefone: p.telefone || null,
       ultimas_justificativas: st.ultimas_justificativas.slice(0, 30),
       votos_nominais_lista: meusVotos,
+      leis_projetos_anteriores: (leisAnterioresByParl.get(p.id) || []).sort((a, b) =>
+        (b.norma_data || '').localeCompare(a.norma_data || '') || b.id - a.id
+      ),
       proposicoes_lista: mats
     };
 
