@@ -1764,19 +1764,86 @@
     background: var(--vstm-card);
     border: 1px solid var(--vstm-border);
     border-left: 4px solid var(--vstm-green);
-    border-radius: var(--vstm-radius);
-    padding: 13px 18px;
-    margin: 0 0 16px;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-top: 22px;
+    box-shadow: 0 3px 10px rgba(13, 78, 127, 0.06);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-head {
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--vstm-border);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-head h3 {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--vstm-navy);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-head p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--vstm-muted);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-body {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 20px;
     flex-wrap: wrap;
-    box-shadow: 0 2px 6px rgba(13, 78, 127, 0.04);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr {
+    background: #fff;
+    border: 1px solid var(--vstm-border);
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.12s, border-color 0.15s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr:hover {
+    transform: scale(1.03);
+    border-color: var(--vstm-green);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr img {
+    display: block;
+    width: 112px;
+    height: 112px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-info {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-keybox {
+    display: flex;
+    align-items: stretch;
+    background: var(--vstm-bg);
+    border: 1px solid var(--vstm-border);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-key {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--vstm-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
   }
   :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-btn {
-    padding: 8px 15px;
-    border-radius: 8px;
+    padding: 9px 16px;
+    border-radius: 0;
     border: none;
     background: var(--vstm-green);
     color: #fff;
@@ -1790,45 +1857,41 @@
   :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-btn:hover {
     background: #0a634d;
   }
-  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-right {
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-subrow {
     display: flex;
     align-items: center;
     gap: 10px;
-    flex-shrink: 0;
-  }
-  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr {
-    background: #fff;
-    border: 1px solid var(--vstm-border);
-    border-radius: 8px;
-    padding: 4px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.12s, border-color 0.15s;
-  }
-  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr:hover {
-    transform: scale(1.04);
-    border-color: var(--vstm-green);
-  }
-  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr img {
-    display: block;
-    width: 68px;
-    height: 68px;
-  }
-  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-link {
-    display: none;
-    background: transparent;
-    border: none;
-    color: var(--vstm-navy);
+    flex-wrap: wrap;
     font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: underline;
-    padding: 4px 2px;
-    font-family: inherit;
+    color: var(--vstm-muted);
   }
-  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-link {
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-brcode-btn {
+    padding: 5px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--vstm-navy);
+    background: transparent;
+    color: var(--vstm-navy);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-brcode-btn:hover {
+    background: var(--vstm-navy);
+    color: #fff;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix {
+    background: #0f172a;
+    border-color: #334155;
+    border-left-color: var(--vstm-green);
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-head h3 {
+    color: #f1f5f9;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-brcode-btn {
+    border-color: #60a5fa;
     color: #93c5fd;
   }
   body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-sponsor,
@@ -1897,11 +1960,9 @@
     :is(#vstm-app, #vstm-modal-root) .vstm-modal {
       max-height: 94vh;
     }
-    :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr {
-      display: none !important;
-    }
-    :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-link {
-      display: inline-block !important;
+    :is(#vstm-app, #vstm-modal-root) .vstm-mon-pix-qr img {
+      width: 96px;
+      height: 96px;
     }
   }
 
@@ -2077,7 +2138,7 @@
     gestaoDiariasSoVer: false,
     gestaoListaModo: 'contratos',
     gestaoBusca: '',
-    gestaoLimit: 12,
+    gestaoLimit: 5,
     busca: '',
     partido: '',
     ordem: 'nome',
@@ -2092,7 +2153,7 @@
     bairroQuery: '',
     bairroServico: '',
     bairroVereador: '',
-    bairroLimit: 30,
+    bairroLimit: 5,
     repQuery: '',
     repServico: '',
     repLimit: 25,
@@ -2638,17 +2699,26 @@
     if (!MONETIZACAO_CONFIG.mostrarPix) return '';
     return `
       <div class="vstm-mon-pix">
-        <div style="font-size:0.83rem;color:var(--vstm-text);flex:1 1 260px;min-width:0;">
-          <strong style="color:var(--vstm-navy);">Projeto independente e gratuito para o cidadão.</strong>
-          <span style="color:var(--vstm-muted);"> Ajude a manter as atualizações diárias no ar — aponte a câmera ou copie a chave PIX.</span>
+        <div class="vstm-mon-pix-head">
+          <h3>Apoiar o projeto</h3>
+          <p>É gratuito, independente e sem anúncio. Se ajudou, um café é bem-vindo.</p>
         </div>
-        <div class="vstm-mon-pix-right">
-          <button type="button" id="vstm-open-pix-qr" class="vstm-mon-pix-qr" title="Aponte a câmera do banco ou clique para ampliar o QR Code PIX" aria-label="Ampliar QR Code PIX">
-            <img src="${DATA_BASE_URL}/pix-qr.png" alt="QR Code PIX" width="68" height="68" />
+        <div class="vstm-mon-pix-body">
+          <button type="button" id="vstm-open-pix-qr" class="vstm-mon-pix-qr" title="Aponte a câmera do app do banco ou clique para ampliar" aria-label="Ampliar QR Code PIX">
+            <img src="${DATA_BASE_URL}/pix-qr.png" alt="QR Code PIX" width="112" height="112" />
           </button>
-          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;">
-            <button type="button" id="vstm-copy-pix-inline" class="vstm-mon-pix-btn">Copiar chave PIX</button>
-            <button type="button" id="vstm-open-pix" class="vstm-mon-pix-link">Ver QR Code</button>
+          <div class="vstm-mon-pix-info">
+            <div style="font-size:0.86rem;color:var(--vstm-muted);">
+              <strong style="color:var(--vstm-navy);">Pix</strong> \u00b7 valor livre \u00b7 chave aleatória
+            </div>
+            <div class="vstm-mon-pix-keybox">
+              <span class="vstm-mon-pix-key" title="${esc(MONETIZACAO_CONFIG.pixChave)}">${esc(MONETIZACAO_CONFIG.pixChave)}</span>
+              <button type="button" id="vstm-copy-pix-inline" class="vstm-mon-pix-btn">Copiar chave</button>
+            </div>
+            <div class="vstm-mon-pix-subrow">
+              <span>Prefere colar direto no app do banco?</span>
+              <button type="button" id="vstm-copy-pix-brcode-inline" class="vstm-mon-pix-brcode-btn">Copiar PIX Copia e Cola</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2657,6 +2727,7 @@
 
   function renderBannerProEPix() {
     let html = '';
+    html += renderBannerPix();
     if (MONETIZACAO_CONFIG.mostrarBoletimEmail) {
       let jaInscrito = false;
       try { jaInscrito = localStorage.getItem('vstm_boletim_ok') === '1'; } catch {}
@@ -2768,7 +2839,6 @@
 
     return `
       ${renderResumoCamaraEBairros()}
-      ${renderBannerPix()}
 
       <div class="vstm-controls" id="vstm-controls-vereadores">
         <select id="vstm-ordem" class="vstm-select">
@@ -3841,9 +3911,21 @@
         return `
           <div class="vstm-vote-card">
             <div class="vstm-vote-head">
-              <div>
-                <h3 class="vstm-vote-title">${esc(vn.materia)}</h3>
+              <div style="flex:1;min-width:220px;">
+                <h3 class="vstm-vote-title">
+                  ${vn.sapl_url
+                    ? `<a href="${esc(vn.sapl_url)}" target="_blank" rel="noopener">${esc(vn.materia)} \u2197</a>`
+                    : esc(vn.materia)
+                  }
+                </h3>
                 <p class="vstm-vote-sub">${esc(vn.sessao)}</p>
+                ${vn.ementa ? `<p style="margin:6px 0 6px;font-size:0.83rem;color:var(--vstm-text);line-height:1.45;">${esc(vn.ementa)}</p>` : ''}
+                ${(vn.sapl_url || vn.pdf_url) ? `
+                  <div class="vstm-prop-links" style="margin-top:4px;">
+                    ${vn.sapl_url ? `<a href="${esc(vn.sapl_url)}" target="_blank" rel="noopener">Ver projeto no SAPL \u2197</a>` : ''}
+                    ${vn.pdf_url ? `<a href="${esc(vn.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial \u2197</a>` : ''}
+                  </div>
+                ` : ''}
               </div>
               <div class="vstm-meta-row">
                 <span class="vstm-pill vstm-pill-green">Sim: ${sim}</span>
@@ -4520,7 +4602,7 @@
     if (goListaDiarias) {
       goListaDiarias.addEventListener('click', () => {
         state.gestaoListaModo = 'diarias';
-        state.gestaoLimit = 20;
+        state.gestaoLimit = 5;
         render();
         requestAnimationFrame(() => {
           const box = root.querySelector('#vstm-gestao-lista-box');
@@ -4529,14 +4611,14 @@
       });
     }
     root.querySelectorAll('[data-glmodo]').forEach((btn) => {
-      btn.addEventListener('click', () => { state.gestaoListaModo = btn.getAttribute('data-glmodo'); state.gestaoLimit = 12; render(); });
+      btn.addEventListener('click', () => { state.gestaoListaModo = btn.getAttribute('data-glmodo'); state.gestaoLimit = 5; render(); });
     });
     const gBusca = root.querySelector('#vstm-g-busca');
     if (gBusca) {
       gBusca.addEventListener('input', (e) => {
         const pos = e.target.selectionStart;
         state.gestaoBusca = e.target.value;
-        state.gestaoLimit = 12;
+        state.gestaoLimit = 5;
         render();
         const next = root.querySelector('#vstm-g-busca');
         if (next) { next.focus(); next.setSelectionRange(pos, pos); }
@@ -4544,7 +4626,7 @@
     }
     const gMore = root.querySelector('#vstm-g-more');
     if (gMore) {
-      gMore.addEventListener('click', () => { state.gestaoLimit += 20; render(); });
+      gMore.addEventListener('click', () => { state.gestaoLimit += 15; render(); });
     }
 
     root.querySelectorAll('[data-tab]').forEach((btn) => {
@@ -4597,7 +4679,7 @@
         state.bairroSubTab = 'buscar';
         state.bairroQuery = '';
         state.bairroServico = el.getAttribute('data-go-servico');
-        state.bairroLimit = 30;
+        state.bairroLimit = 5;
         ensureBairrosLoaded();
         render();
       });
@@ -4637,7 +4719,7 @@
       bBusca.addEventListener('input', (e) => {
         const pos = e.target.selectionStart;
         state.bairroQuery = e.target.value;
-        state.bairroLimit = 30;
+        state.bairroLimit = 5;
         render();
         const next = root.querySelector('#vstm-b-busca');
         if (next) { next.focus(); next.setSelectionRange(pos, pos); }
@@ -4647,7 +4729,7 @@
     if (bServ) {
       bServ.addEventListener('change', (e) => {
         state.bairroServico = e.target.value;
-        state.bairroLimit = 30;
+        state.bairroLimit = 5;
         render();
       });
     }
@@ -4655,14 +4737,14 @@
     if (bVer) {
       bVer.addEventListener('change', (e) => {
         state.bairroVereador = e.target.value;
-        state.bairroLimit = 30;
+        state.bairroLimit = 5;
         render();
       });
     }
     root.querySelectorAll('[data-bchip]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.bairroQuery = btn.getAttribute('data-bchip');
-        state.bairroLimit = 30;
+        state.bairroLimit = 5;
         render();
       });
     });
@@ -4672,7 +4754,7 @@
         state.bairroQuery = '';
         state.bairroServico = '';
         state.bairroVereador = '';
-        state.bairroLimit = 30;
+        state.bairroLimit = 5;
         render();
       });
     }
@@ -4687,7 +4769,7 @@
     const bMore = root.querySelector('#vstm-b-more');
     if (bMore) {
       bMore.addEventListener('click', () => {
-        state.bairroLimit += 40;
+        state.bairroLimit += 20;
         render();
       });
     }
@@ -4831,11 +4913,23 @@
       copyPixInline.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(MONETIZACAO_CONFIG.pixChave);
-          copyPixInline.textContent = '\u2713 Chave copiada!';
-          setTimeout(() => { copyPixInline.textContent = 'Copiar chave PIX'; }, 2400);
+          copyPixInline.textContent = '\u2713 Copiada!';
+          setTimeout(() => { copyPixInline.textContent = 'Copiar chave'; }, 2400);
         } catch {
           state.modalPixAberto = true;
           render();
+        }
+      });
+    }
+    const copyPixBrInline = root.querySelector('#vstm-copy-pix-brcode-inline');
+    if (copyPixBrInline) {
+      copyPixBrInline.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(MONETIZACAO_CONFIG.pixCopiaECola);
+          copyPixBrInline.textContent = '\u2713 Código copiado!';
+          setTimeout(() => { copyPixBrInline.textContent = 'Copiar PIX Copia e Cola'; }, 2400);
+        } catch {
+          window.prompt('Copie o código PIX Copia e Cola:', MONETIZACAO_CONFIG.pixCopiaECola);
         }
       });
     }
