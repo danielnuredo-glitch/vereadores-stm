@@ -2036,6 +2036,7 @@
   // RENTABILIZAÇÃO — CHAVE LIGA/DESLIGA (mude para false para ocultar qualquer bloco)
   // =========================================================================
   const MONETIZACAO_CONFIG = {
+    exigirEmailModo: 'ficha', // 'ficha' (meio-termo: libera tela inicial e pede ao abrir ficha/abas), 'entrada' ou false (desligado)
     mostrarApoioInstitucional: false,
     mostrarBoletimEmail: true,
     boletimEndpointUrl: 'https://script.google.com/macros/s/AKfycbw-kOAe2xbi1wUdOzQB8Kt4u7C8kT4_xPlh8B2CwtGvX3s2R_ucdZdvmD7cFyaWAUmcjg/exec',
@@ -2161,6 +2162,8 @@
     modalVereador: null,
     modalHistoricoAberto: false,
     modalPixAberto: false,
+    modalGateAberto: false,
+    acaoPendenteGate: null,
     changelog: null,
     modalTab: 'proposicoes',
     modalBuscaProp: '',
@@ -2787,6 +2790,68 @@
       `;
     }
     return html;
+  }
+
+  function emailJaLiberado() {
+    if (!MONETIZACAO_CONFIG.exigirEmailModo) return true;
+    try {
+      return localStorage.getItem('vstm_email_ok') === '1' || localStorage.getItem('vstm_boletim_ok') === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function exigirEmailOuExecutar(acao) {
+    if (emailJaLiberado()) {
+      executarAcaoGate(acao);
+      return;
+    }
+    state.acaoPendenteGate = acao;
+    state.modalGateAberto = true;
+    render();
+  }
+
+  function executarAcaoGate(acao) {
+    if (!acao) return;
+    if (acao.tipo === 'vereador') {
+      openVereador(acao.id, true);
+    } else if (acao.tipo === 'tab') {
+      state.tab = acao.tab;
+      if (state.tab === 'bairros') ensureBairrosLoaded();
+      else if (state.tab === 'gestao') ensureGestaoLoaded();
+      render();
+    }
+  }
+
+  function renderGateModal() {
+    const podeFechar = MONETIZACAO_CONFIG.exigirEmailModo !== 'entrada';
+    return `
+      <div class="vstm-modal-backdrop" id="${podeFechar ? 'vstm-modal-backdrop' : 'vstm-gate-locked'}">
+        <div class="vstm-modal" role="dialog" aria-modal="true" style="max-width:460px;">
+          <div class="vstm-modal-header">
+            <div>
+              <h3 style="margin:0;font-size:1.1rem;color:#fff;">Libere o acesso completo gratuito</h3>
+              <div style="font-size:0.79rem;color:rgba(255,255,255,0.88);margin-top:2px;">
+                Vereadores em Dados \u2022 Santarém-PA
+              </div>
+            </div>
+            ${podeFechar ? '<button class="vstm-modal-close" id="vstm-modal-close" aria-label="Fechar">×</button>' : ''}
+          </div>
+          <div class="vstm-modal-body">
+            <p style="margin:0 0 14px;font-size:0.86rem;color:var(--vstm-text);line-height:1.5;">
+              Deixe seu e-mail <strong>1 única vez</strong> para consultar todas as fichas completas, propostas, gastos da Câmara e busca por ruas e bairros.
+            </p>
+            <form id="vstm-gate-form" style="display:flex;flex-direction:column;gap:10px;margin:0;">
+              <input id="vstm-gate-email" class="vstm-input" type="email" required placeholder="Digite seu melhor e-mail..." autocomplete="email" style="width:100%;padding:11px 13px;font-size:0.9rem;" />
+              <button type="submit" id="vstm-gate-submit" class="vstm-btn" style="padding:11px 14px;font-size:0.9rem;">Liberar acesso agora \u2192</button>
+            </form>
+            <div id="vstm-gate-msg" style="margin-top:10px;font-size:0.75rem;color:var(--vstm-muted);text-align:center;">
+              100% gratuito \u2022 Só pede 1 vez neste navegador \u2022 Sem spam
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   function renderPixModal() {
@@ -4190,7 +4255,11 @@
     `;
   }
 
-  async function openVereador(id) {
+  async function openVereador(id, bypassGate = false) {
+    if (!bypassGate && MONETIZACAO_CONFIG.exigirEmailModo && !emailJaLiberado()) {
+      exigirEmailOuExecutar({ tipo: 'vereador', id });
+      return;
+    }
     const basic = state.resumo.vereadores.find((x) => x.id === Number(id));
     if (!basic) return;
     state.modalTab = 'proposicoes';
@@ -4309,12 +4378,15 @@
       </div>
     `;
     hideTooltip();
-    modalRoot.innerHTML = state.modalPixAberto
-      ? renderPixModal()
-      : (state.modalHistoricoAberto
-          ? renderHistoricoModal()
-          : (state.modalPLsAberto ? renderPLsModal() : renderModal()));
-    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto || state.modalHistoricoAberto || state.modalPixAberto) ? 'hidden' : '';
+    const deveBloquearEntrada = MONETIZACAO_CONFIG.exigirEmailModo === 'entrada' && !emailJaLiberado();
+    modalRoot.innerHTML = (state.modalGateAberto || deveBloquearEntrada)
+      ? renderGateModal()
+      : (state.modalPixAberto
+          ? renderPixModal()
+          : (state.modalHistoricoAberto
+              ? renderHistoricoModal()
+              : (state.modalPLsAberto ? renderPLsModal() : renderModal())));
+    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto || state.modalHistoricoAberto || state.modalPixAberto || state.modalGateAberto || deveBloquearEntrada) ? 'hidden' : '';
     bindEvents();
   }
 
@@ -4662,7 +4734,12 @@
 
     root.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.tab = btn.getAttribute('data-tab');
+        const nextTab = btn.getAttribute('data-tab');
+        if (nextTab !== 'vereadores' && nextTab !== 'sobre' && MONETIZACAO_CONFIG.exigirEmailModo === 'ficha' && !emailJaLiberado()) {
+          exigirEmailOuExecutar({ tipo: 'tab', tab: nextTab });
+          return;
+        }
+        state.tab = nextTab;
         if (state.tab === 'bairros') {
           ensureBairrosLoaded();
         } else if (state.tab === 'gestao') {
@@ -4989,6 +5066,48 @@
       });
     }
 
+    const gateForm = modalRoot.querySelector('#vstm-gate-form');
+    if (gateForm) {
+      gateForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = modalRoot.querySelector('#vstm-gate-email');
+        const btn = modalRoot.querySelector('#vstm-gate-submit');
+        const msg = modalRoot.querySelector('#vstm-gate-msg');
+        const email = (input?.value || '').trim();
+        if (!email || !email.includes('@')) return;
+        if (btn) { btn.disabled = true; btn.textContent = 'Liberando...'; }
+        try {
+          if (MONETIZACAO_CONFIG.boletimEndpointUrl) {
+            await fetch(MONETIZACAO_CONFIG.boletimEndpointUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                email,
+                origem: `acesso-ficha | ${window.location.href}`,
+                data_br: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
+              })
+            });
+          }
+          try {
+            localStorage.setItem('vstm_email_ok', '1');
+            localStorage.setItem('vstm_boletim_ok', '1');
+          } catch {}
+          const acao = state.acaoPendenteGate;
+          state.modalGateAberto = false;
+          state.acaoPendenteGate = null;
+          if (acao) {
+            executarAcaoGate(acao);
+          } else {
+            render();
+          }
+        } catch {
+          if (btn) { btn.disabled = false; btn.textContent = 'Liberar acesso agora \u2192'; }
+          if (msg) msg.textContent = 'Não foi possível liberar agora. Tente novamente.';
+        }
+      });
+    }
+
     const closeBtn = modalRoot.querySelector('#vstm-modal-close');
     if (closeBtn) {
       closeBtn.addEventListener('click', () => {
@@ -4996,6 +5115,8 @@
         state.modalPLsAberto = false;
         state.modalHistoricoAberto = false;
         state.modalPixAberto = false;
+        state.modalGateAberto = false;
+        state.acaoPendenteGate = null;
         render();
       });
     }
@@ -5007,6 +5128,8 @@
           state.modalPLsAberto = false;
           state.modalHistoricoAberto = false;
           state.modalPixAberto = false;
+          state.modalGateAberto = false;
+          state.acaoPendenteGate = null;
           render();
         }
       });
