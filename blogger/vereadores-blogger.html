@@ -2938,16 +2938,21 @@
                   ${(() => {
                     const plsCount = pg.propostas_lei || 0;
                     const vl = v.proposicoes.viraram_lei || 0;
+                    const homSanc = v.proposicoes.homenagens_sancionadas || 0;
+                    const homTxt = homSanc > 0 ? ` \u00b7 +${fmtInt(homSanc)} hom.` : '';
                     if (state.periodo === 'todos') {
                       if (vl > 0) {
-                        return `<div class="vstm-card-law-line vstm-card-law-ok">✓ ${fmtInt(vl)} de ${fmtInt(plsCount)} ${plsCount === 1 ? 'projeto virou lei' : 'projetos viraram lei'}</div>`;
+                        return `<div class="vstm-card-law-line vstm-card-law-ok">\u2713 ${fmtInt(vl)} de ${fmtInt(plsCount)} PLs viraram lei${homTxt}</div>`;
                       }
-                      return `<div class="vstm-card-law-line">0 de ${fmtInt(plsCount)} projetos viraram lei até agora</div>`;
+                      if (homSanc > 0) {
+                        return `<div class="vstm-card-law-line">0 de ${fmtInt(plsCount)} PLs viraram lei${homTxt}</div>`;
+                      }
+                      return `<div class="vstm-card-law-line">0 de ${fmtInt(plsCount)} PLs viraram lei até agora</div>`;
                     }
                     if (vl > 0) {
-                      return `<div class="vstm-card-law-line vstm-card-law-ok">✓ ${fmtInt(vl)} ${vl === 1 ? 'projeto virou lei' : 'projetos viraram lei'} no mandato</div>`;
+                      return `<div class="vstm-card-law-line vstm-card-law-ok">\u2713 ${fmtInt(vl)} ${vl === 1 ? 'PL virou lei' : 'PLs viraram lei'} no mandato${homTxt}</div>`;
                     }
-                    return `<div class="vstm-card-law-line">0 projetos viraram lei no mandato</div>`;
+                    return `<div class="vstm-card-law-line">0 PLs viraram lei no mandato${homTxt}</div>`;
                   })()}
                 </div>
 
@@ -3959,7 +3964,7 @@
         </p>
         <ul style="padding-left:20px;margin:10px 0;">
           <li><strong>Presença nas sessões:</strong> calculada sobre todas as sessões plenárias da 20ª Legislatura (2025–2026) que possuem registro oficial de frequência no SAPL, cruzando presença na abertura, presença na Ordem do Dia e justificativas de ausência.</li>
-          <li><strong>Proposições apresentadas:</strong> inclui todas as matérias legislativas vinculadas oficialmente à autoria ou coautoria do vereador no SAPL, com link direto para o documento oficial e PDF original.</li>
+          <li><strong>Proposições apresentadas (2025–2026) e vereadores reeleitos:</strong> os cards contabilizam apenas matérias protocoladas na 20ª Legislatura (2025–2026) para manter comparação justa entre vereadores reeleitos e de primeiro mandato, separando PLs de políticas públicas das homenagens/decretos sancionados. Quando um projeto protocolado em mandato anterior (ex.: 2024) é sancionado como lei em 2025–2026, ele aparece destacado em seção própria dentro da ficha do vereador e na aba Votações.</li>
           <li><strong>Classificação em 5 grupos (regra única aplicada a todos os vereadores, em ordem de prioridade):</strong>
             <ol style="padding-left:18px;margin:6px 0;">
               <li><strong>Homenagens:</strong> todas as Moções e qualquer projeto/pedido cuja ementa trate de parabéns, aplausos, pesar, título honorífico/cidadão, nome de rua/denominação ou data comemorativa/dia municipal.</li>
@@ -4001,7 +4006,33 @@
       const visiveis = props.slice(0, state.modalPropLimit);
       const grupoAtivo = state.modalGrupoProp ? GRUPO_BY_CHAVE[state.modalGrupoProp] : null;
 
+      const leisAnt = Array.isArray(v.leis_projetos_anteriores) ? v.leis_projetos_anteriores : [];
+
       bodyHtml = `
+        ${leisAnt.length > 0 ? `
+          <div style="background:var(--vstm-green-bg);border:1px solid rgba(13,122,95,0.28);border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+            <div style="font-size:0.84rem;font-weight:700;color:var(--vstm-green);margin-bottom:6px;">
+              \u2713 Leis sancionadas em 2025\u20132026 de projetos de mandatos anteriores (${leisAnt.length})
+            </div>
+            <p style="margin:0 0 8px;font-size:0.76rem;color:var(--vstm-muted);">
+              Projetos protocolados antes de 2025 que viraram lei neste mandato (exibidos separadamente para manter a contagem 2025\u20132026 justa com vereadores de 1º mandato):
+            </p>
+            ${leisAnt.map((la) => `
+              <div class="vstm-prop-item" style="margin-bottom:8px;">
+                <div class="vstm-prop-top">
+                  <strong>${esc(la.tipo_descricao)} nº ${la.numero}/${la.ano}</strong>
+                  <span class="vstm-pill vstm-pill-green">Protocolado em ${la.ano} \u2022 Sancionado em ${la.norma_ano || '2025\u20132026'}</span>
+                </div>
+                <p class="vstm-prop-ementa">${esc(la.ementa || 'Sem ementa registrada no SAPL.')}</p>
+                <div class="vstm-prop-links" style="flex-wrap:wrap;">
+                  ${la.norma_url ? `<a href="${esc(la.norma_url)}" target="_blank" rel="noopener" style="color:var(--vstm-green);">\u2713 ${esc(la.norma_str)} \u2197</a>` : ''}
+                  <a href="${esc(la.sapl_url)}" target="_blank" rel="noopener">Ver no SAPL \u2197</a>
+                  ${la.pdf_url ? `<a href="${esc(la.pdf_url)}" target="_blank" rel="noopener">Baixar PDF oficial \u2197</a>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
         <p style="font-size:0.82rem;color:var(--vstm-muted);margin:0 0 8px;">
           Clique em um grupo abaixo para abrir e ler proposta por proposta:
         </p>
