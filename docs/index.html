@@ -2053,6 +2053,9 @@
     boletimEndpointUrl: 'https://script.google.com/macros/s/AKfycbw-kOAe2xbi1wUdOzQB8Kt4u7C8kT4_xPlh8B2CwtGvX3s2R_ucdZdvmD7cFyaWAUmcjg/exec',
     mostrarVersaoPro: true,
     mostrarPix: true,
+    popupPixAtivo: true,
+    popupPixAposFichas: 3,
+    popupPixIntervaloDias: 7,
     whatsappNumero: '5593999999999', // Substitua pelo seu WhatsApp com DDI+DDD (ex.: 5593991234567)
     pixChave: 'c5679958-4d06-4eed-9a99-9d0c37f56cf1',
     pixCopiaECola: '00020126580014br.gov.bcb.pix0136c5679958-4d06-4eed-9a99-9d0c37f56cf15204000053039865802BR5911DANIEL NUFI6008SANTAREM62070503***6304CBE8',
@@ -2173,6 +2176,8 @@
     modalVereador: null,
     modalHistoricoAberto: false,
     modalPixAberto: false,
+    modalPixEhConvite: false,
+    fichasAbertasSessao: 0,
     modalGateAberto: false,
     acaoPendenteGate: null,
     changelog: null,
@@ -2868,13 +2873,37 @@
     `;
   }
 
+  function podeMostrarPopupPix() {
+    if (!MONETIZACAO_CONFIG.mostrarPix || !MONETIZACAO_CONFIG.popupPixAtivo) return false;
+    if (!emailJaLiberado()) return false;
+    if (state.fichasAbertasSessao < (MONETIZACAO_CONFIG.popupPixAposFichas || 3)) return false;
+    try {
+      const lastTs = Number(localStorage.getItem('vstm_pix_popup_ts') || 0);
+      const dias = (MONETIZACAO_CONFIG.popupPixIntervaloDias || 7) * 86400000;
+      if (lastTs && Date.now() - lastTs < dias) return false;
+    } catch {}
+    return true;
+  }
+
+  function mostrarToast(texto) {
+    const old = document.getElementById('vstm-toast-msg');
+    if (old) old.remove();
+    const el = document.createElement('div');
+    el.id = 'vstm-toast-msg';
+    el.textContent = texto;
+    el.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0d7a5f;color:#fff;padding:10px 18px;border-radius:999px;font-size:0.84rem;font-weight:700;z-index:100002;box-shadow:0 8px 24px rgba(0,0,0,0.22);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;';
+    document.body.appendChild(el);
+    setTimeout(() => { el.remove(); }, 3400);
+  }
+
   function renderPixModal() {
+    const ehConvite = Boolean(state.modalPixEhConvite);
     return `
       <div class="vstm-modal-backdrop" id="vstm-modal-backdrop">
         <div class="vstm-modal" role="dialog" aria-modal="true" style="max-width:460px;">
           <div class="vstm-modal-header">
             <div>
-              <h3 style="margin:0;font-size:1.08rem;color:#fff;">Apoie o Vereadores em Dados</h3>
+              <h3 style="margin:0;font-size:1.08rem;color:#fff;">${ehConvite ? 'Este painel está te ajudando?' : 'Apoie o Vereadores em Dados'}</h3>
               <div style="font-size:0.79rem;color:rgba(255,255,255,0.86);margin-top:2px;">
                 Contribuição voluntária via PIX (valor livre)
               </div>
@@ -2883,7 +2912,10 @@
           </div>
           <div class="vstm-modal-body">
             <p style="margin:0 0 12px;font-size:0.84rem;color:var(--vstm-text);">
-              Este painel é <strong>100% gratuito, independente e sem vínculo partidário</strong>. Qualquer valor ajuda a manter o domínio, a automação diária e novas análises públicas em Santarém-PA.
+              ${ehConvite
+                ? 'O <strong>Vereadores em Dados</strong> é 100% gratuito, independente e sem vínculo partidário. Se está ajudando você a acompanhar Santarém-PA, um café via PIX ajuda a manter tudo no ar.'
+                : 'Este painel é <strong>100% gratuito, independente e sem vínculo partidário</strong>. Qualquer valor ajuda a manter o domínio, a automação diária e novas análises públicas em Santarém-PA.'
+              }
             </p>
             <div style="background:var(--vstm-bg);border:1px solid var(--vstm-border);border-radius:12px;padding:14px;text-align:center;margin-bottom:14px;">
               <div style="display:inline-block;background:#fff;padding:10px;border-radius:10px;border:1px solid #d3e1ee;margin-bottom:10px;">
@@ -2902,6 +2934,7 @@
               <button type="button" id="vstm-copy-pix" class="vstm-btn" style="background:var(--vstm-green);border-color:var(--vstm-green);">Copiar chave</button>
               <button type="button" id="vstm-copy-pix-brcode" class="vstm-btn vstm-btn-outline">PIX Copia e Cola</button>
             </div>
+            ${ehConvite ? `<button type="button" id="vstm-pix-agora-nao" style="width:100%;margin-top:8px;padding:8px;background:transparent;border:none;color:var(--vstm-muted);font-size:0.8rem;font-weight:600;cursor:pointer;font-family:inherit;">Agora não, obrigado</button>` : ''}
           </div>
         </div>
       </div>
@@ -4276,6 +4309,7 @@
     }
     const basic = state.resumo.vereadores.find((x) => x.id === Number(id));
     if (!basic) return;
+    state.fichasAbertasSessao += 1;
     state.modalTab = 'proposicoes';
     state.modalBuscaProp = '';
     state.modalAnoProp = '';
@@ -5114,6 +5148,7 @@
           const acao = state.acaoPendenteGate;
           state.modalGateAberto = false;
           state.acaoPendenteGate = null;
+          mostrarToast('\u2713 Acesso liberado! Obrigado por se cadastrar.');
           if (acao) {
             executarAcaoGate(acao);
           } else {
@@ -5126,30 +5161,36 @@
       });
     }
 
+    function fecharModais() {
+      const estavaNaFicha = Boolean(state.modalVereador);
+      state.modalVereador = null;
+      state.modalPLsAberto = false;
+      state.modalHistoricoAberto = false;
+      state.modalPixAberto = false;
+      state.modalPixEhConvite = false;
+      state.modalGateAberto = false;
+      state.acaoPendenteGate = null;
+      if (estavaNaFicha && podeMostrarPopupPix()) {
+        try { localStorage.setItem('vstm_pix_popup_ts', String(Date.now())); } catch {}
+        state.modalPixEhConvite = true;
+        state.modalPixAberto = true;
+      }
+      render();
+    }
+
+    const pixAgoraNao = modalRoot.querySelector('#vstm-pix-agora-nao');
+    if (pixAgoraNao) {
+      pixAgoraNao.addEventListener('click', fecharModais);
+    }
+
     const closeBtn = modalRoot.querySelector('#vstm-modal-close');
     if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        state.modalVereador = null;
-        state.modalPLsAberto = false;
-        state.modalHistoricoAberto = false;
-        state.modalPixAberto = false;
-        state.modalGateAberto = false;
-        state.acaoPendenteGate = null;
-        render();
-      });
+      closeBtn.addEventListener('click', fecharModais);
     }
     const backdrop = modalRoot.querySelector('#vstm-modal-backdrop');
     if (backdrop) {
       backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) {
-          state.modalVereador = null;
-          state.modalPLsAberto = false;
-          state.modalHistoricoAberto = false;
-          state.modalPixAberto = false;
-          state.modalGateAberto = false;
-          state.acaoPendenteGate = null;
-          render();
-        }
+        if (e.target === backdrop) fecharModais();
       });
     }
 
