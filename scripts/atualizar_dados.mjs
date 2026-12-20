@@ -502,6 +502,20 @@ async function main() {
       votos: v.votos.sort((a, b) => a.nome_parlamentar.localeCompare(b.nome_parlamentar, 'pt-BR'))
     }));
 
+  // Enriquece cada votação nominal com materia_id, link oficial no SAPL, ementa e PDF
+  for (const vn of votacoesNominais) {
+    try {
+      const rv = await fetchJson(`${SAPL_API}/sessao/registrovotacao/${vn.votacao_id}/`);
+      if (rv?.materia) {
+        vn.materia_id = rv.materia;
+        vn.sapl_url = `${SAPL_WEB}/materia/${rv.materia}`;
+        const mat = await fetchJson(`${SAPL_API}/materia/materialegislativa/${rv.materia}/`);
+        if (mat?.ementa) vn.ementa = String(mat.ementa).trim();
+        if (mat?.texto_original) vn.pdf_url = toHttps(mat.texto_original);
+      }
+    } catch {}
+  }
+
   // 6. Monta resumo por vereador + arquivos individuais
   const vereadoresResumo = [];
 
