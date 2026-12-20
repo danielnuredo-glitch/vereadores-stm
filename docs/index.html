@@ -2826,6 +2826,9 @@
     if (!acao) return;
     if (acao.tipo === 'vereador') {
       openVereador(acao.id, true);
+    } else if (acao.tipo === 'expandir_card') {
+      state.cardExpandidoId = acao.id;
+      render();
     } else if (acao.tipo === 'tab') {
       state.tab = acao.tab;
       if (state.tab === 'bairros') ensureBairrosLoaded();
@@ -4957,6 +4960,10 @@
     root.querySelectorAll('[data-toggle-card]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = Number(btn.getAttribute('data-toggle-card'));
+        if (state.cardExpandidoId !== id && MONETIZACAO_CONFIG.exigirEmailModo === 'ficha' && !emailJaLiberado()) {
+          exigirEmailOuExecutar({ tipo: 'expandir_card', id });
+          return;
+        }
         state.cardExpandidoId = state.cardExpandidoId === id ? null : id;
         render();
       });
