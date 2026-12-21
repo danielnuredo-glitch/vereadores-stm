@@ -15,27 +15,7 @@
         "diarias": 0,
         "duodecimo_meses": 0
       },
-      "detalhes": [
-        "Portais oficiais verificados automaticamente. Histórico corrigido — a partir da próxima verificação diária, cada nova proposição, sessão, lei sancionada ou gasto aparecerá com a contagem real."
-      ]
-    },
-    {
-      "data_iso": "2026-12-16T13:36:40.749Z",
-      "data_br": "16/12/2026, 10:36",
-      "total_novidades": 0,
-      "deltas": {
-        "proposicoes": 0,
-        "sessoes": 0,
-        "viraram_lei": 0,
-        "votacoes": 0,
-        "contratos": 0,
-        "licitacoes": 0,
-        "diarias": 0,
-        "duodecimo_meses": 0
-      },
-      "detalhes": [
-        "Base conferida e sincronizada com os dados oficiais do SAPL e Câmara em Dados."
-      ]
+      "detalhes": []
     }
   ]
 }
