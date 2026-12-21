@@ -2529,8 +2529,8 @@
     async function ping(isFirstHit) {
       try {
         const hitParam = isFirstHit ? '1' : '0';
-        const url = `${MONETIZACAO_CONFIG.boletimEndpointUrl}?action=ping&sid=${encodeURIComponent(sid)}&hit=${hitParam}&page=vereadores-em-dados`;
-        const res = await fetch(url, { cache: 'no-cache' });
+        const url = `${MONETIZACAO_CONFIG.boletimEndpointUrl}?action=ping&uid=${encodeURIComponent(sid)}&hit=${hitParam}&page=vereadores-em-dados`;
+        const res = await fetch(url);
         if (!res.ok) return;
         const data = await res.json();
         if (data && data.ok) {
