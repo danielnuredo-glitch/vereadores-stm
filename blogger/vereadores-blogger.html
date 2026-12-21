@@ -4444,7 +4444,7 @@
               const detalhes = Array.isArray(item.detalhes) ? item.detalhes : [];
               return `
                 <div class="vstm-cl-card ${tot > 0 ? 'has-news' : ''}">
-                  <div class="vstm-cl-head">
+                  <div class="vstm-cl-head" style="${!pills.length && !detalhes.length ? 'margin-bottom:0;' : ''}">
                     <strong style="color:var(--vstm-navy);font-size:0.92rem;">${esc(item.data_br)}</strong>
                     <span class="vstm-pill ${tot > 0 ? 'vstm-pill-green' : ''}">
                       ${tot > 0 ? `+${fmtInt(tot)} ${tot === 1 ? 'novidade' : 'novidades'}` : 'Sem novidades'}
@@ -4455,11 +4455,7 @@
                     <ul class="vstm-cl-list">
                       ${detalhes.map((txt) => `<li>${esc(txt)}</li>`).join('')}
                     </ul>
-                  ` : `
-                    <p style="margin:0;font-size:0.83rem;color:var(--vstm-muted);">
-                      Portais oficiais verificados automaticamente. Nenhum novo registro publicado pela Câmara neste dia.
-                    </p>
-                  `}
+                  ` : ''}
                 </div>
               `;
             }).join('')}
