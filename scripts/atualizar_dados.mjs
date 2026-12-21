@@ -1063,7 +1063,7 @@ async function main() {
       detalhes
     };
     changelog.atualizado_em_br = resumoFinal.atualizado_em_br;
-    changelog.historico = [entry, ...changelog.historico].slice(0, 15);
+    changelog.historico = [entry, ...changelog.historico].slice(0, 3);
     await fs.writeFile(changelogPath, JSON.stringify(changelog, null, 2), 'utf8');
   } catch (err) {
     console.warn('Aviso ao gravar changelog.json:', err.message);
