@@ -4416,7 +4416,7 @@
   }
 
   function renderHistoricoModal() {
-    const lista = state.changelog?.historico || [];
+    const lista = (state.changelog?.historico || []).slice(0, 3);
     return `
       <div class="vstm-modal-backdrop" id="vstm-modal-backdrop">
         <div class="vstm-modal" role="dialog" aria-modal="true" style="max-width:680px;">
