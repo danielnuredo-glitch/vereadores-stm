@@ -763,6 +763,12 @@ async function main() {
     vereadores: vereadoresResumo
   };
 
+  // Lê o resumo anterior ANTES de gravar o novo (necessário para o histórico real de mudanças)
+  let prevResumoSnapshot = null;
+  try {
+    prevResumoSnapshot = JSON.parse(await fs.readFile(path.join(OUT_DIR, 'resumo.json'), 'utf8'));
+  } catch {}
+
   await fs.writeFile(
     path.join(OUT_DIR, 'resumo.json'),
     JSON.stringify(resumoFinal, null, 2),
@@ -999,13 +1005,9 @@ async function main() {
 
   // Gera histórico automático de atualizações (docs/data/changelog.json)
   try {
-    const prevResumoPath = path.join(OUT_DIR, 'resumo.json');
     const changelogPath = path.join(OUT_DIR, 'changelog.json');
-    let prevResumo = null;
+    const prevResumo = prevResumoSnapshot;
     let changelog = { atualizado_em_br: resumoFinal.atualizado_em_br, historico: [] };
-    try {
-      prevResumo = JSON.parse(await fs.readFile(prevResumoPath, 'utf8'));
-    } catch {}
     try {
       const prevCl = JSON.parse(await fs.readFile(changelogPath, 'utf8'));
       if (Array.isArray(prevCl?.historico)) changelog.historico = prevCl.historico;
