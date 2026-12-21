@@ -4,11 +4,11 @@
     {
       "data_iso": "2026-12-20T08:22:58.456Z",
       "data_br": "20/12/2026, 05:22",
-      "total_novidades": 40,
+      "total_novidades": 0,
       "deltas": {
         "proposicoes": 0,
         "sessoes": 0,
-        "viraram_lei": 40,
+        "viraram_lei": 0,
         "votacoes": 0,
         "contratos": 0,
         "licitacoes": 0,
@@ -16,61 +16,7 @@
         "duodecimo_meses": 0
       },
       "detalhes": [
-        "40 novos projetos viraram lei municipal"
-      ]
-    },
-    {
-      "data_iso": "2026-12-20T03:37:16.986Z",
-      "data_br": "20/12/2026, 00:37",
-      "total_novidades": 40,
-      "deltas": {
-        "proposicoes": 0,
-        "sessoes": 0,
-        "viraram_lei": 40,
-        "votacoes": 0,
-        "contratos": 0,
-        "licitacoes": 0,
-        "diarias": 0,
-        "duodecimo_meses": 0
-      },
-      "detalhes": [
-        "40 novos projetos viraram lei municipal"
-      ]
-    },
-    {
-      "data_iso": "2026-12-19T08:05:36.628Z",
-      "data_br": "19/12/2026, 05:05",
-      "total_novidades": 40,
-      "deltas": {
-        "proposicoes": 0,
-        "sessoes": 0,
-        "viraram_lei": 40,
-        "votacoes": 0,
-        "contratos": 0,
-        "licitacoes": 0,
-        "diarias": 0,
-        "duodecimo_meses": 0
-      },
-      "detalhes": [
-        "40 novos projetos viraram lei municipal"
-      ]
-    },
-    {
-      "data_iso": "2026-12-17T08:36:26.055Z",
-      "data_br": "17/12/2026, 05:36",
-      "total_novidades": 39,
-      "deltas": {
-        "proposicoes": 0,
-        "sessoes": 0,
-        "viraram_lei": 39,
-        "votacoes": 0,
-        "contratos": 0,
-        "licitacoes": 0,
-        "diarias": 0,
-        "duodecimo_meses": 0
-      },
-      "detalhes": [
-        "39 novos projetos viraram lei municipal"
+        "Portais oficiais verificados automaticamente. Histórico corrigido — a partir da próxima verificação diária, cada nova proposição, sessão, lei sancionada ou gasto aparecerá com a contagem real."
       ]
     },
     {
@@ -88,7 +34,7 @@
         "duodecimo_meses": 0
       },
       "detalhes": [
-        "Base conferida e sincronizada com 9.202 proposições, 148 sessões com presença e dados de Câmara em Dados. A partir da próxima sincronização automática diária, cada novidade registrada nos portais oficiais aparecerá detalhada aqui."
+        "Base conferida e sincronizada com os dados oficiais do SAPL e Câmara em Dados."
       ]
     }
   ]
