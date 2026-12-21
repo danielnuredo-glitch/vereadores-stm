@@ -3084,6 +3084,34 @@
     } catch {}
   }
 
+  function toggleMonitorarTopico(key, nome, categoria) {
+    const lista = getMonitorados();
+    const email = getEmailUsuario();
+    const exists = lista.some((x) => String(x.id) === String(key));
+    const fakeV = { id: key, nome_parlamentar: nome, partido_sigla: categoria };
+    if (exists) {
+      salvarMonitoradosLocal(lista.filter((x) => String(x.id) !== String(key)));
+      enviarMonitoramentoServidor('remove', email || 'nao-informado', fakeV);
+      mostrarToast(`Você deixou de monitorar: ${nome}.`);
+      render();
+      return;
+    }
+    if (!email) {
+      state.modalMonitorarVereador = fakeV;
+      render();
+      return;
+    }
+    lista.push({ id: key, nome, partido: categoria });
+    salvarMonitoradosLocal(lista);
+    enviarMonitoramentoServidor('add', email, fakeV);
+    mostrarToast(`\u2713 Alertas ativados para ${nome}!`);
+    render();
+  }
+
+  function isMonitorandoTopico(key) {
+    return getMonitorados().some((x) => String(x.id) === String(key));
+  }
+
   function toggleMonitorarVereador(id) {
     const v = state.resumo?.vereadores?.find((x) => Number(x.id) === Number(id));
     if (!v) return;
@@ -3498,8 +3526,15 @@
 
     return `
       ${subTabsHtml}
-      <div class="vstm-notice" style="background:var(--vstm-bg);border-color:var(--vstm-border);color:var(--vstm-muted);font-size:0.8rem;">
-        <strong>O que entra nesta busca:</strong> todos os <strong>${fmtInt(state.pedidosBairros.length)}</strong> registros únicos de <em>Pedidos de melhoria nos bairros</em> + <em>Perguntas e cobranças</em> (descontando coautorias duplicadas — por isso o total difere dos ${fmtInt(state.resumo.totais.proposicoes_por_grupo?.melhorias_bairros || 0)} pedidos individuais somados por vereador).
+      <div class="vstm-notice" style="background:var(--vstm-bg);border-color:var(--vstm-border);color:var(--vstm-muted);font-size:0.8rem;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span><strong>O que entra nesta busca:</strong> todos os <strong>${fmtInt(state.pedidosBairros.length)}</strong> registros únicos de <em>Pedidos de melhoria nos bairros</em> + <em>Perguntas e cobranças</em> (descontando coautorias duplicadas \u2014 por isso o total difere dos ${fmtInt(state.resumo.totais.proposicoes_por_grupo?.melhorias_bairros || 0)} pedidos individuais somados por vereador).</span>
+        ${(() => {
+          const termo = (state.bairroQuery || '').trim();
+          const key = termo ? `bairro:${normBusca(termo)}` : 'tema:bairros';
+          const lbl = termo ? `Bairro: ${termo}` : 'Pedidos nos bairros';
+          const ativo = isMonitorandoTopico(key);
+          return `<button type="button" class="vstm-mon-btn ${ativo ? 'is-active' : ''}" data-monitorar-topico="${esc(key)}" data-monitorar-nome="${esc(lbl)}" data-monitorar-cat="Bairros e Ruas">${ativo ? '\u2713 Monitorando' : `\ud83d\udc41 ${termo ? `Monitorar "${esc(termo)}"` : 'Monitorar bairros'}`}</button>`;
+        })()}
       </div>
 
       ${!qNorm && topBairros.length > 0 ? `
@@ -4045,6 +4080,13 @@
     const visiveis = listaItens.slice(0, state.gestaoLimit);
 
     return `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <span style="font-size:0.84rem;color:var(--vstm-muted);">Acompanhe contratos, licitações, diárias e duodécimo da Câmara de Santarém.</span>
+        ${(() => {
+          const ativo = isMonitorandoTopico('tema:gastos');
+          return `<button type="button" class="vstm-mon-btn ${ativo ? 'is-active' : ''}" data-monitorar-topico="tema:gastos" data-monitorar-nome="Gastos da Câmara (Contratos/Diárias)" data-monitorar-cat="Transparência">${ativo ? '\u2713 Monitorando gastos' : '\ud83d\udc41 Monitorar gastos'}</button>`;
+        })()}
+      </div>
       <div class="vstm-gkpis">
         <div class="vstm-gkpi" style="border-top-color:#2563eb;">
           <div class="vstm-gkpi-head">
@@ -4271,8 +4313,12 @@
 
   function renderVotacoesTab() {
     return `
-      <div class="vstm-notice">
-        <strong>Nota de transparência:</strong> ${esc(state.resumo.nota_transparencia)}
+      <div class="vstm-notice" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span><strong>Nota de transparência:</strong> ${esc(state.resumo.nota_transparencia)}</span>
+        ${(() => {
+          const ativo = isMonitorandoTopico('tema:leis');
+          return `<button type="button" class="vstm-mon-btn ${ativo ? 'is-active' : ''}" data-monitorar-topico="tema:leis" data-monitorar-nome="Novas Leis e Votações" data-monitorar-cat="Legislativo">${ativo ? '\u2713 Monitorando leis' : '\ud83d\udc41 Avisar sobre novas leis'}</button>`;
+        })()}
       </div>
       ${state.votacoes.length === 0 ? `<p>Nenhuma votação nominal registrada para a 20ª Legislatura.</p>` : state.votacoes.map((vn) => {
         const sim = vn.votos.filter((x) => (x.voto || '').toLowerCase() === 'sim').length;
@@ -5423,6 +5469,17 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         toggleMonitorarVereador(btn.getAttribute('data-monitorar-vereador'));
+      });
+    });
+
+    document.querySelectorAll('[data-monitorar-topico]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMonitorarTopico(
+          btn.getAttribute('data-monitorar-topico'),
+          btn.getAttribute('data-monitorar-nome'),
+          btn.getAttribute('data-monitorar-cat')
+        );
       });
     });
 
