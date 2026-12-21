@@ -1488,6 +1488,19 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-bar-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.69rem;
+    line-height: 1.1;
+    color: var(--vstm-muted);
+    margin-top: 1px;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-cc-bar-meta strong {
+    color: var(--vstm-green);
+    font-weight: 700;
+  }
   :is(#vstm-app, #vstm-modal-root) .vstm-cc-bar {
     height: 6px;
     background: #e2e8f0;
@@ -1518,6 +1531,9 @@
   }
   body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-cc-name {
     color: #f1f5f9;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-cc-bar-meta strong {
+    color: #34d399;
   }
   body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-cc-bar {
     background: #334155;
@@ -3058,11 +3074,15 @@
                       <span class="vstm-cc-name">${esc(v.nome_parlamentar)}</span>
                       <span class="vstm-pill" style="padding:1px 7px;font-size:0.67rem;flex-shrink:0;">${esc(v.partido_sigla)}</span>
                     </span>
+                    <span class="vstm-cc-bar-meta">
+                      <span>Presença</span>
+                      <strong>${fmtPct(pres.taxa_presenca_pct)}</strong>
+                    </span>
                     <span class="vstm-cc-bar">
                       <span class="vstm-cc-bar-fill" style="display:block;width:${Math.min(100, pres.taxa_presenca_pct)}%;"></span>
                     </span>
                     <span class="vstm-cc-stats">
-                      ${fmtInt(pp.total)} propostas \u2022 ${fmtPct(pres.taxa_presenca_pct)} presença${vl > 0 ? ` \u2022 ${fmtInt(vl)} ${vl === 1 ? 'lei' : 'leis'}` : ''}${!v.ativo ? ' \u2022 Licenciado' : ''}
+                      ${fmtInt(pp.total)} propostas${vl > 0 ? ` \u00b7 <strong style="color:var(--vstm-green);font-weight:700;">${fmtInt(vl)} ${vl === 1 ? 'lei' : 'leis'}</strong>` : ''}${!v.ativo ? ' \u00b7 Licenciado' : ''}
                     </span>
                   </span>
                   <span class="vstm-cc-arrow" aria-hidden="true">\u25be</span>
