@@ -1,4 +1,4 @@
-name: Atualizar dados oficiais dos vereadores (SAPL Santarém)
+﻿name: Atualizar dados oficiais dos vereadores (SAPL Santarém)
 
 on:
   schedule:
@@ -23,8 +23,17 @@ jobs:
 
       - name: Coletar dados oficiais da API do SAPL e Gestão (Portal CR2)
         run: |
-          node scripts/atualizar_dados.mjs
-          node scripts/atualizar_gestao.mjs
+          for tentativa in 1 2 3; do
+            echo "Tentativa $tentativa de 3..."
+            if node scripts/atualizar_dados.mjs && node scripts/atualizar_gestao.mjs; then
+              exit 0
+            fi
+            if [ "$tentativa" -lt 3 ]; then
+              echo "Falha na coleta. Aguardando 5 minutos antes de tentar novamente..."
+              sleep 300
+            fi
+          done
+          exit 1
 
       - name: Publicar arquivos JSON atualizados
         run: |
