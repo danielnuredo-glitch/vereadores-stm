@@ -192,6 +192,27 @@
     background: rgba(11, 41, 70, 0.52);
     border-color: var(--vstm-gold);
   }
+  :is(#vstm-app, #vstm-modal-root) .vstm-badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(11, 41, 70, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28);
+    flex-shrink: 0;
+  }
   :is(#vstm-app, #vstm-modal-root) .vstm-kpis {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -2180,6 +2201,7 @@
     fichasAbertasSessao: 0,
     modalGateAberto: false,
     acaoPendenteGate: null,
+    acessosLive: null,
     changelog: null,
     modalTab: 'proposicoes',
     modalBuscaProp: '',
@@ -2418,6 +2440,8 @@
       state.votacoes = votacoesRes.ok ? await votacoesRes.json() : [];
       state.changelog = changelogRes && changelogRes.ok ? await changelogRes.json() : null;
 
+      iniciarContadorAcessos();
+
       // Inicializa comparador com os 2 vereadores com mais propostas
       const sorted = [...state.resumo.vereadores].sort((a, b) => b.proposicoes.total - a.proposicoes.total);
       state.compId1 = sorted[0]?.id || null;
@@ -2496,6 +2520,58 @@
     return list;
   }
 
+  function iniciarContadorAcessos() {
+    if (!MONETIZACAO_CONFIG.boletimEndpointUrl) return;
+    let sid = '';
+    try {
+      sid = sessionStorage.getItem('vstm_sid') || '';
+      if (!sid) {
+        sid = 'v' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        sessionStorage.setItem('vstm_sid', sid);
+      }
+    } catch {
+      sid = 'v' + Math.random().toString(36).slice(2, 10);
+    }
+
+    const jaContouSessao = (() => {
+      try { return sessionStorage.getItem('vstm_hit_ok') === '1'; } catch { return false; }
+    })();
+
+    async function ping(isFirstHit) {
+      try {
+        const hitParam = isFirstHit ? '1' : '0';
+        const url = `${MONETIZACAO_CONFIG.boletimEndpointUrl}?action=ping&sid=${encodeURIComponent(sid)}&hit=${hitParam}&page=vereadores-em-dados`;
+        const res = await fetch(url, { cache: 'no-cache' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok) {
+          state.acessosLive = data;
+          if (isFirstHit) {
+            try { sessionStorage.setItem('vstm_hit_ok', '1'); } catch {}
+          }
+          const slot = root.querySelector('#vstm-live-slot');
+          if (slot) slot.innerHTML = renderLivePillInner();
+        }
+      } catch {}
+    }
+
+    ping(!jaContouSessao);
+    setInterval(() => {
+      if (document.visibilityState === 'visible') ping(false);
+    }, 90000);
+  }
+
+  function renderLivePillInner() {
+    const lv = state.acessosLive;
+    if (!lv || !lv.visitas) return '';
+    const onl = Number(lv.online || 0);
+    const vis = Number(lv.visitas || 0);
+    const txt = onl >= 2
+      ? `<strong>${fmtInt(onl)}</strong> no site agora \u2022 <strong>${fmtInt(vis)}</strong> visitas`
+      : `<strong>${fmtInt(vis)}</strong> visitas${lv.desde ? ` desde ${esc(lv.desde)}` : ''}`;
+    return `<span class="vstm-badge-live" title="Acessos reais registrados nesta página"><span class="vstm-live-dot"></span><span>${txt}</span></span>`;
+  }
+
   function renderHero() {
     const r = state.resumo;
     const t = r.totais;
@@ -2533,6 +2609,7 @@
                 <span style="opacity:0.65;">\u2022</span>
                 ${badgeExtra}
               </button>
+              <span id="vstm-live-slot">${renderLivePillInner()}</span>
             </div>
           </div>
         </div>
