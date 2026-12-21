@@ -1674,6 +1674,59 @@
     text-align: center;
   }
 
+  /* Botão Monitorar vereador (alertas por e-mail) */
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--vstm-border);
+    background: #fff;
+    color: var(--vstm-navy);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-btn:hover {
+    border-color: var(--vstm-navy);
+    background: #e1f0fd;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-btn.is-active {
+    background: var(--vstm-green-bg);
+    border-color: var(--vstm-green);
+    color: var(--vstm-green);
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-btn-hero {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  :is(#vstm-app, #vstm-modal-root) .vstm-mon-btn-hero.is-active {
+    background: #ffd11c;
+    border-color: #ffd11c;
+    color: #0b2946;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-btn {
+    background: #0f172a;
+    border-color: #475569;
+    color: #e2e8f0;
+  }
+  body.dark-mode :is(#vstm-app, #vstm-modal-root) .vstm-mon-btn.is-active {
+    background: rgba(13, 122, 95, 0.25);
+    border-color: #34d399;
+    color: #34d399;
+  }
+
   /* Blocos de Rentabilização Ética (Apoio Institucional, Versão PRO e PIX) */
   :is(#vstm-app, #vstm-modal-root) .vstm-mon-sponsor {
     background: var(--vstm-card);
@@ -2216,6 +2269,7 @@
     modalPixEhConvite: false,
     fichasAbertasSessao: 0,
     modalGateAberto: false,
+    modalMonitorarVereador: null,
     acaoPendenteGate: null,
     acessosLive: null,
     changelog: null,
@@ -2989,6 +3043,103 @@
     setTimeout(() => { el.remove(); }, 3400);
   }
 
+  function getEmailUsuario() {
+    try { return (localStorage.getItem('vstm_email_user') || '').trim(); } catch { return ''; }
+  }
+
+  function getMonitorados() {
+    try {
+      const arr = JSON.parse(localStorage.getItem('vstm_monitorados') || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+
+  function isMonitorando(id) {
+    const numId = Number(id);
+    return getMonitorados().some((x) => Number(x.id) === numId);
+  }
+
+  function salvarMonitoradosLocal(lista) {
+    try { localStorage.setItem('vstm_monitorados', JSON.stringify(lista)); } catch {}
+  }
+
+  async function enviarMonitoramentoServidor(acao, email, v) {
+    if (!MONETIZACAO_CONFIG.boletimEndpointUrl || !email || !v) return;
+    try {
+      await fetch(MONETIZACAO_CONFIG.boletimEndpointUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          tipo: 'monitorar',
+          acao,
+          email,
+          vereador_id: v.id,
+          vereador_nome: v.nome_parlamentar,
+          partido: v.partido_sigla || '',
+          origem: window.location.href,
+          data_br: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
+        })
+      });
+    } catch {}
+  }
+
+  function toggleMonitorarVereador(id) {
+    const v = state.resumo?.vereadores?.find((x) => Number(x.id) === Number(id));
+    if (!v) return;
+    const lista = getMonitorados();
+    const email = getEmailUsuario();
+    if (isMonitorando(v.id)) {
+      salvarMonitoradosLocal(lista.filter((x) => Number(x.id) !== Number(v.id)));
+      enviarMonitoramentoServidor('remove', email || 'nao-informado', v);
+      mostrarToast(`Você deixou de monitorar ${v.nome_parlamentar}.`);
+      render();
+      return;
+    }
+    if (!email) {
+      state.modalMonitorarVereador = v;
+      render();
+      return;
+    }
+    lista.push({ id: v.id, nome: v.nome_parlamentar, partido: v.partido_sigla || '' });
+    salvarMonitoradosLocal(lista);
+    enviarMonitoramentoServidor('add', email, v);
+    mostrarToast(`\u2713 Você agora monitora ${v.nome_parlamentar}!`);
+    render();
+  }
+
+  function renderMonitorarModal() {
+    const v = state.modalMonitorarVereador;
+    if (!v) return '';
+    return `
+      <div class="vstm-modal-backdrop" id="vstm-modal-backdrop">
+        <div class="vstm-modal" role="dialog" aria-modal="true" style="max-width:460px;">
+          <div class="vstm-modal-header">
+            <div>
+              <h3 style="margin:0;font-size:1.08rem;color:#fff;">Monitorar vereador</h3>
+              <div style="font-size:0.79rem;color:rgba(255,255,255,0.88);margin-top:2px;">
+                ${esc(v.nome_parlamentar)} (${esc(v.partido_sigla || '')})
+              </div>
+            </div>
+            <button class="vstm-modal-close" id="vstm-modal-close" aria-label="Fechar">×</button>
+          </div>
+          <div class="vstm-modal-body">
+            <p style="margin:0 0 14px;font-size:0.86rem;color:var(--vstm-text);line-height:1.5;">
+              Deixe seu e-mail <strong>1 única vez</strong> para receber um aviso automático sempre que <strong>${esc(v.nome_parlamentar)}</strong> tiver nova proposta, lei sancionada ou mudança registrada.
+            </p>
+            <form id="vstm-mon-form" style="display:flex;flex-direction:column;gap:10px;margin:0;">
+              <input id="vstm-mon-email" class="vstm-input" type="email" required placeholder="Digite seu melhor e-mail..." autocomplete="email" style="flex:none;width:100%;height:44px;padding:10px 13px;font-size:0.9rem;" />
+              <button type="submit" id="vstm-mon-submit" class="vstm-btn" style="padding:11px 14px;font-size:0.9rem;background:var(--vstm-green);border-color:var(--vstm-green);">Ativar alertas gratuitos \u2192</button>
+            </form>
+            <div style="margin-top:10px;font-size:0.75rem;color:var(--vstm-muted);text-align:center;">
+              100% gratuito \u2022 Sem senha \u2022 Depois você pode monitorar outros com 1 clique
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderPixModal() {
     const ehConvite = Boolean(state.modalPixEhConvite);
     return `
@@ -3120,7 +3271,12 @@
                 </button>
 
                 <div>
-                  <div class="vstm-card-sec-title">Presença em Plenário</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                    <div class="vstm-card-sec-title" style="margin:0;">Presença em Plenário</div>
+                    <button type="button" class="vstm-mon-btn ${isMonitorando(v.id) ? 'is-active' : ''}" data-monitorar-vereador="${v.id}" title="${isMonitorando(v.id) ? 'Clique para deixar de monitorar' : 'Receber alerta por e-mail quando houver novidade deste vereador'}">
+                      ${isMonitorando(v.id) ? '\u2713 Monitorando' : '\ud83d\udc41 Monitorar'}
+                    </button>
+                  </div>
                   <div class="vstm-donut-row">
                     ${renderDonutSvg(pres.presencas_efetivas, pres.faltas_justificadas, pres.faltas_nao_justificadas, pres.sessoes_elegiveis, pres.taxa_presenca_pct)}
                     <div class="vstm-donut-info">
@@ -4366,6 +4522,9 @@
                 ${esc(v.nome_completo)}${v.votos_2024 ? ` • ${fmtInt(v.votos_2024)} votos em 2024 (TSE)` : ''} • <a href="${esc(v.sapl_url)}" target="_blank" rel="noopener" style="color:#93c5fd;">Perfil oficial no SAPL ↗</a>
               </div>
               <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button type="button" class="vstm-mon-btn-hero ${isMonitorando(v.id) ? 'is-active' : ''}" data-monitorar-vereador="${v.id}">
+                  ${isMonitorando(v.id) ? '\u2713 Monitorando' : '\ud83d\udc41 Monitorar'}
+                </button>
                 <button type="button" id="vstm-download-card-png" style="background:#0d7a5f;border:none;color:#fff;cursor:pointer;padding:5px 11px;border-radius:7px;font-size:0.78rem;font-weight:600;">📷 Baixar card (PNG)</button>
                 <button type="button" id="vstm-copy-ver-link" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);color:#fff;cursor:pointer;padding:5px 11px;border-radius:7px;font-size:0.78rem;font-weight:600;">🔗 Copiar link da ficha</button>
               </div>
@@ -4520,14 +4679,16 @@
     `;
     hideTooltip();
     const deveBloquearEntrada = MONETIZACAO_CONFIG.exigirEmailModo === 'entrada' && !emailJaLiberado();
-    modalRoot.innerHTML = (state.modalGateAberto || deveBloquearEntrada)
-      ? renderGateModal()
-      : (state.modalPixAberto
-          ? renderPixModal()
-          : (state.modalHistoricoAberto
-              ? renderHistoricoModal()
-              : (state.modalPLsAberto ? renderPLsModal() : renderModal())));
-    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto || state.modalHistoricoAberto || state.modalPixAberto || state.modalGateAberto || deveBloquearEntrada) ? 'hidden' : '';
+    modalRoot.innerHTML = state.modalMonitorarVereador
+      ? renderMonitorarModal()
+      : ((state.modalGateAberto || deveBloquearEntrada)
+          ? renderGateModal()
+          : (state.modalPixAberto
+              ? renderPixModal()
+              : (state.modalHistoricoAberto
+                  ? renderHistoricoModal()
+                  : (state.modalPLsAberto ? renderPLsModal() : renderModal()))));
+    document.body.style.overflow = (state.modalVereador || state.modalPLsAberto || state.modalHistoricoAberto || state.modalPixAberto || state.modalGateAberto || state.modalMonitorarVereador || deveBloquearEntrada) ? 'hidden' : '';
     bindEvents();
   }
 
@@ -5138,7 +5299,10 @@
               })
             });
           }
-          try { localStorage.setItem('vstm_boletim_ok', '1'); } catch {}
+          try {
+            localStorage.setItem('vstm_boletim_ok', '1');
+            localStorage.setItem('vstm_email_user', email);
+          } catch {}
           render();
         } catch {
           if (btn) { btn.disabled = false; btn.textContent = 'Quero receber \u2192'; }
@@ -5237,6 +5401,7 @@
           try {
             localStorage.setItem('vstm_email_ok', '1');
             localStorage.setItem('vstm_boletim_ok', '1');
+            localStorage.setItem('vstm_email_user', email);
           } catch {}
           const acao = state.acaoPendenteGate;
           state.modalGateAberto = false;
@@ -5254,6 +5419,40 @@
       });
     }
 
+    document.querySelectorAll('[data-monitorar-vereador]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMonitorarVereador(btn.getAttribute('data-monitorar-vereador'));
+      });
+    });
+
+    const monForm = modalRoot.querySelector('#vstm-mon-form');
+    if (monForm) {
+      monForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = modalRoot.querySelector('#vstm-mon-email');
+        const btn = modalRoot.querySelector('#vstm-mon-submit');
+        const email = (input?.value || '').trim();
+        const v = state.modalMonitorarVereador;
+        if (!email || !email.includes('@') || !v) return;
+        if (btn) { btn.disabled = true; btn.textContent = 'Ativando...'; }
+        try {
+          localStorage.setItem('vstm_email_user', email);
+          localStorage.setItem('vstm_email_ok', '1');
+          localStorage.setItem('vstm_boletim_ok', '1');
+        } catch {}
+        const lista = getMonitorados();
+        if (!lista.some((x) => Number(x.id) === Number(v.id))) {
+          lista.push({ id: v.id, nome: v.nome_parlamentar, partido: v.partido_sigla || '' });
+          salvarMonitoradosLocal(lista);
+        }
+        await enviarMonitoramentoServidor('add', email, v);
+        state.modalMonitorarVereador = null;
+        mostrarToast(`\u2713 Alertas ativados para ${v.nome_parlamentar}!`);
+        render();
+      });
+    }
+
     function fecharModais() {
       const estavaNaFicha = Boolean(state.modalVereador);
       state.modalVereador = null;
@@ -5262,6 +5461,7 @@
       state.modalPixAberto = false;
       state.modalPixEhConvite = false;
       state.modalGateAberto = false;
+      state.modalMonitorarVereador = null;
       state.acaoPendenteGate = null;
       if (estavaNaFicha && podeMostrarPopupPix()) {
         try { localStorage.setItem('vstm_pix_popup_ts', String(Date.now())); } catch {}
