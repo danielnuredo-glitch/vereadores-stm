@@ -1,6 +1,6 @@
 {
-  "atualizado_em_iso": "2026-12-20T08:23:01.534Z",
-  "atualizado_em_br": "20/12/2026, 05:23",
+  "atualizado_em_iso": "2026-12-22T09:09:32.696Z",
+  "atualizado_em_br": "22/12/2026, 06:09",
   "periodo": "2025–2026",
   "fontes": {
     "portal_cr2": "https://www.portalcr2.com.br/entidade/cm-santarem",
@@ -4334,41 +4334,41 @@
     }
   ],
   "mesa_diretora": {
-    "descricao": "Mesa da 2º (2026 - 2026) (Atual) sessao da 20ª (2025 - 2028) (Atual) Legislatura",
+    "descricao": "Mesa Diretora 2028",
     "membros": [
-      {
-        "parlamentar_id": 97,
-        "nome": "JANDEILSON",
-        "cargo": "Presidente"
-      },
       {
         "parlamentar_id": 6,
         "nome": "GERLANDE CASTRO",
+        "cargo": "Presidente"
+      },
+      {
+        "parlamentar_id": 110,
+        "nome": "ALEXANDRE MADURO",
         "cargo": "1º Vice-Presidente"
       },
       {
-        "parlamentar_id": 91,
-        "nome": "ALAÉRCIO CARDOSO",
+        "parlamentar_id": 180,
+        "nome": "RENILSON VINTE",
         "cargo": "2º Vice-Presidente"
+      },
+      {
+        "parlamentar_id": 116,
+        "nome": "ENF. MURILO TOLENTINO",
+        "cargo": "2º Secretário"
       },
       {
         "parlamentar_id": 184,
         "nome": "ENFERMEIRO JOZIEL",
-        "cargo": "2º Secretário"
-      },
-      {
-        "parlamentar_id": 181,
-        "nome": "URIAS PINGARILHO",
         "cargo": "3º Secretário"
       },
       {
-        "parlamentar_id": 108,
-        "nome": "ENFª. ALBA LEAL",
+        "parlamentar_id": 97,
+        "nome": "JANDEILSON",
         "cargo": "1º Secretário"
       },
       {
-        "parlamentar_id": 185,
-        "nome": "ELITA BELTRÃO",
+        "parlamentar_id": 187,
+        "nome": "BARBARA MATOS",
         "cargo": "4º Secretário"
       }
     ]

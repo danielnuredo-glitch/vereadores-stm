@@ -1,6 +1,25 @@
 {
-  "atualizado_em_br": "20/12/2026, 05:22",
+  "atualizado_em_br": "22/12/2026, 06:09",
   "historico": [
+    {
+      "data_iso": "2026-12-22T09:09:29.643Z",
+      "data_br": "22/12/2026, 06:09",
+      "total_novidades": 2,
+      "deltas": {
+        "proposicoes": 1,
+        "sessoes": 1,
+        "viraram_lei": 0,
+        "votacoes": 0,
+        "contratos": 0,
+        "licitacoes": 0,
+        "diarias": 0,
+        "duodecimo_meses": 0
+      },
+      "detalhes": [
+        "1 nova proposição registrada (ELIELTON LIRA +1)",
+        "1 nova sessão plenária com presença registrada"
+      ]
+    },
     {
       "data_iso": "2026-12-20T08:22:58.456Z",
       "data_br": "20/12/2026, 05:22",
