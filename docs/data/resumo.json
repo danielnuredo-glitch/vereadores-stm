@@ -1,6 +1,6 @@
 {
-  "atualizado_em_iso": "2026-12-22T09:09:29.643Z",
-  "atualizado_em_br": "22/12/2026, 06:09",
+  "atualizado_em_iso": "2026-12-23T08:55:50.695Z",
+  "atualizado_em_br": "23/12/2026, 05:55",
   "fonte": {
     "nome": "SAPL - Câmara Municipal de Santarém-PA",
     "url": "https://sapl.santarem.pa.leg.br",
@@ -26,13 +26,13 @@
       "2025": 86,
       "2026": 71
     },
-    "materias_camara_total": 10150,
+    "materias_camara_total": 10154,
     "votacoes_nominais_20a": 9,
     "proposicoes_por_grupo": {
-      "melhorias_bairros": 7768,
-      "perguntas_cobrancas": 427,
+      "melhorias_bairros": 7769,
+      "perguntas_cobrancas": 428,
       "homenagens": 633,
-      "propostas_lei": 389,
+      "propostas_lei": 390,
       "outros": 32
     }
   },
@@ -78,19 +78,19 @@
         }
       },
       "proposicoes": {
-        "total": 460,
+        "total": 462,
         "viraram_lei": 10,
         "homenagens_sancionadas": 7,
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 228,
-          "2026": 232
+          "2026": 234
         },
         "por_grupo": {
-          "melhorias_bairros": 362,
+          "melhorias_bairros": 363,
           "perguntas_cobrancas": 15,
           "homenagens": 45,
-          "propostas_lei": 33,
+          "propostas_lei": 34,
           "outros": 5
         },
         "por_ano_grupo": {
@@ -102,10 +102,10 @@
             "outros": 0
           },
           "2026": {
-            "melhorias_bairros": 190,
+            "melhorias_bairros": 191,
             "perguntas_cobrancas": 4,
             "homenagens": 17,
-            "propostas_lei": 16,
+            "propostas_lei": 17,
             "outros": 5
           }
         },
@@ -113,7 +113,7 @@
           {
             "sigla": "IND",
             "descricao": "Indicação",
-            "total": 211
+            "total": 212
           },
           {
             "sigla": "REQ",
@@ -121,14 +121,14 @@
             "total": 156
           },
           {
-            "sigla": "MOC",
-            "descricao": "Moção",
+            "sigla": "PLO",
+            "descricao": "Projeto de Lei Ordinária",
             "total": 37
           },
           {
-            "sigla": "PLO",
-            "descricao": "Projeto de Lei Ordinária",
-            "total": 36
+            "sigla": "MOC",
+            "descricao": "Moção",
+            "total": 37
           },
           {
             "sigla": "PED",
@@ -690,7 +690,7 @@
       "proposicoes": {
         "total": 289,
         "viraram_lei": 0,
-        "homenagens_sancionadas": 5,
+        "homenagens_sancionadas": 6,
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 167,
@@ -937,17 +937,17 @@
         }
       },
       "proposicoes": {
-        "total": 533,
+        "total": 534,
         "viraram_lei": 3,
         "homenagens_sancionadas": 3,
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 384,
-          "2026": 149
+          "2026": 150
         },
         "por_grupo": {
           "melhorias_bairros": 457,
-          "perguntas_cobrancas": 41,
+          "perguntas_cobrancas": 42,
           "homenagens": 17,
           "propostas_lei": 17,
           "outros": 1
@@ -962,7 +962,7 @@
           },
           "2026": {
             "melhorias_bairros": 111,
-            "perguntas_cobrancas": 21,
+            "perguntas_cobrancas": 22,
             "homenagens": 9,
             "propostas_lei": 7,
             "outros": 1
@@ -982,7 +982,7 @@
           {
             "sigla": "PED",
             "descricao": "Pedido de Informações",
-            "total": 35
+            "total": 36
           },
           {
             "sigla": "PLO",
@@ -1282,8 +1282,8 @@
         "sessoes_elegiveis": 150,
         "presencas_sessao": 139,
         "presencas_ordem_dia": 139,
-        "faltas_justificadas": 10,
-        "faltas_nao_justificadas": 1,
+        "faltas_justificadas": 11,
+        "faltas_nao_justificadas": 0,
         "taxa_presenca_pct": 92.7,
         "por_ano": {
           "2025": {
@@ -1297,8 +1297,8 @@
             "sessoes_elegiveis": 71,
             "presencas_sessao": 64,
             "presencas_ordem_dia": 64,
-            "faltas_justificadas": 6,
-            "faltas_nao_justificadas": 1
+            "faltas_justificadas": 7,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -2863,7 +2863,7 @@
     }
   ],
   "resumo_bairros": {
-    "total_pedidos": 8189,
+    "total_pedidos": 8191,
     "total_repetidos": 722,
     "top_servicos": [
       {
@@ -3179,8 +3179,8 @@
       "ym": "2026-11",
       "label": "Nov/26",
       "ano": 2026,
-      "total": 108,
-      "bairros": 7,
+      "total": 107,
+      "bairros": 6,
       "leis": 35,
       "homenagens": 48,
       "cobrancas": 15
@@ -3189,24 +3189,72 @@
       "ym": "2026-12",
       "label": "Dez/26",
       "ano": 2026,
-      "total": 604,
-      "bairros": 540,
-      "leis": 19,
+      "total": 608,
+      "bairros": 542,
+      "leis": 20,
       "homenagens": 23,
-      "cobrancas": 22
+      "cobrancas": 23
     }
   ],
   "projetos_lei_resumo": {
-    "total_unicos": 389,
+    "total_unicos": 390,
     "viraram_lei": 40,
     "em_tramitacao": 279,
-    "encerrados_ou_resultado": 70
+    "encerrados_ou_resultado": 71
   },
   "novidades_recentes": {
     "data_inicio": "2026-12-14",
     "data_fim": "2026-12-21",
-    "total": 275,
+    "total": 279,
     "itens": [
+      {
+        "id": 41415,
+        "data": "2026-12-21",
+        "grupo": "melhorias_bairros",
+        "tipo": "Indicação",
+        "numero": 1492,
+        "ano": 2026,
+        "ementa": "INDICA AO EXCELENTÍSSIMO SENHOR PREFEITO MUNICIPAL DE SANTARÉM, JOSÉ MARIA TAPAJÓS, PARA QUE DETERMINE AOS ÓRGÃOS COMPETENTES DA ADMINISTRAÇÃO MUNICIPAL A REALIZAÇÃO DE ESTUDOS TÉCNICOS E JURÍDICOS VISANDO À REVISÃO E ATUALIZAÇÃO DA LEGISLAÇÃO MUNICIPAL REFERENTE ÀS CALÇADAS E PASSEIOS PÚBLICOS.\n(AUTORIA: VEREADOR ALAÉRCIO CARDOSO).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ALAÉRCIO CARDOSO (PSD)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41415",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41415/ind._no_1492_2026_4084_alaercio_-_pms..pdf"
+      },
+      {
+        "id": 41414,
+        "data": "2026-12-21",
+        "grupo": "perguntas_cobrancas",
+        "tipo": "Pedido de Informações",
+        "numero": 164,
+        "ano": 2026,
+        "ementa": "REQUER À PREFEITURA MUNICIPAL DE SANTARÉM E À SECRETARIA MUNICIPAL DE INFRAESTRUTURA - SEMINFRA, O FORNECIMENTO DE INFORMAÇÕES DETALHADAS E DOCUMENTAÇÃO COMPROBATÓRIA REFERENTES AO PROJETO, AO PLANEJAMENTO, À PREVISÃO ORÇAMENTÁRIA E AO CRONOGRAMA, INÍCIO E CONCLUSÃO, PARA A PAVIMENTAÇÃO ASFÁLTICA DA AVENIDA COSTA E SILVA, NO BAIRRO URUMANDUBA.\n(AUTORIA: VEREADOR ELIELTON LIRA).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ELIELTON LIRA (PDT)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41414",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41414/ped._if._no_164_2026_4085_elielton_-_seminfra..pdf"
+      },
+      {
+        "id": 41413,
+        "data": "2026-12-21",
+        "grupo": "propostas_lei",
+        "tipo": "Projeto de Lei Ordinária",
+        "numero": 4086,
+        "ano": 2026,
+        "ementa": "DISPÕE SOBRE A AUTORIZAÇÃO PARA O SEPULTAMENTO DE ANIMAIS DOMÉSTICOS DE ESTIMAÇÃO EM JAZIGOS, CAMPAS E SEPULTURAS FAMILIARES NOS CEMITÉRIOS PÚBLICOS E PARTICULARES DO MUNICÍPIO DE SANTARÉM, ESTABELECE REGRAS SANITÁRIAS, AMBIENTAIS E ADMINISTRATIVAS E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR ALAÉRCIO CARDOSO).",
+        "virou_lei": false,
+        "norma_str": null,
+        "vereadores": [
+          "ALAÉRCIO CARDOSO (PSD)"
+        ],
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41413",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41413/proj._lei_no_4086_2026_alaercio_-_sepultamento_de_animais..pdf"
+      },
       {
         "id": 41412,
         "data": "2026-12-21",
@@ -3237,7 +3285,7 @@
           "BIGA KALAHARE (PT)"
         ],
         "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41384",
-        "pdf_url": null
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41384/ind._no_1484_2026_4083_biga_-_semma..pdf"
       },
       {
         "id": 41094,
@@ -3253,7 +3301,7 @@
           "BIGA KALAHARE (PT)"
         ],
         "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41094",
-        "pdf_url": null
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41094/ind._no_1396_2026_4082_biga_-_semsa..pdf"
       },
       {
         "id": 40953,
@@ -3269,7 +3317,7 @@
           "BIGA KALAHARE (PT)"
         ],
         "sapl_url": "https://sapl.santarem.pa.leg.br/materia/40953",
-        "pdf_url": null
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/40953/ind._no_1376_2026_4081_biga_-_sec._reg._de_gov..pdf"
       },
       {
         "id": 40870,
@@ -3285,7 +3333,7 @@
           "MALAQUIAS MOTTIN (PL)"
         ],
         "sapl_url": "https://sapl.santarem.pa.leg.br/materia/40870",
-        "pdf_url": null
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/40870/req._no_1786_2026_4076_malaquias_-_smt..pdf"
       },
       {
         "id": 40769,
@@ -3301,7 +3349,7 @@
           "MALAQUIAS MOTTIN (PL)"
         ],
         "sapl_url": "https://sapl.santarem.pa.leg.br/materia/40769",
-        "pdf_url": null
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/40769/req._no_1750_2026_4075_malaquias_-_semurb..pdf"
       },
       {
         "id": 40761,
@@ -3317,7 +3365,7 @@
           "BIGA KALAHARE (PT)"
         ],
         "sapl_url": "https://sapl.santarem.pa.leg.br/materia/40761",
-        "pdf_url": null
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/40761/ind._no_1294_2026_4080_biga_-_srgba..pdf"
       },
       {
         "id": 40760,
@@ -3333,71 +3381,23 @@
           "BIGA KALAHARE (PT)"
         ],
         "sapl_url": "https://sapl.santarem.pa.leg.br/materia/40760",
-        "pdf_url": null
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/40760/ind._no_1293_2026_4079_biga_-_pms..pdf"
       },
       {
-        "id": 40408,
+        "id": 40759,
         "data": "2026-12-21",
         "grupo": "melhorias_bairros",
         "tipo": "Indicação",
-        "numero": 1159,
+        "numero": 1292,
         "ano": 2026,
-        "ementa": "INDICA À SEMINFRA A PAVIMENTAÇÃO ASFÁLTICA, DRENAGEM E SANEAMENTO EM TODA A EXTENSÃO DO RAMAL DOS MAIAS, BECO MARINHO E BECO ZUÍTA, PLANALTO, CIPOAL 2, KM 14. \n(AUTORIA: VEREADOR MALAQUIAS MOTTIN.).",
+        "ementa": "INDICA À SEMSA A REALIZAÇÃO DE CAMPANHA EDUCATIVA E PREVENTIVA SOBRE OS RISCOS DA EXPOSIÇÃO À FUMAÇA E À POLUIÇÃO ATMOSFÉRICA NO MUNICÍPIO DE SANTARÉM. (AUTORIA: VEREADOR BIGA KALAHARE)",
         "virou_lei": false,
         "norma_str": null,
         "vereadores": [
-          "MALAQUIAS MOTTIN (PL)"
+          "BIGA KALAHARE (PT)"
         ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/40408",
-        "pdf_url": null
-      },
-      {
-        "id": 41407,
-        "data": "2026-12-15",
-        "grupo": "melhorias_bairros",
-        "tipo": "Requerimento",
-        "numero": 1975,
-        "ano": 2026,
-        "ementa": "REQUER Á SEMINFRA A EXECUÇÃO DE SERVIÇOS EMERGENCIAIS DE RECUPERAÇÃO E PAVIMENTAÇÃO ASFÁTICA EM TODA A EXTENSÃO DA AVENIDA COSTA E SILVA, NO BAIRRO URUMANDUBA.\n(AUTORIA: VEREADOR ELIELTON LIRA).",
-        "virou_lei": false,
-        "norma_str": null,
-        "vereadores": [
-          "ELIELTON LIRA (PDT)"
-        ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41407",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41407/req._no_1975_2026_3930_elielton__-_seminfra.pdf"
-      },
-      {
-        "id": 41406,
-        "data": "2026-12-15",
-        "grupo": "melhorias_bairros",
-        "tipo": "Requerimento",
-        "numero": 1974,
-        "ano": 2026,
-        "ementa": "À SECRETARIA MUNICIPAL DE INFRAESTRUTURA - SEMINFRA, EM CARÁTER DE URGÊNCIA, A REALIZAÇÃO DOS SERVIÇOS DE TERRAPLANAGEM, PATROLAMENTO, PIÇARRAMENTO E DRENAGEM NA RUA DOM PEDRO |, Nº 153, COMPREENDIDA ENTRE A RUA GONÇALVES DIAS E A RUA ANTÔNIO SIMÕES, NO BAIRRO SANTANA, E DÁ OUTRAS PROVIDÊNCIAS.\n(AUTORIA: VEREADOR URIAS PINGARILHO).",
-        "virou_lei": false,
-        "norma_str": null,
-        "vereadores": [
-          "URIAS PINGARILHO (MDB)"
-        ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41406",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41406/req._no_1974_2026_3929_urias__-_seminfra.pdf"
-      },
-      {
-        "id": 41405,
-        "data": "2026-12-15",
-        "grupo": "melhorias_bairros",
-        "tipo": "Requerimento",
-        "numero": 1976,
-        "ano": 2026,
-        "ementa": "SOLICITANDO ATENÇÃO DA SEMAP QUANDO A  IMPLANTAÇÃO DE UM MICROSSISTEMA DE ABASTECIMENTO DE ÁGUA POTÁVEL NA COMUNIDADE CONQUISTA 2, LOCALIZADA NO DISTRITO DE CORTA CORDA.\n(AUTORIA: VEREADOR ELIELTON LIRA).",
-        "virou_lei": false,
-        "norma_str": null,
-        "vereadores": [
-          "ELIELTON LIRA (PDT)"
-        ],
-        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/41405",
-        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/41405/req._no_1976_2026_3931_elielton__-_semap.pdf"
+        "sapl_url": "https://sapl.santarem.pa.leg.br/materia/40759",
+        "pdf_url": "https://sapl.santarem.pa.leg.br/media/sapl/public/materialegislativa/2026/40759/ind._no_1292_2026_4078_biga_-_semsa..pdf"
       }
     ]
   }
