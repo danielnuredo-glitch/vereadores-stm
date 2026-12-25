@@ -1,6 +1,22 @@
 {
-  "atualizado_em_br": "24/12/2026, 06:01",
+  "atualizado_em_br": "25/12/2026, 06:11",
   "historico": [
+    {
+      "data_iso": "2026-12-25T09:11:52.435Z",
+      "data_br": "25/12/2026, 06:11",
+      "total_novidades": 0,
+      "deltas": {
+        "proposicoes": 0,
+        "sessoes": 0,
+        "viraram_lei": 0,
+        "votacoes": 0,
+        "contratos": 0,
+        "licitacoes": 0,
+        "diarias": 0,
+        "duodecimo_meses": 0
+      },
+      "detalhes": []
+    },
     {
       "data_iso": "2026-12-24T09:01:24.331Z",
       "data_br": "24/12/2026, 06:01",
@@ -33,25 +49,6 @@
       },
       "detalhes": [
         "3 novas proposições registradas (ALAÉRCIO CARDOSO +2, ELIELTON LIRA +1)"
-      ]
-    },
-    {
-      "data_iso": "2026-12-22T09:09:29.643Z",
-      "data_br": "22/12/2026, 06:09",
-      "total_novidades": 2,
-      "deltas": {
-        "proposicoes": 1,
-        "sessoes": 1,
-        "viraram_lei": 0,
-        "votacoes": 0,
-        "contratos": 0,
-        "licitacoes": 0,
-        "diarias": 0,
-        "duodecimo_meses": 0
-      },
-      "detalhes": [
-        "1 nova proposição registrada (ELIELTON LIRA +1)",
-        "1 nova sessão plenária com presença registrada"
       ]
     }
   ]
