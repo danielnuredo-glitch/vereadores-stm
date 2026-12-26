@@ -1,6 +1,22 @@
 {
-  "atualizado_em_br": "25/12/2026, 06:11",
+  "atualizado_em_br": "26/12/2026, 05:49",
   "historico": [
+    {
+      "data_iso": "2026-12-26T08:49:24.719Z",
+      "data_br": "26/12/2026, 05:49",
+      "total_novidades": 0,
+      "deltas": {
+        "proposicoes": 0,
+        "sessoes": 0,
+        "viraram_lei": 0,
+        "votacoes": 0,
+        "contratos": 0,
+        "licitacoes": 0,
+        "diarias": 0,
+        "duodecimo_meses": 0
+      },
+      "detalhes": []
+    },
     {
       "data_iso": "2026-12-25T09:11:52.435Z",
       "data_br": "25/12/2026, 06:11",
@@ -32,24 +48,6 @@
         "duodecimo_meses": 0
       },
       "detalhes": []
-    },
-    {
-      "data_iso": "2026-12-23T08:55:50.695Z",
-      "data_br": "23/12/2026, 05:55",
-      "total_novidades": 3,
-      "deltas": {
-        "proposicoes": 3,
-        "sessoes": 0,
-        "viraram_lei": 0,
-        "votacoes": 0,
-        "contratos": 0,
-        "licitacoes": 0,
-        "diarias": 0,
-        "duodecimo_meses": 0
-      },
-      "detalhes": [
-        "3 novas proposições registradas (ALAÉRCIO CARDOSO +2, ELIELTON LIRA +1)"
-      ]
     }
   ]
 }
