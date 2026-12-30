@@ -1,6 +1,22 @@
 {
-  "atualizado_em_br": "29/12/2026, 06:46",
+  "atualizado_em_br": "30/12/2026, 06:32",
   "historico": [
+    {
+      "data_iso": "2026-12-30T09:32:27.890Z",
+      "data_br": "30/12/2026, 06:32",
+      "total_novidades": 0,
+      "deltas": {
+        "proposicoes": 0,
+        "sessoes": 0,
+        "viraram_lei": 0,
+        "votacoes": 0,
+        "contratos": 0,
+        "licitacoes": 0,
+        "diarias": 0,
+        "duodecimo_meses": 0
+      },
+      "detalhes": []
+    },
     {
       "data_iso": "2026-12-29T09:46:17.225Z",
       "data_br": "29/12/2026, 06:46",
@@ -20,22 +36,6 @@
     {
       "data_iso": "2026-12-27T09:00:47.590Z",
       "data_br": "27/12/2026, 06:00",
-      "total_novidades": 0,
-      "deltas": {
-        "proposicoes": 0,
-        "sessoes": 0,
-        "viraram_lei": 0,
-        "votacoes": 0,
-        "contratos": 0,
-        "licitacoes": 0,
-        "diarias": 0,
-        "duodecimo_meses": 0
-      },
-      "detalhes": []
-    },
-    {
-      "data_iso": "2026-12-26T08:49:24.719Z",
-      "data_br": "26/12/2026, 05:49",
       "total_novidades": 0,
       "deltas": {
         "proposicoes": 0,
