@@ -1,7 +1,7 @@
 {
-  "atualizado_em_iso": "2026-12-31T09:36:21.100Z",
-  "atualizado_em_br": "31/12/2026, 06:36",
-  "periodo": "2025–2026",
+  "atualizado_em_iso": "2027-01-01T09:57:28.325Z",
+  "atualizado_em_br": "01/01/2027, 06:57",
+  "periodo": "2025–2027",
   "fontes": {
     "portal_cr2": "https://www.portalcr2.com.br/entidade/cm-santarem",
     "repasses": "https://www.portalcr2.com.br/repasses/repasses-cm-santarem",
@@ -18,8 +18,8 @@
       "2025": 28303913.76,
       "2026": 30124760.709999997
     },
-    "contratos_total_qtd": 125,
-    "contratos_total_valor": 17625925.8,
+    "contratos_total_qtd": 126,
+    "contratos_total_valor": 17659534.92,
     "contratos_por_ano": {
       "2025": {
         "qtd": 63,
@@ -28,6 +28,10 @@
       "2026": {
         "qtd": 62,
         "valor": 6888420.000000001
+      },
+      "2027": {
+        "qtd": 1,
+        "valor": 33609.12
       }
     },
     "licitacoes_total_qtd": 34,
@@ -294,6 +298,18 @@
     }
   ],
   "contratos": [
+    {
+      "id": "1797941754030x163742146279505920",
+      "ano": 2027,
+      "numero": "037/2026 – CMS",
+      "tipo": "Contrato",
+      "objeto": "Contratação de serviços técnicos especializados de consultoria e assessoria contínua em transparência pública, compreendendo diagnóstico técnico, organização e padronização das informações oficiais, capacitação dos setores responsáveis, cobrança e formalização de pendências, relatórios periódicos de acompanhamento, suporte técnico-operacional e orientação continuada para conformidade com a Lei de Acesso à Informação, Lei da Transparência, Lei de Responsabilidade Fiscal, instruções do Tribunal de Contas dos Municípios (TCM-PA) e matrizes do Programa Nacional de Transparência Pública (PNTP), contemplando, de forma integrada e instrumental, a sustentação do aparato tecnológico digital composto por hospedagem segura, portal governamental, Portal da Transparência e caixas de e-mails institucionais para a Câmara Municipal de Santarém.",
+      "valor": 33609.12,
+      "inicio": "2027-01-01",
+      "fim": "2027-12-31",
+      "fiscal": "JÉSSICA SÁ DE AZEVEDO",
+      "pdf_url": "https://4fdfdc7ecc7eac3fcdc8af2e4ed6ae07.cdn.bubble.io/f1797941911454x223655944674130750/Contrato%20037.2026%20-%20CR2.pdf"
+    },
     {
       "id": "1794574940349x678622239512330200",
       "ano": 2026,

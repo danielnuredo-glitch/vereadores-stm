@@ -1,6 +1,6 @@
 {
-  "atualizado_em_iso": "2026-12-31T09:36:17.916Z",
-  "atualizado_em_br": "31/12/2026, 06:36",
+  "atualizado_em_iso": "2027-01-01T09:57:25.589Z",
+  "atualizado_em_br": "01/01/2027, 06:57",
   "fonte": {
     "nome": "SAPL - Câmara Municipal de Santarém-PA",
     "url": "https://sapl.santarem.pa.leg.br",
@@ -15,7 +15,8 @@
   },
   "anos_coletados": [
     2025,
-    2026
+    2026,
+    2027
   ],
   "totais": {
     "vereadores_ativos": 23,
@@ -24,7 +25,8 @@
     "sessoes_com_presenca": 150,
     "sessoes_por_ano": {
       "2025": 86,
-      "2026": 71
+      "2026": 71,
+      "2027": 0
     },
     "materias_camara_total": 10154,
     "votacoes_nominais_20a": 9,
@@ -74,6 +76,13 @@
             "presencas_ordem_dia": 67,
             "faltas_justificadas": 4,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -84,7 +93,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 228,
-          "2026": 234
+          "2026": 234,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 363,
@@ -107,6 +117,13 @@
             "homenagens": 17,
             "propostas_lei": 17,
             "outros": 5
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -206,6 +223,13 @@
             "presencas_ordem_dia": 65,
             "faltas_justificadas": 6,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -216,7 +240,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 235,
-          "2026": 279
+          "2026": 279,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 393,
@@ -239,6 +264,13 @@
             "homenagens": 23,
             "propostas_lei": 16,
             "outros": 3
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -323,6 +355,13 @@
             "presencas_ordem_dia": 65,
             "faltas_justificadas": 6,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -333,7 +372,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 264,
-          "2026": 52
+          "2026": 52,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 280,
@@ -355,6 +395,13 @@
             "perguntas_cobrancas": 0,
             "homenagens": 9,
             "propostas_lei": 2,
+            "outros": 0
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
             "outros": 0
           }
         },
@@ -435,6 +482,13 @@
             "presencas_ordem_dia": 67,
             "faltas_justificadas": 4,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -445,7 +499,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 229,
-          "2026": 177
+          "2026": 177,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 282,
@@ -468,6 +523,13 @@
             "homenagens": 18,
             "propostas_lei": 12,
             "outros": 1
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -567,6 +629,13 @@
             "presencas_ordem_dia": 65,
             "faltas_justificadas": 6,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -577,7 +646,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 141,
-          "2026": 92
+          "2026": 92,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 183,
@@ -600,6 +670,13 @@
             "homenagens": 10,
             "propostas_lei": 6,
             "outros": 2
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -684,6 +761,13 @@
             "presencas_ordem_dia": 55,
             "faltas_justificadas": 16,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -694,7 +778,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 167,
-          "2026": 122
+          "2026": 122,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 167,
@@ -717,6 +802,13 @@
             "homenagens": 13,
             "propostas_lei": 28,
             "outros": 2
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -816,6 +908,13 @@
             "presencas_ordem_dia": 39,
             "faltas_justificadas": 29,
             "faltas_nao_justificadas": 3
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -826,7 +925,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 137,
-          "2026": 80
+          "2026": 80,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 122,
@@ -848,6 +948,13 @@
             "perguntas_cobrancas": 17,
             "homenagens": 5,
             "propostas_lei": 9,
+            "outros": 0
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
             "outros": 0
           }
         },
@@ -933,6 +1040,13 @@
             "presencas_ordem_dia": 61,
             "faltas_justificadas": 10,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -943,7 +1057,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 384,
-          "2026": 150
+          "2026": 150,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 457,
@@ -966,6 +1081,13 @@
             "homenagens": 9,
             "propostas_lei": 7,
             "outros": 1
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -1055,6 +1177,13 @@
             "presencas_ordem_dia": 64,
             "faltas_justificadas": 7,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -1065,7 +1194,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 207,
-          "2026": 195
+          "2026": 195,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 298,
@@ -1088,6 +1218,13 @@
             "homenagens": 8,
             "propostas_lei": 24,
             "outros": 1
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -1177,6 +1314,13 @@
             "presencas_ordem_dia": 68,
             "faltas_justificadas": 3,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -1187,7 +1331,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 222,
-          "2026": 179
+          "2026": 179,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 325,
@@ -1210,6 +1355,13 @@
             "homenagens": 9,
             "propostas_lei": 9,
             "outros": 3
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -1299,6 +1451,13 @@
             "presencas_ordem_dia": 64,
             "faltas_justificadas": 7,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -1309,7 +1468,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 537,
-          "2026": 592
+          "2026": 592,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 1076,
@@ -1332,6 +1492,13 @@
             "homenagens": 6,
             "propostas_lei": 5,
             "outros": 2
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -1421,6 +1588,13 @@
             "presencas_ordem_dia": 64,
             "faltas_justificadas": 7,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -1431,7 +1605,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 190,
-          "2026": 102
+          "2026": 102,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 194,
@@ -1454,6 +1629,13 @@
             "homenagens": 23,
             "propostas_lei": 12,
             "outros": 4
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -1543,6 +1725,13 @@
             "presencas_ordem_dia": 62,
             "faltas_justificadas": 9,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -1553,7 +1742,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 80,
-          "2026": 80
+          "2026": 80,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 139,
@@ -1576,6 +1766,13 @@
             "homenagens": 4,
             "propostas_lei": 4,
             "outros": 2
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -1655,6 +1852,13 @@
             "presencas_ordem_dia": 58,
             "faltas_justificadas": 13,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -1665,7 +1869,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 377,
-          "2026": 516
+          "2026": 516,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 864,
@@ -1687,6 +1892,13 @@
             "perguntas_cobrancas": 1,
             "homenagens": 5,
             "propostas_lei": 8,
+            "outros": 0
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
             "outros": 0
           }
         },
@@ -1762,6 +1974,13 @@
             "presencas_ordem_dia": 64,
             "faltas_justificadas": 7,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -1772,7 +1991,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 49,
-          "2026": 14
+          "2026": 14,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 45,
@@ -1793,6 +2013,13 @@
             "melhorias_bairros": 11,
             "perguntas_cobrancas": 0,
             "homenagens": 3,
+            "propostas_lei": 0,
+            "outros": 0
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
             "propostas_lei": 0,
             "outros": 0
           }
@@ -1874,6 +2101,13 @@
             "presencas_ordem_dia": 69,
             "faltas_justificadas": 2,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -1884,7 +2118,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 248,
-          "2026": 197
+          "2026": 197,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 400,
@@ -1907,6 +2142,13 @@
             "homenagens": 13,
             "propostas_lei": 4,
             "outros": 1
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -1991,6 +2233,13 @@
             "presencas_ordem_dia": 51,
             "faltas_justificadas": 18,
             "faltas_nao_justificadas": 2
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -2001,7 +2250,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 237,
-          "2026": 200
+          "2026": 200,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 410,
@@ -2024,6 +2274,13 @@
             "homenagens": 7,
             "propostas_lei": 0,
             "outros": 2
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -2108,6 +2365,13 @@
             "presencas_ordem_dia": 57,
             "faltas_justificadas": 14,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -2118,7 +2382,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 95,
-          "2026": 95
+          "2026": 95,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 150,
@@ -2140,6 +2405,13 @@
             "perguntas_cobrancas": 11,
             "homenagens": 2,
             "propostas_lei": 3,
+            "outros": 0
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
             "outros": 0
           }
         },
@@ -2220,6 +2492,13 @@
             "presencas_ordem_dia": 55,
             "faltas_justificadas": 16,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -2230,7 +2509,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 159,
-          "2026": 91
+          "2026": 91,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 207,
@@ -2252,6 +2532,13 @@
             "perguntas_cobrancas": 0,
             "homenagens": 15,
             "propostas_lei": 4,
+            "outros": 0
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
             "outros": 0
           }
         },
@@ -2332,6 +2619,13 @@
             "presencas_ordem_dia": 66,
             "faltas_justificadas": 5,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -2342,7 +2636,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 98,
-          "2026": 82
+          "2026": 82,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 107,
@@ -2365,6 +2660,13 @@
             "homenagens": 1,
             "propostas_lei": 1,
             "outros": 1
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -2449,6 +2751,13 @@
             "presencas_ordem_dia": 52,
             "faltas_justificadas": 1,
             "faltas_nao_justificadas": 1
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -2459,7 +2768,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 0,
-          "2026": 211
+          "2026": 211,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 193,
@@ -2481,6 +2791,13 @@
             "perguntas_cobrancas": 0,
             "homenagens": 12,
             "propostas_lei": 6,
+            "outros": 0
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
             "outros": 0
           }
         },
@@ -2556,6 +2873,13 @@
             "presencas_ordem_dia": 60,
             "faltas_justificadas": 11,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -2566,7 +2890,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 481,
-          "2026": 160
+          "2026": 160,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 614,
@@ -2588,6 +2913,13 @@
             "perguntas_cobrancas": 0,
             "homenagens": 6,
             "propostas_lei": 1,
+            "outros": 0
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
             "outros": 0
           }
         },
@@ -2668,6 +3000,13 @@
             "presencas_ordem_dia": 58,
             "faltas_justificadas": 13,
             "faltas_nao_justificadas": 0
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -2678,7 +3017,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 269,
-          "2026": 140
+          "2026": 140,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 353,
@@ -2701,6 +3041,13 @@
             "homenagens": 12,
             "propostas_lei": 4,
             "outros": 1
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
+            "outros": 0
           }
         },
         "por_tipo": [
@@ -2790,6 +3137,13 @@
             "presencas_ordem_dia": 11,
             "faltas_justificadas": 4,
             "faltas_nao_justificadas": 2
+          },
+          "2027": {
+            "sessoes_elegiveis": 0,
+            "presencas_sessao": 0,
+            "presencas_ordem_dia": 0,
+            "faltas_justificadas": 0,
+            "faltas_nao_justificadas": 0
           }
         }
       },
@@ -2800,7 +3154,8 @@
         "leis_projetos_anteriores_qtd": 0,
         "por_ano": {
           "2025": 159,
-          "2026": 19
+          "2026": 19,
+          "2027": 0
         },
         "por_grupo": {
           "melhorias_bairros": 147,
@@ -2822,6 +3177,13 @@
             "perguntas_cobrancas": 0,
             "homenagens": 3,
             "propostas_lei": 1,
+            "outros": 0
+          },
+          "2027": {
+            "melhorias_bairros": 0,
+            "perguntas_cobrancas": 0,
+            "homenagens": 0,
+            "propostas_lei": 0,
             "outros": 0
           }
         },
